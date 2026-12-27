@@ -1,0 +1,15 @@
+name = "crimson-download-counter"
+main = "worker.js"
+compatibility_date = "2026-12-27"
+
+# Create the KV namespace first:
+#   npx wrangler kv namespace create COUNTERS
+# Then paste the returned id below and rename this file to wrangler.toml.
+[[kv_namespaces]]
+binding = "COUNTERS"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+# Optional but recommended after publishing: replace * with your Pages origin,
+# for example "https://YOUR-USERNAME.github.io".
+ALLOWED_ORIGIN = "*"
