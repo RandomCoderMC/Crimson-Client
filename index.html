@@ -192,6 +192,18 @@
         <a href="#injector-guide">Injector</a>
         <a href="#reviews">Reviews</a>
         <a href="#install">Install</a>
+        <div class="site-search" id="siteSearch">
+          <label class="site-search-label" for="siteSearchInput">Search Crimson modules, features, and sections</label>
+          <svg class="site-search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="siteSearchInput" type="search" placeholder="Search modules…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="siteSearchResults" aria-describedby="siteSearchHint">
+          <kbd class="site-search-key" aria-hidden="true">/</kbd>
+          <button class="site-search-clear" id="siteSearchClear" type="button" aria-label="Clear site search" hidden>
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+          <div class="site-search-results" id="siteSearchResults" role="listbox" aria-label="Search results" hidden></div>
+          <p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite"></p>
+          <p class="site-search-hint" id="siteSearchHint">Search modules, features, downloads, install, and reviews. Use arrow keys and Enter.</p>
+        </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
           <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
