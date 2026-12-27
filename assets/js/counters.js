@@ -1,6 +1,9 @@
-// Total download counters shown at the top of the page: lifetime + past 30 days.
+// Total download counters: lifetime + past 30 days.
 // Per-file clicks are still recorded by counter-worker; the page displays only totals.
-// Leave COUNTER_API_BASE empty until deployed; counts then show —, never invented numbers.
+// Leave COUNTER_API_BASE empty until the Worker is deployed; counts then
+// show —, never invented numbers. GitHub cannot supply these counts for
+// the current repo-file downloads: only Release assets get a (lifetime
+// only) download_count, with no past-30-days breakdown. See README.md.
 const COUNTER_API_BASE = "";
 (function () {
   "use strict";

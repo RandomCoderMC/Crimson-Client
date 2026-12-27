@@ -28,11 +28,7 @@
     });
   }
 
-  const media = window.matchMedia("(prefers-color-scheme: light)");
-  const onSystemChange = (event) => {
-    let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
-    if (saved !== "light" && saved !== "dark") apply(event.matches ? "light" : "dark");
-  };
-  if (typeof media.addEventListener === "function") media.addEventListener("change", onSystemChange);
+  /* Default is always dark when there is no saved choice; the system
+     color scheme is intentionally ignored. The toggle saves the
+     visitor's light/dark choice for future visits. */
 })();
