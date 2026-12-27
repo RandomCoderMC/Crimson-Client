@@ -1,0 +1,653 @@
+/* Crimson Client 4.6.3 — module catalog data, taken from the client jar. */
+(function () {
+  "use strict";
+
+  window.CRIMSON_CATEGORIES = {
+    Finder: { label: "Finder", color: "#ff9a45", blurb: "See what the world hides." },
+    Render: { label: "Render", color: "#ff5c55", blurb: "Reshape what you see." },
+    Camera: { label: "Camera", color: "#6fb8ff", blurb: "Move your point of view." },
+    Player: { label: "Player", color: "#ffd166", blurb: "Automate the busywork." },
+    Info: { label: "Info", color: "#5ee0c0", blurb: "Read the server around you." }
+  };
+
+  window.CRIMSON_MODULES = [
+    {
+      "id": "storageesp",
+      "name": "StorageESP",
+      "cat": "Finder",
+      "icon": "chest",
+      "desc": "See every container before you open it. StorageESP draws clean boxes and labels through walls for chests, barrels, shulkers, spawners, hoppers, furnaces, vaults and more — each type with its own color and toggle.",
+      "tags": ["Chests to vaults", "Per-type colors", "Through walls"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "info", "text": "Click a category to pick its color. The switch turns the category on or off." }
+      ]
+    },
+    {
+      "id": "customesp",
+      "name": "CustomESP",
+      "cat": "Finder",
+      "icon": "cube",
+      "desc": "Your own x-ray, on your terms. Pick any blocks and entities in the searchable picker, and CustomESP outlines them through terrain in colors you choose.",
+      "tags": ["Any block", "Any entity", "Searchable picker"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "action", "label": "Pick blocks & entities", "toast": "The CustomESP picker opens in-game." },
+        { "type": "info", "text": "Search and toggle any block or entity to outline through walls." }
+      ]
+    },
+    {
+      "id": "freecam",
+      "name": "Freecam",
+      "cat": "Camera",
+      "icon": "camera",
+      "desc": "Step outside your body and scout the area. Freecam detaches the camera so you can fly anywhere to survey terrain, with adjustable speed and optional interaction from afar.",
+      "tags": ["Detached camera", "Adjustable speed", "Interact toggle"],
+      "controls": [
+        { "type": "toggle", "label": "Interact", "value": true },
+        { "type": "slider", "label": "Speed", "min": 0.5, "max": 40, "step": 0.5, "value": 11, "suffix": "" }
+      ]
+    },
+    {
+      "id": "amethystradar",
+      "name": "AmethystRadar",
+      "cat": "Finder",
+      "icon": "gem",
+      "desc": "Turn geodes into a science. AmethystRadar grades geode maturity as it scans and flags player-placed amethyst in red, so natural finds stand out from farms.",
+      "tags": ["Geode maturity", "Player-placed alerts", "Color palette"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "info", "text": "Geode maturity radar. Player-placed amethyst is flagged in red." }
+      ]
+    },
+    {
+      "id": "primechunkfinder",
+      "name": "Prime Chunk Finder",
+      "cat": "Finder",
+      "icon": "radar",
+      "desc": "Quiet bases leave a trace. This finder flags chunks where block-light or redstone activity changes below Y=0, with in-world markers, chat alerts, popups and sound.",
+      "tags": ["Below Y=0", "Chat + sound alerts", "Marker memory"],
+      "controls": [
+        { "type": "slider", "label": "Radius", "min": 2, "max": 16, "step": 1, "value": 6, "suffix": "" },
+        { "type": "slider", "label": "Budget", "min": 1, "max": 16, "step": 1, "value": 6, "suffix": "" },
+        { "type": "toggle", "label": "Chat Alerts", "value": true },
+        { "type": "toggle", "label": "Popup", "value": true },
+        { "type": "toggle", "label": "Sound", "value": true },
+        { "type": "toggle", "label": "Detection Logs", "value": false },
+        { "type": "info", "text": "Own and visited chunks are ignored. Amethyst and redstone-ore light are filtered out." }
+      ]
+    },
+    {
+      "id": "workbenchesp",
+      "name": "WorkbenchESP",
+      "cat": "Finder",
+      "icon": "hammer",
+      "desc": "Never walk past a crafting table again. WorkbenchESP lights up crafting tables and enchanting tables through walls in their own colors.",
+      "tags": ["Crafting tables", "Enchanting tables", "Through walls"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "info", "text": "Crafting tables and enchanting tables, highlighted through walls." }
+      ]
+    },
+    {
+      "id": "respawnanchoresp",
+      "name": "RespawnAnchorESP",
+      "cat": "Finder",
+      "icon": "anchor",
+      "desc": "Know where every respawn anchor is hiding. RespawnAnchorESP draws a clear box around respawn anchors through walls, ready for your next trip to the Overworld.",
+      "tags": ["Respawn anchors", "Through walls", "Box styles"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "info", "text": "Highlights respawn anchors through walls." }
+      ]
+    },
+    {
+      "id": "rtpzone",
+      "name": "RtpZone",
+      "cat": "Info",
+      "icon": "pin",
+      "desc": "Know when you have wandered too far from the action. RtpZone watches your position and alerts you when you enter low-RTP areas, so you can turn back before the trip becomes a trek.",
+      "tags": ["Low-RTP alerts", "Live position", "Travel helper"],
+      "controls": [
+        { "type": "toggle", "label": "Alert when entering low-RTP areas", "value": true },
+        { "type": "info", "text": "Alerts when you enter low-RTP areas." }
+      ]
+    },
+    {
+      "id": "rtpheatmap",
+      "name": "RtpHeatmap",
+      "cat": "Info",
+      "icon": "heatmap",
+      "desc": "Plan your next /rtp like a local. RtpHeatmap charts RTP activity with base-suitability scoring, from Risky to Excellent, and opens a full heatmap with its own gradient colors.",
+      "tags": ["Base-suitability score", "Full heatmap screen", "Gradient colors"],
+      "controls": [
+        { "type": "action", "label": "Open heatmap", "toast": "The RTP heatmap screen opens in-game." },
+        { "type": "info", "text": "Turn off Donut Regions first to enable RtpHeatmap." }
+      ]
+    },
+    {
+      "id": "donutregions",
+      "name": "Donut Regions",
+      "cat": "Finder",
+      "icon": "map",
+      "desc": "A live map of the DonutSMP world. Donut Regions lays out the 9×9 region grid, shows which region you are in and reports your ping. Region colors are best-effort.",
+      "tags": ["DonutSMP", "9×9 region grid", "Your region + ping"],
+      "controls": [
+        { "type": "action", "label": "Open region map", "toast": "The Donut Regions map opens in-game." },
+        { "type": "info", "text": "Turn off RtpHeatmap first to enable Donut Regions. Only some region colors are confirmed, so colors are best-effort." }
+      ]
+    },
+    {
+      "id": "timechanger",
+      "name": "TimeChanger",
+      "cat": "Render",
+      "icon": "clock",
+      "desc": "Bend the sky to your schedule. TimeChanger cycles a client-side time of day for the sky only, so you can mine in golden light and raid under midnight.",
+      "tags": ["Client-side", "Sky only", "Day to night"],
+      "controls": [
+        { "type": "cycle", "label": "Time of day", "options": ["Day", "Noon", "Sunset", "Night"], "value": 0 },
+        { "type": "info", "text": "Client-side time of day. Changes the sky only." }
+      ]
+    },
+    {
+      "id": "nickchanger",
+      "name": "NickChanger",
+      "cat": "Render",
+      "icon": "tag",
+      "desc": "Make the tab list yours. Rename yourself and other players locally with a nickname and a simple rename list — the changes stay on your screen only.",
+      "tags": ["Local only", "Your nick", "Rename players"],
+      "controls": [
+        { "type": "action", "label": "Edit nicknames", "toast": "Nickname fields open in the module drawer in-game." },
+        { "type": "info", "text": "Local only. Rename pairs are written as real=fake and separated with commas." }
+      ]
+    },
+    {
+      "id": "fakescoreboard",
+      "name": "FakeScoreboard",
+      "cat": "Render",
+      "icon": "panel",
+      "desc": "Control the story your sidebar tells. FakeScoreboard creates a local scoreboard with a nickname of your choice and an optional real money row, rendered just for you.",
+      "tags": ["Local overlay", "Custom nickname", "Real money row"],
+      "controls": [
+        { "type": "toggle", "label": "Money row", "value": true },
+        { "type": "info", "text": "Local only. Nothing is sent to the server." }
+      ]
+    },
+    {
+      "id": "trajectory",
+      "name": "Trajectory",
+      "cat": "Render",
+      "icon": "trajectory",
+      "desc": "Stop guessing where that arrow will land. Trajectory previews the flight path of the projectile in your hand, with arcs for each projectile type and their own toggles and colors.",
+      "tags": ["Projectile arcs", "Per-type toggles", "In-world preview"],
+      "controls": [
+        { "type": "toggle", "label": "Show trajectory", "value": true },
+        { "type": "info", "text": "Each projectile type has its own toggle and colour in-game." }
+      ]
+    },
+    {
+      "id": "nametags",
+      "name": "NameTags",
+      "cat": "Render",
+      "icon": "idcard",
+      "desc": "Read the fight before it starts. NameTags replaces vanilla nameplates with clean plates showing name, health, armor and distance for players, villagers and mobs — visible through walls.",
+      "tags": ["Name, health, armor", "Through walls", "Players or mobs"],
+      "controls": [
+        { "type": "cycle", "label": "Scale", "options": ["Small", "Medium", "Large"], "value": 1 },
+        { "type": "toggle", "label": "Health", "value": true },
+        { "type": "toggle", "label": "Armor", "value": true },
+        { "type": "toggle", "label": "Players only", "value": false }
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "cat": "Render",
+      "icon": "zoom",
+      "desc": "A closer look, one key away. Zoom narrows your field of view to 30° for a quick spyglass-style check, then snaps back when you are done.",
+      "tags": ["30° FOV", "Toggle key", "Zero clutter"],
+      "controls": [
+        { "type": "info", "text": "Zoom in (FOV 30). Toggle on and off with your keybind." }
+      ]
+    },
+    {
+      "id": "autoeat",
+      "name": "AutoEat",
+      "cat": "Player",
+      "icon": "apple",
+      "desc": "Never fumble for food mid-fight. AutoEat automatically eats when your hunger drops low, choosing hotbar food first and saving enchanted apples for last.",
+      "tags": ["Hunger guard", "Hotbar food first", "Gapples last"],
+      "controls": [
+        { "type": "info", "text": "Eats when hunger drops low. Hotbar food first, enchanted apples last." }
+      ]
+    },
+    {
+      "id": "autototem",
+      "name": "AutoTotem",
+      "cat": "Player",
+      "icon": "totem",
+      "desc": "A second chance, always in your offhand. AutoTotem refills your offhand with a totem from your inventory, with dual-thumb speed and random-delay ranges plus optional cursor movement.",
+      "tags": ["Offhand refill", "Speed + delay ranges", "Cursor control"],
+      "controls": [
+        { "type": "slider", "label": "Speed", "min": 0, "max": 500, "step": 10, "value": 80, "suffix": " ms" },
+        { "type": "toggle", "label": "Move Cursor", "value": true },
+        { "type": "slider", "label": "Cursor Speed", "min": 1, "max": 100, "step": 1, "value": 50, "suffix": "" }
+      ]
+    },
+    {
+      "id": "swingspeed",
+      "name": "SwingSpeed",
+      "cat": "Camera",
+      "icon": "zap",
+      "desc": "Set the rhythm of your swings. SwingSpeed speeds up or slows down your hand swing from 0.25× to 1× for a snappier or smoother feel.",
+      "tags": ["0.25× to 1×", "Client-side", "Hand animation"],
+      "controls": [
+        { "type": "slider", "label": "Swing speed", "min": 0.25, "max": 1, "step": 0.05, "value": 0.75, "suffix": "×" }
+      ]
+    },
+    {
+      "id": "reach",
+      "name": "Reach",
+      "cat": "Player",
+      "icon": "reach",
+      "desc": "A little extra arm's length. Reach extends attack and block range up to 10 blocks; past 6 blocks, attacks teleport you into range and back.",
+      "tags": ["Up to 10 blocks", "Attack + block reach", "Highly detectable"],
+      "controls": [
+        { "type": "slider", "label": "Reach", "min": 3, "max": 10, "step": 0.1, "value": 4.5, "suffix": " blocks" },
+        { "type": "info", "text": "Past 6 blocks, attacks teleport into range and back. Crimson asks for confirmation before enabling this module." }
+      ]
+    },
+    {
+      "id": "arraylist",
+      "name": "ArrayList",
+      "cat": "Render",
+      "icon": "list",
+      "desc": "Your active loadout, always in sight. ArrayList lists every enabled module in a sleek top-left HUD that you can drag anywhere and resize to suit your screen.",
+      "tags": ["Draggable HUD", "Resizable", "Enabled modules"],
+      "controls": [
+        { "type": "cycle", "label": "List size", "options": ["Small", "Medium", "Large"], "value": 1 },
+        { "type": "info", "text": "Lists enabled modules top-left. Drag to move." }
+      ]
+    },
+    {
+      "id": "xray",
+      "name": "Xray",
+      "cat": "Finder",
+      "icon": "xray",
+      "desc": "Cut straight to the ore. Pick exactly which ores to keep in view from 16 ore types, and Xray outlines selected ores while every other block stays opaque.",
+      "tags": ["16 ore types", "Outline only"],
+      "controls": [
+        { "type": "action", "label": "Pick ores", "toast": "The Xray ore picker opens in-game." },
+        { "type": "info", "text": "Outline only — normal blocks stay opaque. Pick from 16 ore types in the Xray picker." }
+      ]
+    },
+    {
+      "id": "ancientdebris",
+      "name": "Ancient Debris",
+      "cat": "Finder",
+      "icon": "debris",
+      "desc": "Hunt netherite with fewer wasted tunnels. Ancient Debris points out confirmed exposed debris, likely buried hits and palette leaks, with a dedicated solid-outline Xray mode.",
+      "tags": ["Exposed + buried", "Xray mode", "Nether mining"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "toggle", "label": "Ancient Debris Xray", "value": true },
+        { "type": "info", "text": "Xray shows a solid outline for every exact hit, buried included. Off: confirmed and likely glassy boxes." }
+      ]
+    },
+    {
+      "id": "targethud",
+      "name": "TargetHUD",
+      "cat": "Render",
+      "icon": "target",
+      "desc": "Everything about your target in one glance. TargetHUD displays the health and armor of the entity under your crosshair in a draggable, resizable panel.",
+      "tags": ["Health + armor", "Crosshair target", "Draggable panel"],
+      "controls": [
+        { "type": "cycle", "label": "HUD size", "options": ["Small", "Medium", "Large"], "value": 1 },
+        { "type": "info", "text": "Shows the health and armor of your crosshair target." }
+      ]
+    },
+    {
+      "id": "redstoneesp",
+      "name": "RedstoneESP",
+      "cat": "Finder",
+      "icon": "circuit",
+      "desc": "See the whole circuit at a glance. RedstoneESP highlights all redstone components through walls — from pistons and observers to dispensers, hoppers and tripwire hooks.",
+      "tags": ["All components", "Pistons included", "Through walls"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "info", "text": "Highlights all redstone components through walls." }
+      ]
+    },
+    {
+      "id": "donutmacroes",
+      "name": "DonutMacroes",
+      "cat": "Player",
+      "icon": "command",
+      "desc": "Your DonutSMP commands, one click away. DonutMacroes gives you ready-made command macros and lets you add your own, then run them from the picker or bind them to keys.",
+      "tags": ["DonutSMP commands", "Custom macros", "Keybinds"],
+      "controls": [
+        { "type": "action", "label": "Open macro list", "toast": "The DonutMacroes picker opens in-game." },
+        { "type": "info", "text": "Built-in and custom DonutSMP macros, runnable with a click or a keybind." }
+      ]
+    },
+    {
+      "id": "entityesp",
+      "name": "Entity ESP",
+      "cat": "Finder",
+      "icon": "users",
+      "desc": "Know what is nearby without turning around. Entity ESP boxes entities by category — armor stands, dropped items, villagers, hostile mobs and more — with labels, range control and box styles.",
+      "tags": ["Armor stands", "Items, villagers, mobs", "Category toggles"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "toggle", "label": "Armor stands", "value": true },
+        { "type": "toggle", "label": "Items", "value": true },
+        { "type": "toggle", "label": "Villagers", "value": true },
+        { "type": "toggle", "label": "Mobs", "value": true },
+        { "type": "slider", "label": "Range", "min": 16, "max": 256, "step": 8, "value": 96, "suffix": "m" }
+      ]
+    },
+    {
+      "id": "playeresp",
+      "name": "Player ESP",
+      "cat": "Finder",
+      "icon": "user-scan",
+      "desc": "Eyes on every player — even the ones hiding. Player ESP adds boxes, tracers, labels and waypoints, while the hidden-player finder watches entity-ID gaps and activity clues to expose lurkers.",
+      "tags": ["Boxes + tracers", "Hidden-player finder", "Skeleton xray"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "toggle", "label": "Tracers", "value": true },
+        { "type": "toggle", "label": "Labels", "value": true },
+        { "type": "toggle", "label": "Hidden-player finder", "value": true },
+        { "type": "toggle", "label": "Player Xray Skeleton", "value": false },
+        { "type": "toggle", "label": "Waypoints", "value": true },
+        { "type": "slider", "label": "ESP range", "min": 32, "max": 256, "step": 16, "value": 128, "suffix": "m" }
+      ]
+    },
+    {
+      "id": "autominer",
+      "name": "AutoMiner",
+      "cat": "Player",
+      "icon": "pickaxe",
+      "desc": "Let Crimson do the tunnel. AutoMiner holds W and mines a straight path, with options for smart mining, 1×1 crawl, 3×3 drill, hazard avoidance, mending, auto-sell and low-durability logoff.",
+      "tags": ["Straight tunnels", "3×3 drill + crawl", "Mend + logoff"],
+      "controls": [
+        { "type": "toggle", "label": "Smart Mine", "value": true },
+        { "type": "toggle", "label": "Mend when low", "value": true },
+        { "type": "toggle", "label": "Auto-logoff at low durability", "value": true },
+        { "type": "toggle", "label": "1x1 Crawl", "value": false },
+        { "type": "toggle", "label": "Drill 3x3", "value": false },
+        { "type": "slider", "label": "Durability floor", "min": 5, "max": 500, "step": 5, "value": 80, "suffix": "" },
+        { "type": "info", "text": "Face the way you want to tunnel, keep a pickaxe in the hotbar, then enable." }
+      ]
+    },
+    {
+      "id": "streamermode",
+      "name": "Streamer Mode",
+      "cat": "Render",
+      "icon": "broadcast",
+      "desc": "Keep your inventory private on stream. Streamer Mode hides your hotbar and main hand from capture, turns your hand into a fist, and can draw a replica hotbar that only you can see.",
+      "tags": ["Hotbar privacy", "Replica for you", "OBS + Discord"],
+      "controls": [
+        { "type": "toggle", "label": "Hide Hotbar", "value": true },
+        { "type": "toggle", "label": "Hide XP Bar", "value": true },
+        { "type": "toggle", "label": "Main Hand Fist", "value": true },
+        { "type": "toggle", "label": "Replica Hotbar (you only)", "value": true },
+        { "type": "info", "text": "OBS + Discord, Windows 10 2004+ with borderless mode. GUIs stay visible to capture unless Hide GUIs Blind is on." }
+      ]
+    },
+    {
+      "id": "norender",
+      "name": "NoRender",
+      "cat": "Render",
+      "icon": "eye-off",
+      "desc": "Clear the screen, keep the game. NoRender removes the fire overlay, hurt camera, background tint, explosion particles, totem pop animation and world, water and lava fog — each on its own toggle.",
+      "tags": ["Clean vision", "Fire + fog off", "Per-effect toggles"],
+      "controls": [
+        { "type": "toggle", "label": "Fire Overlay", "value": true },
+        { "type": "toggle", "label": "Hurt Cam", "value": true },
+        { "type": "toggle", "label": "Background Tint", "value": true },
+        { "type": "toggle", "label": "Hide Totem Animation", "value": false },
+        { "type": "toggle", "label": "AntiFog", "value": true }
+      ]
+    },
+    {
+      "id": "blockoutline",
+      "name": "Block Outline",
+      "cat": "Render",
+      "icon": "outline",
+      "desc": "Give every block you aim at a sharper edge. Block Outline draws a shape-accurate highlight on your target block with custom colors, thickness, fill, animation and style.",
+      "tags": ["Shape-accurate", "Color + fill", "Animated"],
+      "controls": [
+        { "type": "slider", "label": "Thickness", "min": 1, "max": 6, "step": 1, "value": 2, "suffix": " px" },
+        { "type": "toggle", "label": "Fill", "value": false },
+        { "type": "slider", "label": "Fill alpha", "min": 0, "max": 160, "step": 5, "value": 45, "suffix": "" },
+        { "type": "cycle", "label": "Animation", "options": ["Normal", "Pulse", "Breathe"], "value": 0 },
+        { "type": "info", "text": "Shape-accurate outline on the targeted block. The vanilla outline still draws underneath." }
+      ]
+    },
+    {
+      "id": "trails",
+      "name": "Trails",
+      "cat": "Render",
+      "icon": "trail",
+      "desc": "Leave a mark on every fight. Trails draws a fading ribbon behind you plus jump and landing rings, with configurable length, ring duration, colors and style.",
+      "tags": ["Movement trail", "Jump + landing rings", "Custom colors"],
+      "controls": [
+        { "type": "toggle", "label": "Trail", "value": true },
+        { "type": "toggle", "label": "Jump rings", "value": true },
+        { "type": "toggle", "label": "Landing rings", "value": true },
+        { "type": "slider", "label": "Length", "min": 8, "max": 48, "step": 1, "value": 24, "suffix": "" },
+        { "type": "slider", "label": "Ring time", "min": 300, "max": 1500, "step": 50, "value": 900, "suffix": " ms" }
+      ]
+    },
+    {
+      "id": "meteorshower",
+      "name": "Meteor Shower",
+      "cat": "Render",
+      "icon": "meteor",
+      "desc": "Turn the night sky into a show. Meteor Shower sends depth-tested meteors streaking overhead with density and tail-length sliders, custom colors and an optional night-only mode.",
+      "tags": ["Shooting meteors", "Density + tails", "Custom colors"],
+      "controls": [
+        { "type": "slider", "label": "Density", "min": 0, "max": 100, "step": 1, "value": 60, "suffix": "" },
+        { "type": "slider", "label": "Tail length", "min": 4, "max": 24, "step": 1, "value": 12, "suffix": "" },
+        { "type": "toggle", "label": "Night only", "value": false },
+        { "type": "info", "text": "Meteors are depth-tested, so they hide behind terrain." }
+      ]
+    },
+    {
+      "id": "creamykeys",
+      "name": "Creamy Keys",
+      "cat": "Player",
+      "icon": "keyboard",
+      "desc": "Every keystroke, oddly satisfying. Creamy Keys plays a creamy click on key presses with optional release sounds, menu support, volume and pitch variation controls, plus a deeper sound for big keys.",
+      "tags": ["Key press sounds", "Volume + pitch", "Menu support"],
+      "controls": [
+        { "type": "toggle", "label": "Release sounds", "value": true },
+        { "type": "toggle", "label": "In menus", "value": false },
+        { "type": "slider", "label": "Volume", "min": 0, "max": 100, "step": 1, "value": 70, "suffix": "%" },
+        { "type": "slider", "label": "Pitch variation", "min": 0, "max": 20, "step": 1, "value": 6, "suffix": "" }
+      ]
+    },
+    {
+      "id": "logoutspots",
+      "name": "Logout Spots",
+      "cat": "Finder",
+      "icon": "logout",
+      "desc": "Never lose track of a combat log. Logout Spots marks the exact place nearby players disappear when they leave the server, with labels, expiry and custom colors.",
+      "tags": ["Combat log tracking", "Labels", "Expiry timer"],
+      "controls": [
+        { "type": "toggle", "label": "Labels", "value": true },
+        { "type": "slider", "label": "Expiry", "min": 1, "max": 180, "step": 1, "value": 30, "suffix": " min" },
+        { "type": "action", "label": "Clear spots", "toast": "All preview logout spots cleared." },
+        { "type": "info", "text": "Marks where a nearby player logged out. Clears on rejoin and world change." }
+      ]
+    },
+    {
+      "id": "spectresky",
+      "name": "Spectre Sky",
+      "cat": "Render",
+      "icon": "moon",
+      "desc": "A completely new sky above the Nether. Spectre Sky replaces the vanilla sky with a full custom scene of nebula, aurora, ghost moon and shooting stars — with palette options and layer toggles.",
+      "tags": ["Nebula + aurora", "Ghost moon", "Shooting stars"],
+      "controls": [
+        { "type": "toggle", "label": "Ghost moon", "value": true },
+        { "type": "toggle", "label": "Shooting stars", "value": true },
+        { "type": "info", "text": "Full custom sky replacing the vanilla sky. Default palette: Crimson." }
+      ]
+    },
+    {
+      "id": "netheritefinder",
+      "name": "Netherite Finder",
+      "cat": "Finder",
+      "icon": "flame",
+      "desc": "Built for the real Nether grind. Netherite Finder highlights ancient debris and netherite blocks through walls, with their own enable categories and palette colors.",
+      "tags": ["Ancient debris", "Netherite blocks", "Custom palettes"],
+      "controls": [
+        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
+        { "type": "toggle", "label": "Ancient Debris", "value": true },
+        { "type": "toggle", "label": "Netherite Block", "value": true },
+        { "type": "info", "text": "Each kind has its own enable switch and palette colour." }
+      ]
+    },
+    {
+      "id": "inventorymove",
+      "name": "InventoryMove",
+      "cat": "Player",
+      "icon": "move",
+      "desc": "Keep moving while you sort your loot. InventoryMove lets you walk with WASD while your inventory or a container is open.",
+      "tags": ["WASD in GUIs", "Container friendly", "No more standing still"],
+      "controls": [
+        { "type": "info", "text": "Move with WASD while your inventory or a container is open." }
+      ]
+    },
+    {
+      "id": "autotool",
+      "name": "AutoTool",
+      "cat": "Player",
+      "icon": "wrench",
+      "desc": "The right tool, every time. AutoTool switches to the fastest tool in your hotbar for the block you are looking at, using your normal hotbar keybinds — on look or on attack.",
+      "tags": ["Fastest hotbar tool", "Hotbar keybinds", "Look or attack"],
+      "controls": [
+        { "type": "toggle", "label": "Only while attacking", "value": false },
+        { "type": "toggle", "label": "Switch back after", "value": true },
+        { "type": "info", "text": "Switches with your hotbar keybinds for the block you are looking at." }
+      ]
+    },
+    {
+      "id": "autobasefinder",
+      "name": "Auto Base Finder",
+      "cat": "Player",
+      "icon": "home-search",
+      "experimental": true,
+      "desc": "Experimental. Marked “Not working” in 4.6.3, Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-55 and search-mine for a base.",
+      "tags": ["Experimental", "Prime-chunk assisted", "Not working in 4.6.3"],
+      "controls": [
+        { "type": "info", "text": "Marked “Not working” in Crimson 4.6.3. Planned flow: /rtp to a Prime-flagged area, dig to Y=-55 and search-mine until it finds a base." }
+      ]
+    },
+    {
+      "id": "scripts",
+      "name": "Scripts",
+      "cat": "Info",
+      "icon": "code",
+      "desc": "Extend Crimson without touching Java. Scripts runs JavaScript files from config/scripts/*.js on a sandboxed Mozilla Rhino engine, with an in-client editor, auto-reload, optional module wrapping and per-script toggles.",
+      "tags": ["JavaScript + Rhino", "In-client editor", "Sandboxed"],
+      "controls": [
+        { "type": "action", "label": "New script", "toast": "The script editor opens in-game." },
+        { "type": "action", "label": "Scripting instructions", "toast": "Scripting instructions open in-game." },
+        { "type": "action", "label": "Open scripts folder", "toast": "Opens config/scripts in-game." },
+        { "type": "toggle", "label": "Allow Commands", "value": false },
+        { "type": "toggle", "label": "Auto-Reload", "value": true },
+        { "type": "info", "text": "JavaScript runs in a sandbox with no Java, file or network access. A step limit stops infinite loops." }
+      ]
+    }
+  ];
+
+  window.CRIMSON_ACCENT_THEMES = [
+    { "id": "crimson", "name": "Crimson", "accent": "#AA1A1A", "bright": "#FF3B36" },
+    { "id": "warped", "name": "Warped", "accent": "#1A7A2A", "bright": "#33DD44" },
+    { "id": "ocean", "name": "Ocean", "accent": "#1A6AAA", "bright": "#33AAFF" },
+    { "id": "royal", "name": "Royal", "accent": "#7A2AD1", "bright": "#AA66FF" },
+    { "id": "sunset", "name": "Sunset", "accent": "#E06A1A", "bright": "#FF9944" },
+    { "id": "cyan", "name": "Cyan", "accent": "#1A9AAA", "bright": "#33DDFF" },
+    { "id": "pink", "name": "Pink", "accent": "#D12A7A", "bright": "#FF66AA" },
+    { "id": "gold", "name": "Gold", "accent": "#C49A1A", "bright": "#FFCC33" },
+    { "id": "lime", "name": "Lime", "accent": "#7AAA1A", "bright": "#AAEE33" },
+    { "id": "violet", "name": "Violet", "accent": "#4A3AD1", "bright": "#7766FF" },
+    { "id": "forest", "name": "Forest", "accent": "#1A5A3A", "bright": "#33AA66" },
+    { "id": "mono", "name": "Mono", "accent": "#E8E8E8", "bright": "#FFFFFF" },
+    { "id": "midnight", "name": "Midnight", "accent": "#1F3F8F", "bright": "#6F9CFF" },
+    { "id": "frost", "name": "Frost", "accent": "#7AB8D4", "bright": "#BFE8F5" },
+    { "id": "ember", "name": "Ember", "accent": "#C22A0A", "bright": "#FF5522" },
+    { "id": "mint", "name": "Mint", "accent": "#3AA87A", "bright": "#7AE8B8" },
+    { "id": "lavender", "name": "Lavender", "accent": "#8A6AD4", "bright": "#BFA8F0" },
+    { "id": "blood", "name": "Blood", "accent": "#8F1A1A", "bright": "#FF4D4D" },
+    { "id": "void", "name": "Void", "accent": "#2A1B44", "bright": "#A875FF" },
+    { "id": "emerald", "name": "Emerald", "accent": "#0A6A3A", "bright": "#22CC66" },
+    { "id": "rose", "name": "Rose", "accent": "#B86A7A", "bright": "#E8A8B8" },
+    { "id": "slime", "name": "Slime", "accent": "#44CC00", "bright": "#88FF22" }
+  ];
+
+  window.CRIMSON_FULL_THEMES = [
+    {
+      "id": "winter",
+      "name": "Winter",
+      "note": "Ice blue, snowman",
+      "accent": "#38BDF8",
+      "bright": "#BAE6FD",
+      "palette": {
+        "accent": "#38BDF8", "bright": "#BAE6FD", "win": "#0A182E", "panel": "#0E2A4A",
+        "sideTop": "#0E2A4A", "sideBottom": "#07162A", "card": "#123253", "cardHi": "#1B446A",
+        "border": "#6AA9D6", "text": "#F0F9FF", "dim": "#8FB7D9", "off": "#2A4D6E",
+        "searchBg": "#061224", "chipBg": "rgba(56,189,248,.22)", "chipText": "#BAE6FD",
+        "sideText": "#C7E4FF", "sideActive": "#FFFFFF", "sideActiveBg": "rgba(255,255,255,.2)",
+        "sideHover": "rgba(255,255,255,.1)", "radius": "14px"
+      }
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "note": "Egg white, chicken",
+      "accent": "#E63946",
+      "bright": "#F4B942",
+      "palette": {
+        "accent": "#E63946", "bright": "#B8860B", "win": "#FFFCF2", "panel": "#FFF8E7",
+        "sideTop": "#C1272D", "sideBottom": "#9D1B23", "card": "#FFF8E7", "cardHi": "#FFF1CF",
+        "border": "#C99758", "text": "#3B2314", "dim": "#8A6D4B", "off": "#E8DCC3",
+        "searchBg": "#FFF8E7", "chipBg": "rgba(244,185,66,.32)", "chipText": "#7C4A03",
+        "sideText": "#FFF7E6", "sideActive": "#9D1B23", "sideActiveBg": "#FFF7E6",
+        "sideHover": "rgba(255,255,255,.14)", "radius": "15px"
+      }
+    },
+    {
+      "id": "brown_chicken",
+      "name": "Brown Chicken",
+      "note": "Brown hen",
+      "accent": "#B33A2B",
+      "bright": "#C46A12",
+      "palette": {
+        "accent": "#B33A2B", "bright": "#C46A12", "win": "#FFF6EA", "panel": "#FFF1DE",
+        "sideTop": "#7A2E1D", "sideBottom": "#5C1F12", "card": "#FFF1DE", "cardHi": "#FFE3C2",
+        "border": "#D3A06F", "text": "#3A2010", "dim": "#7A5230", "off": "#E8D3B8",
+        "searchBg": "#FFF1DE", "chipBg": "rgba(240,138,36,.3)", "chipText": "#7C3A03",
+        "sideText": "#FFF6EA", "sideActive": "#5C1F12", "sideActiveBg": "#FFF6EA",
+        "sideHover": "rgba(255,255,255,.14)", "radius": "15px"
+      }
+    },
+    {
+      "id": "mochi",
+      "name": "Mochi",
+      "note": "Pink, lavender",
+      "accent": "#FF7FB6",
+      "bright": "#FFB3D6",
+      "palette": {
+        "accent": "#FF7FB6", "bright": "#FFB3D6", "win": "#17111A", "panel": "#221926",
+        "sideTop": "#221926", "sideBottom": "#140E1A", "card": "#281C2D", "cardHi": "#35243C",
+        "border": "#6B4A76", "text": "#F7F4FA", "dim": "#C9B8D4", "off": "#4A3552",
+        "searchBg": "#120D16", "chipBg": "rgba(255,156,198,.2)", "chipText": "#FFB8D9",
+        "sideText": "#D9C7E4", "sideActive": "#FFFFFF", "sideActiveBg": "rgba(255,127,182,.24)",
+        "sideHover": "rgba(255,127,182,.12)", "radius": "12px"
+      }
+    }
+  ];
+})();
