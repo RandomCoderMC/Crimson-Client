@@ -1,0 +1,49 @@
+name: Crimson review
+description: Submit a Crimson Client review for approval on the website
+title: "[Review] "
+labels: ["review-pending"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reviewing Crimson. Submitting this issue sends your review
+        for approval. It appears on the website only after the
+        `review-approved` label is added; removing that label or closing
+        this issue hides it again.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      description: The name shown with your review, for example your Minecraft username.
+      placeholder: Minecraft username
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      description: 5 is best.
+      options:
+        - "5"
+        - "4"
+        - "3"
+        - "2"
+        - "1"
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Review
+      description: What did you like? What should improve?
+      placeholder: What did you like? What should improve?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The Crimson version you tried.
+      placeholder: Crimson 4.6.3
+    validations:
+      required: false
