@@ -51,8 +51,9 @@ export default {
       return json(env, { file, lifetime, today: todayCount });
     }
 
-    if (url.pathname === "/counts" && request.method === "GET") {
+    if ((url.pathname === "/counts" || url.pathname === "/totals") && request.method === "GET") {
       const files = {};
+      const total = { lifetime: 0, last30Days: 0 };
       const now = new Date();
       for (const file of FILES) {
         const lifetime = await getNumber(env.COUNTERS, `lifetime:${file}`);
@@ -62,8 +63,13 @@ export default {
           last30Days += await getNumber(env.COUNTERS, `day:${file}:${dayKey(date)}`);
         }
         files[file] = { lifetime, last30Days };
+        total.lifetime += lifetime;
+        total.last30Days += last30Days;
       }
-      return json(env, { files, generatedAt: new Date().toISOString() });
+      if (url.pathname === "/totals") {
+        return json(env, { total, generatedAt: new Date().toISOString() });
+      }
+      return json(env, { total, files, generatedAt: new Date().toISOString() });
     }
 
     return json(env, { error: "not found" }, 404);
