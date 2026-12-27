@@ -1,7 +1,7 @@
 // Crimson download counter: Cloudflare Worker + KV.
 // Counts download-button clicks per file. Stores no personal data:
 // only aggregate counters by file and UTC day.
-const FILES = ["injector", "jar-26.4", "jar-26.3", "jar-26.2"];
+const FILES = ["injector", "jar-26.4", "jar-26.3", "jar-26.2", "source"];
 
 function corsHeaders(env) {
   return {
