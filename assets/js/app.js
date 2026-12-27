@@ -67,6 +67,11 @@
     catalogGrid: $("#moduleGrid"),
     catalogEmpty: $("#moduleEmpty"),
     catalogEmptyReset: $("#moduleEmptyReset"),
+    siteSearch: $("#siteSearch"),
+    siteSearchInput: $("#siteSearchInput"),
+    siteSearchClear: $("#siteSearchClear"),
+    siteSearchResults: $("#siteSearchResults"),
+    siteSearchStatus: $("#siteSearchStatus"),
     moduleDetail: $("#moduleDetail"),
     moduleDetailContent: $("#moduleDetailContent")
   };
@@ -1186,7 +1191,11 @@
     if (!el.moduleDetail || el.moduleDetail.hidden) return;
     el.moduleDetail.hidden = true;
     document.body.classList.remove("module-detail-open");
-    if (moduleDetailReturnFocus && document.contains(moduleDetailReturnFocus)) moduleDetailReturnFocus.focus({ preventScroll: true });
+    if (moduleDetailReturnFocus && document.contains(moduleDetailReturnFocus) && moduleDetailReturnFocus.offsetParent !== null) {
+      moduleDetailReturnFocus.focus({ preventScroll: true });
+    } else if (el.navToggle && el.navToggle.offsetParent !== null) {
+      el.navToggle.focus({ preventScroll: true });
+    }
     moduleDetailReturnFocus = null;
   }
   function initModuleDetails() {
@@ -1302,6 +1311,7 @@
     catalog.filter = "all";
     catalog.query = "";
     el.catalogSearch.value = "";
+    syncSiteSearchQuery("");
     renderModules();
   }
 
@@ -1340,6 +1350,7 @@
     if (!el.catalogGrid) return;
     el.catalogSearch.addEventListener("input", () => {
       catalog.query = el.catalogSearch.value;
+      syncSiteSearchQuery(catalog.query);
       renderModules();
     });
     el.catalogSearch.addEventListener("keydown", (e) => {
@@ -1347,12 +1358,14 @@
         e.stopPropagation();
         el.catalogSearch.value = "";
         catalog.query = "";
+        syncSiteSearchQuery("");
         renderModules();
       }
     });
     el.catalogClear.addEventListener("click", () => {
       el.catalogSearch.value = "";
       catalog.query = "";
+      syncSiteSearchQuery("");
       renderModules();
       el.catalogSearch.focus();
     });
@@ -1383,6 +1396,210 @@
     });
     renderCatalogFilters();
     renderModules();
+  }
+
+  /* ------------------------------------------------------------------------
+     Global site search (modules, features, and page sections)
+     ------------------------------------------------------------------------ */
+  function syncSiteSearchQuery(value) {
+    if (!el.siteSearchInput) return;
+    if (el.siteSearchInput.value !== value) el.siteSearchInput.value = value;
+    if (el.siteSearch) el.siteSearch.classList.toggle("has-query", !!value);
+    if (el.siteSearchClear) el.siteSearchClear.hidden = !value;
+  }
+
+  function initSiteSearch() {
+    if (!el.siteSearch || !el.siteSearchInput || !el.siteSearchResults) return;
+
+    const sectionEntries = [
+      { type: "Feature", title: "Feature showcase", desc: "Prime Chunk Finder, AutoMiner, Freecam, Spectre Sky, Scripting, and themes", href: "#features", icon: "sparkles", keywords: "features showcase prime autominer freecam spectre sky scripting themes liquid glass" },
+      { type: "Section", title: "GUI preview", desc: "Try the Crimson menu, themes, settings, and module cards", href: "#gui", icon: "panel", keywords: "gui menu preview themes appearance settings liquid glass" },
+      { type: "Section", title: "All modules", desc: "Browse and filter all 41 visible Crimson modules", href: "#modules", icon: "grid", keywords: "modules catalog list categories search" },
+      { type: "Section", title: "Downloads", desc: "Injector, Fabric jars, source code, sizes, and SHA-256 checksums", href: "#downloads", icon: "download", keywords: "download injector jar fabric source code sha256 checksum version" },
+      { type: "Section", title: "Injector guide", desc: "How to run the universal Crimson injector", href: "#injector-guide", icon: "zap", keywords: "injector inject universal windows guide" },
+      { type: "Section", title: "Install", desc: "Install Crimson with the injector or Fabric jars", href: "#install", icon: "package", keywords: "install setup fabric injector minecraft 26.2 26.3 26.4" },
+      { type: "Section", title: "Reviews", desc: "Read approved player reviews or submit your own", href: "#reviews", icon: "star", keywords: "reviews ratings players feedback submit" }
+    ];
+    const moduleEntries = MODULES.map((mod) => ({
+      type: "Module",
+      title: mod.id === "scripts" ? "Scripting" : mod.name,
+      desc: mod.desc,
+      moduleId: mod.id,
+      icon: mod.icon || "grid",
+      keywords: `${mod.name} ${mod.id} ${mod.cat} ${(mod.tags || []).join(" ")} ${(mod.controls || []).map((ctrl) => ctrl.label || "").join(" ")}`
+    }));
+    const entries = [...moduleEntries, ...sectionEntries];
+    const suggestions = ["primechunkfinder", "autominer", "storageesp", "freecam", "xray"]
+      .map((id) => entries.find((entry) => entry.moduleId === id))
+      .filter(Boolean)
+      .concat(sectionEntries.filter((entry) => ["Downloads", "Reviews"].includes(entry.title)));
+
+    let results = [];
+    let activeIndex = -1;
+
+    const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    function scoreEntry(entry, query, tokens) {
+      const title = normalize(entry.title);
+      const keywords = normalize(entry.keywords);
+      const desc = normalize(entry.desc);
+      const haystack = `${title} ${keywords} ${desc}`;
+      if (!tokens.every((token) => haystack.includes(token))) return -1;
+      let score = entry.type === "Module" ? 20 : 8;
+      if (title === query) score += 120;
+      else if (title.startsWith(query)) score += 80;
+      else if (title.includes(query)) score += 55;
+      tokens.forEach((token) => {
+        if (title.split(" ").some((word) => word.startsWith(token))) score += 18;
+        else if (title.includes(token)) score += 12;
+        if (keywords.includes(token)) score += 5;
+        if (desc.includes(token)) score += 2;
+      });
+      return score;
+    }
+
+    function closeResults() {
+      el.siteSearchResults.hidden = true;
+      el.siteSearchInput.setAttribute("aria-expanded", "false");
+      el.siteSearchInput.removeAttribute("aria-activedescendant");
+      activeIndex = -1;
+    }
+
+    function setActive(index) {
+      const options = $$(".site-search-option", el.siteSearchResults);
+      if (!options.length) { activeIndex = -1; return; }
+      activeIndex = (index + options.length) % options.length;
+      options.forEach((option, i) => {
+        const active = i === activeIndex;
+        option.classList.toggle("is-active", active);
+        option.setAttribute("aria-selected", String(active));
+        if (active) {
+          el.siteSearchInput.setAttribute("aria-activedescendant", option.id);
+          option.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    function renderResults() {
+      const rawQuery = el.siteSearchInput.value.trim();
+      const query = normalize(rawQuery);
+      const tokens = query ? query.split(/\s+/) : [];
+      results = query
+        ? entries.map((entry) => ({ entry, score: scoreEntry(entry, query, tokens) }))
+          .filter((item) => item.score >= 0)
+          .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
+          .slice(0, 9)
+          .map((item) => item.entry)
+        : suggestions;
+
+      const heading = query ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Popular searches";
+      el.siteSearchResults.innerHTML = results.length ? `
+        <p class="site-search-heading">${esc(heading)}</p>
+        ${results.map((entry, i) => `
+          <div class="site-search-option" id="siteSearchOption${i}" role="option" aria-selected="false" data-site-search-index="${i}">
+            <span class="site-search-option-icon">${icon(entry.icon)}</span>
+            <span class="site-search-option-copy"><strong>${esc(entry.title)}</strong><span>${esc(entry.desc)}</span></span>
+            <span class="site-search-option-type">${esc(entry.type)}</span>
+          </div>`).join("")}
+        <p class="site-search-footer">Arrow keys to choose · Enter to open · Esc to close</p>`
+        : `<div class="site-search-empty"><strong>No matches for “${esc(rawQuery)}”.</strong>Try a module name, category, download, install, or reviews.</div>`;
+
+      el.siteSearchResults.hidden = false;
+      el.siteSearchInput.setAttribute("aria-expanded", "true");
+      if (el.siteSearchStatus) {
+        el.siteSearchStatus.textContent = query
+          ? `${results.length} search result${results.length === 1 ? "" : "s"} available.`
+          : "Popular Crimson searches available.";
+      }
+      setActive(results.length ? 0 : -1);
+    }
+
+    function selectResult(entry) {
+      if (!entry) return;
+      closeResults();
+      closeMobileNav();
+      if (entry.moduleId) {
+        openModuleDetail(entry.moduleId, el.siteSearchInput);
+        return;
+      }
+      const target = document.querySelector(entry.href);
+      if (!target) return;
+      try { window.history.pushState(null, "", entry.href); } catch (err) { /* file:// may block this */ }
+      target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
+
+    function clearSearch(focusInput) {
+      el.siteSearchInput.value = "";
+      syncSiteSearchQuery("");
+      catalog.query = "";
+      if (el.catalogSearch) el.catalogSearch.value = "";
+      renderModules();
+      renderResults();
+      if (focusInput) el.siteSearchInput.focus();
+    }
+
+    el.siteSearchInput.addEventListener("focus", renderResults);
+    el.siteSearchInput.addEventListener("input", () => {
+      const value = el.siteSearchInput.value;
+      syncSiteSearchQuery(value);
+      catalog.query = value;
+      if (el.catalogSearch) el.catalogSearch.value = value;
+      renderModules();
+      renderResults();
+    });
+    el.siteSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (el.siteSearchResults.hidden) renderResults();
+        else setActive(activeIndex + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (e.key === "Home" && !el.siteSearchResults.hidden) {
+        e.preventDefault(); setActive(0);
+      } else if (e.key === "End" && !el.siteSearchResults.hidden) {
+        e.preventDefault(); setActive(results.length - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (el.siteSearchResults.hidden) renderResults();
+        selectResult(results[activeIndex] || results[0]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!el.siteSearchResults.hidden) closeResults();
+        else if (el.siteSearchInput.value) clearSearch(true);
+        else el.siteSearchInput.blur();
+      } else if (e.key === "Tab") {
+        closeResults();
+      }
+    });
+    el.siteSearchResults.addEventListener("mousemove", (e) => {
+      const option = e.target.closest("[data-site-search-index]");
+      if (option) setActive(Number(option.dataset.siteSearchIndex));
+    });
+    el.siteSearchResults.addEventListener("click", (e) => {
+      const option = e.target.closest("[data-site-search-index]");
+      if (option) selectResult(results[Number(option.dataset.siteSearchIndex)]);
+    });
+    if (el.siteSearchClear) {
+      el.siteSearchClear.addEventListener("click", () => clearSearch(true));
+    }
+    document.addEventListener("click", (e) => {
+      if (!el.siteSearch.contains(e.target)) closeResults();
+    });
+    document.addEventListener("keydown", (e) => {
+      const target = e.target;
+      const typing = target && (target.matches("input, textarea, select") || target.isContentEditable);
+      const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+      const commandK = e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey);
+      if ((!slash && !commandK) || (typing && !commandK)) return;
+      if (el.moduleDetail && !el.moduleDetail.hidden) return;
+      e.preventDefault();
+      if (window.innerWidth <= 880 && el.nav && !el.nav.classList.contains("is-open")) {
+        el.nav.classList.add("is-open");
+        el.navToggle.setAttribute("aria-expanded", "true");
+        el.navToggle.setAttribute("aria-label", "Close navigation");
+      }
+      el.siteSearchInput.focus();
+      el.siteSearchInput.select();
+      renderResults();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1569,6 +1786,7 @@
   initReveal();
   initCopyHashes();
   initCatalog();
+  initSiteSearch();
   initPreview();
   initModuleDetails();
 })();
