@@ -585,7 +585,8 @@
     { "id": "void", "name": "Void", "accent": "#2A1B44", "bright": "#A875FF" },
     { "id": "emerald", "name": "Emerald", "accent": "#0A6A3A", "bright": "#22CC66" },
     { "id": "rose", "name": "Rose", "accent": "#B86A7A", "bright": "#E8A8B8" },
-    { "id": "slime", "name": "Slime", "accent": "#44CC00", "bright": "#88FF22" }
+    { "id": "slime", "name": "Slime", "accent": "#44CC00", "bright": "#88FF22" },
+    { "id": "pink-lavender", "name": "Pink Lavender", "accent": "#FF7FB6", "bright": "#FFB3D6" }
   ];
 
   window.CRIMSON_FULL_THEMES = [
@@ -633,21 +634,7 @@
         "sideText": "#FFF6EA", "sideActive": "#5C1F12", "sideActiveBg": "#FFF6EA",
         "sideHover": "rgba(255,255,255,.14)", "radius": "15px"
       }
-    },
-    {
-      "id": "mochi",
-      "name": "Mochi",
-      "note": "Pink, lavender",
-      "accent": "#FF7FB6",
-      "bright": "#FFB3D6",
-      "palette": {
-        "accent": "#FF7FB6", "bright": "#FFB3D6", "win": "#17111A", "panel": "#221926",
-        "sideTop": "#221926", "sideBottom": "#140E1A", "card": "#281C2D", "cardHi": "#35243C",
-        "border": "#6B4A76", "text": "#F7F4FA", "dim": "#C9B8D4", "off": "#4A3552",
-        "searchBg": "#120D16", "chipBg": "rgba(255,156,198,.2)", "chipText": "#FFB8D9",
-        "sideText": "#D9C7E4", "sideActive": "#FFFFFF", "sideActiveBg": "rgba(255,127,182,.24)",
-        "sideHover": "rgba(255,127,182,.12)", "radius": "12px"
-      }
+
     }
   ];
 })();

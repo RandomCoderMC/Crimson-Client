@@ -66,7 +66,9 @@
     catalogReset: $("#moduleReset"),
     catalogGrid: $("#moduleGrid"),
     catalogEmpty: $("#moduleEmpty"),
-    catalogEmptyReset: $("#moduleEmptyReset")
+    catalogEmptyReset: $("#moduleEmptyReset"),
+    moduleDetail: $("#moduleDetail"),
+    moduleDetailContent: $("#moduleDetailContent")
   };
 
   /* ------------------------------------------------------------------------
@@ -325,7 +327,7 @@
     const chip = exp
       ? '<span class="cg-chip cg-chip-warn">Experimental</span>'
       : `<span class="cg-chip">${esc(m.cat)}</span>`;
-    return `<article class="cg-card${on ? " is-on" : ""}" data-id="${esc(m.id)}" tabindex="0" aria-label="${esc(m.name)}: press Enter to toggle, right-click for settings">
+    return `<article class="cg-card${on ? " is-on" : ""}" data-id="${esc(m.id)}" tabindex="0" aria-haspopup="dialog" aria-label="View ${esc(m.name)} details">
   <div class="cg-card-head">
     <div class="cg-card-title">${icon(m.icon)}<span>${esc(m.name)}</span></div>
   </div>
@@ -955,7 +957,7 @@
           return;
         }
       }
-      toggleModule(id);
+      openModuleDetail(id, card);
     });
 
     el.grid.addEventListener("keydown", (e) => {
@@ -964,7 +966,7 @@
       const card = e.target.closest(".cg-card");
       if (!card) return;
       e.preventDefault();
-      toggleModule(card.dataset.id);
+      openModuleDetail(card.dataset.id, card);
     });
 
     el.grid.addEventListener("contextmenu", (e) => {
@@ -1138,6 +1140,89 @@
     renderMenu({ grid: { resetScroll: true } });
   }
 
+
+  /* ------------------------------------------------------------------------
+     Clickable module detail modal (catalog, GUI preview, showcase, hero)
+     ------------------------------------------------------------------------ */
+  let moduleDetailReturnFocus = null;
+  function settingSummary(ctrl) {
+    if (ctrl.type === "toggle") return ctrl.value ? "On by default" : "Off by default";
+    if (ctrl.type === "slider") return `${formatControlValue(ctrl)} · ${ctrl.min}–${ctrl.max}`;
+    if (ctrl.type === "cycle") return (ctrl.options || []).join(" / ");
+    if (ctrl.type === "action") return "In-game action";
+    if (ctrl.type === "info") return ctrl.text || "";
+    return "";
+  }
+  function openModuleDetail(id, trigger) {
+    const mod = BY_ID.get(id);
+    if (!mod || !el.moduleDetail || !el.moduleDetailContent) return;
+    moduleDetailReturnFocus = trigger || document.activeElement;
+    const controls = state.controls[id] || mod.controls || [];
+    const settings = controls.length ? controls.map((ctrl) => {
+      const label = ctrl.type === "info" ? "Note" : (ctrl.label || "Setting");
+      return `<li><strong>${esc(label)}</strong><span>${esc(settingSummary(ctrl))}</span></li>`;
+    }).join("") : '<li><strong>Settings</strong><span>Managed in the GUI drawer</span></li>';
+    const tags = (mod.tags || []).map((tag) => `<span>${esc(tag)}</span>`).join("");
+    el.moduleDetailContent.innerHTML = `
+      <div class="module-detail-head">
+        <span class="module-detail-icon">${icon(mod.icon)}</span>
+        <div><p class="module-detail-cat">${esc(mod.cat)}${mod.experimental ? " · Experimental" : ""}</p>
+        <h2 id="moduleDetailTitle">${esc(mod.name)}</h2></div>
+      </div>
+      <p class="module-detail-desc" id="moduleDetailDesc">${esc(mod.desc)}</p>
+      ${tags ? `<div class="module-detail-tags">${tags}</div>` : ""}
+      <h3>Settings</h3>
+      <ul class="module-setting-list">${settings}</ul>
+      <div class="module-detail-actions">
+        <button class="btn btn-primary" type="button" data-module-detail-preview="${esc(mod.id)}">Open in GUI preview ${icon("arrow-right")}</button>
+        <button class="btn btn-secondary" type="button" data-module-detail-close>Close</button>
+      </div>`;
+    el.moduleDetail.hidden = false;
+    document.body.classList.add("module-detail-open");
+    const closeBtn = el.moduleDetail.querySelector(".module-detail-close");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModuleDetail() {
+    if (!el.moduleDetail || el.moduleDetail.hidden) return;
+    el.moduleDetail.hidden = true;
+    document.body.classList.remove("module-detail-open");
+    if (moduleDetailReturnFocus && document.contains(moduleDetailReturnFocus)) moduleDetailReturnFocus.focus({ preventScroll: true });
+    moduleDetailReturnFocus = null;
+  }
+  function initModuleDetails() {
+    if (!el.moduleDetail) return;
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-module-detail]");
+      if (trigger) { openModuleDetail(trigger.dataset.moduleDetail, trigger); return; }
+      if (e.target.closest("[data-module-detail-close]")) { closeModuleDetail(); return; }
+      const preview = e.target.closest("[data-module-detail-preview]");
+      if (preview) {
+        const id = preview.dataset.moduleDetailPreview;
+        closeModuleDetail();
+        openInPreview(id);
+        return;
+      }
+      if (e.target === el.moduleDetail) closeModuleDetail();
+    });
+    document.addEventListener("keydown", (e) => {
+      const trigger = e.target.closest && e.target.closest("[data-module-detail][role='button']");
+      if (trigger && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openModuleDetail(trigger.dataset.moduleDetail, trigger);
+        return;
+      }
+      if (el.moduleDetail.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeModuleDetail(); return; }
+      if (e.key !== "Tab") return;
+      const focusables = $$("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])", el.moduleDetail)
+        .filter((node) => !node.disabled && node.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }, true);
+  }
+
   /* ------------------------------------------------------------------------
      Module catalog
      ------------------------------------------------------------------------ */
@@ -1172,7 +1257,7 @@
     const controlCount = (m.controls || []).length;
     const note = m.id === "scripts" ? "Scripting tab" : `${controlCount} control${controlCount === 1 ? "" : "s"}`;
     const tags = (m.tags || []).map((t) => `<span class="mod-tag">${esc(t)}</span>`).join("");
-    return `<article class="mod-card${exp ? " is-exp" : ""}" style="--cat:${esc(color)};animation-delay:${delay}ms">
+    return `<article class="mod-card${exp ? " is-exp" : ""}" data-module-card="${esc(m.id)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ${esc(m.name)} details" style="--cat:${esc(color)};animation-delay:${delay}ms">
       <div class="mod-top">
         <span class="mod-icon">${icon(m.icon)}</span>
         <div class="mod-badges">${exp ? '<span class="mod-exp">Experimental</span>' : ""}<span class="mod-cat">${esc(m.cat)}</span></div>
@@ -1284,8 +1369,17 @@
     });
     el.catalogGrid.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-open-preview]");
-      if (!btn) return;
-      openInPreview(btn.dataset.openPreview);
+      if (btn) { openInPreview(btn.dataset.openPreview); return; }
+      const card = e.target.closest("[data-module-card]");
+      if (card) openModuleDetail(card.dataset.moduleCard, card);
+    });
+    el.catalogGrid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("button")) return;
+      const card = e.target.closest("[data-module-card]");
+      if (!card) return;
+      e.preventDefault();
+      openModuleDetail(card.dataset.moduleCard, card);
     });
     renderCatalogFilters();
     renderModules();
@@ -1476,4 +1570,5 @@
   initCopyHashes();
   initCatalog();
   initPreview();
+  initModuleDetails();
 })();
