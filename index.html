@@ -10,6 +10,19 @@
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (() => {
+      let theme = "dark";
+      try {
+        const saved = localStorage.getItem("crimson-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <script src="assets/js/theme.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +43,7 @@
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></symbol>
     <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M7 6.5a7.5 7.5 0 1 0 10 0"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.2-1 2.2-2 0-1.7-1.3-2-1.3-3.2 0-1 .8-1.8 2-1.8H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="14.5" cy="7.5" r=".8"/></symbol>
@@ -176,8 +190,12 @@
         <a href="#downloads">Downloads</a>
         <a href="#injector-guide">Injector</a>
         <a href="#reviews">Reviews</a>
-        <a href="#reviews">Reviews</a>
         <a href="#install">Install</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <span class="theme-toggle-label">Light</span>
+        </button>
         <a class="btn btn-primary btn-sm nav-download" href="#downloads">
           <svg aria-hidden="true"><use href="#i-download"/></svg>
           Download <span>4.6.3</span>
@@ -461,13 +479,20 @@
     <!-- ============================================================ DOWNLOAD STATS -->
     <section class="download-stats-section" aria-label="Crimson download statistics">
       <div class="container">
-        <div class="download-stats-wrap" data-reveal>
-          <div class="download-total-stats" aria-label="Total Crimson downloads" aria-live="polite">
+        <div class="download-total-stats" data-reveal aria-label="Total Crimson downloads" aria-live="polite">
+          <div class="download-total-copy">
+            <span class="download-total-label">Downloads on Crimson</span>
+            <span class="download-total-note">Every build below, counted together.</span>
+          </div>
+          <div class="download-total-main">
             <strong class="download-total-number" data-total-lifetime>—</strong>
             <span class="download-total-pill"><span aria-hidden="true">↗</span> +<span data-total-30d>—</span> downloads in past 30 days</span>
-            <span class="download-total-label">Downloads on Crimson</span>
-            <span class="download-total-note">Injector, Fabric jars, and source counted together.</span>
           </div>
+          <ul class="download-total-parts" aria-label="Counted downloads">
+            <li>Universal injector</li>
+            <li>Fabric jars</li>
+            <li>Source code</li>
+          </ul>
         </div>
       </div>
     </section>
