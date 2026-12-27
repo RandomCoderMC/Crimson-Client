@@ -16,7 +16,7 @@
       try {
         const saved = localStorage.getItem("crimson-theme");
         if (saved === "light" || saved === "dark") theme = saved;
-        else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+        /* No saved choice always defaults to dark, never the system theme. */
       } catch (_) {}
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
@@ -359,9 +359,9 @@
             <div class="showcase-copy">
               <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-pickaxe"/></svg> Automation</p>
               <h3>Let the tunnel<br>run itself.</h3>
-              <p>No Logic AutoMiner keeps the route moving with straight tunnels, drill and crawl patterns, hazard avoidance, mending, auto-sell and low-durability protection. The Donut tab keeps the tools you reach for together.</p>
+              <p>AutoMiner keeps the route moving with straight tunnels, drill and crawl patterns, hazard avoidance, mending, auto-sell and low-durability protection. The Donut tab keeps the tools you reach for together.</p>
               <div class="showcase-actions">
-                <button class="showcase-module" type="button" data-module-detail="autominer">No Logic AutoMiner <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <button class="showcase-module" type="button" data-module-detail="autominer">AutoMiner <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 <a class="showcase-module" href="#modules">Explore Donut modules <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
               <ul class="showcase-points"><li>2×1, 1×1 crawl and 3×3 drill</li><li>Hazard-aware routing</li><li>Mend, sell and logoff safeguards</li></ul>
@@ -771,39 +771,6 @@
     </section>
 
     <!-- ============================================================ INSTALL -->
-    <section class="section reviews-section" id="reviews">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-head-main">
-            <p class="eyebrow">Reviews</p>
-            <h2>What players <span class="text-gradient">are saying.</span></h2>
-            <p>Real reviews from Crimson users will appear here. No fake testimonials, ratings, or user counts.</p>
-          </div>
-        </div>
-        <div class="reviews-empty" data-reveal>
-          <h3>No reviews yet</h3>
-          <p>Be the first to review Crimson 4.6.3 after you try it.</p>
-        </div>
-        <form class="review-form" id="reviewForm" data-reveal>
-          <label>Your name <input name="name" type="text" maxlength="40" placeholder="Minecraft username" required></label>
-          <label>Rating
-            <select name="rating" required>
-              <option value="">Choose a rating</option>
-              <option value="5">★★★★★</option>
-              <option value="4">★★★★☆</option>
-              <option value="3">★★★☆☆</option>
-              <option value="2">★★☆☆☆</option>
-              <option value="1">★☆☆☆☆</option>
-            </select>
-          </label>
-          <label>Review <textarea name="review" maxlength="600" placeholder="What did you like? What should improve?" required></textarea></label>
-          <button class="btn btn-primary" type="submit">Submit review</button>
-          <p class="review-note">Reviews are saved in this browser until the review backend is connected.</p>
-        </form>
-        <div class="reviews-list" id="reviewsList" aria-live="polite"></div>
-      </div>
-    </section>
-
     <section class="section install-section" id="install">
       <div class="container">
         <div class="section-head split" data-reveal>
@@ -953,6 +920,45 @@
         </div>
       </div>
     </section>
+    <!-- ============================================================ REVIEWS (bottom of page, before footer) -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="eyebrow">Reviews</p>
+            <h2>What players <span class="text-gradient">are saying.</span></h2>
+            <p>Real reviews from Crimson users, submitted through GitHub and shown here after approval. No fake testimonials, ratings, or user counts.</p>
+          </div>
+        </div>
+        <p class="reviews-status" id="reviewsStatus" role="status" aria-live="polite">Loading approved reviews…</p>
+        <div class="reviews-empty" id="reviewsEmpty" data-reveal>
+          <h3>No reviews yet</h3>
+          <p>Be the first to review Crimson 4.6.3 after you try it.</p>
+        </div>
+        <div class="reviews-list" id="reviewsList" aria-live="polite"></div>
+        <form class="review-form" id="reviewForm" data-reveal>
+          <label>Your name <input name="name" type="text" maxlength="40" placeholder="Minecraft username" required></label>
+          <label>Rating
+            <select name="rating" required>
+              <option value="">Choose a rating</option>
+              <option value="5">★★★★★</option>
+              <option value="4">★★★★☆</option>
+              <option value="3">★★★☆☆</option>
+              <option value="2">★★☆☆☆</option>
+              <option value="1">★☆☆☆☆</option>
+            </select>
+          </label>
+          <label>Review <textarea name="review" maxlength="600" placeholder="What did you like? What should improve?" required></textarea></label>
+          <div class="review-form-actions">
+            <button class="btn btn-primary" type="submit">Submit review on GitHub</button>
+            <button class="btn btn-ghost" type="button" id="reviewClearDraft">Clear draft</button>
+          </div>
+          <p class="review-note">Submitting opens a prefilled GitHub issue in RandomCoderMC/Crimson-Client (a GitHub account is required) labeled <code>review-pending</code>. Your review appears here only after it is approved with the <code>review-approved</code> label; removing that label or closing the issue hides it again. Until you submit on GitHub, your text is kept only as a draft in this browser.</p>
+          <p class="review-note" id="reviewSubmitStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -985,33 +991,6 @@
   <script src="assets/js/modules.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 
-<script>
-(() => {
-  const form = document.getElementById('reviewForm');
-  const list = document.getElementById('reviewsList');
-  const empty = document.querySelector('.reviews-empty');
-  if (!form || !list) return;
-  const key = 'crimson-reviews';
-  const load = () => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
-  const save = (reviews) => localStorage.setItem(key, JSON.stringify(reviews));
-  const esc = (v) => String(v).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const render = () => {
-    const reviews = load();
-    if (empty) empty.hidden = reviews.length > 0;
-    list.innerHTML = reviews.map(r => `<article class="review-card"><h3>${esc(r.name)}</h3><p>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</p><p>${esc(r.review)}</p></article>`).join('');
-  };
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const reviews = load();
-    reviews.unshift({ name: String(data.get('name')).trim(), rating: Number(data.get('rating')), review: String(data.get('review')).trim(), date: new Date().toISOString() });
-    save(reviews.slice(0, 50));
-    form.reset();
-    render();
-  });
-  render();
-})();
-</script>
   
   <div class="module-detail-backdrop" id="moduleDetail" hidden>
     <section class="module-detail" role="dialog" aria-modal="true" aria-labelledby="moduleDetailTitle" aria-describedby="moduleDetailDesc">
@@ -1019,6 +998,7 @@
       <div id="moduleDetailContent"></div>
     </section>
   </div>
+<script src="assets/js/reviews.js" defer></script>
 <script src="assets/js/counters.js"></script>
 </body>
 </html>
