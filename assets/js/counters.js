@@ -9,11 +9,11 @@ const COUNTER_API_BASE = "";
   "use strict";
   const fmt = (n) => Number.isFinite(n) ? n.toLocaleString() : "—";
   const fileKeys = {
-    "crimson-injector-2.2.82.exe": "injector",
-    "crimson-client-4.6.3+26.4.jar": "jar-26.4",
-    "crimson-client-4.6.3+26.3.jar": "jar-26.3",
-    "crimson-client-4.6.3+26.2.jar": "jar-26.2",
-    "crimson-client-4.6.3-source.zip": "source"
+    "crimson-injector-2.2.83.exe": "injector",
+    "crimson-client-4.7.0+26.4.jar": "jar-26.4",
+    "crimson-client-4.7.0+26.3.jar": "jar-26.3",
+    "crimson-client-4.7.0+26.2.jar": "jar-26.2",
+    "crimson-client-4.7.0-source.zip": "source"
   };
 
   function totalsFrom(data) {

@@ -16,22 +16,22 @@
   var TOPICS = [
     {
       keys: ["what is crimson", "about crimson", "what does crimson do", "tell me about"],
-      text: "Crimson Client 4.6.3 is a dark-red Fabric utility client for Minecraft 26.2–26.4, built by RandomCoderMC. It has 41 visible modules, 4 themes plus custom accents, a scripting engine, and a universal Windows injector (2.2.82). Featured AutoMiner leads the showcase.",
+      text: "Crimson Client 4.7.0 is a dark-red Fabric utility client for Minecraft 26.2–26.4, built by RandomCoderMC. It has 42 visible modules, 4 themes plus custom accents, a scripting engine, and a universal Windows injector (2.2.83). Featured AutoMiner leads the showcase.",
       links: [["#features", "See features"], ["#modules", "Browse modules"]]
     },
     {
       keys: ["download", "get crimson", "where do i get", "which file", "which one should"],
-      text: "Two routes: the universal injector (crimson-injector-2.2.82.exe, 7.36 MB, Windows) bundles client 4.6.3 and covers Minecraft 26.4.1, 26.4, 26.3 and 26.2 with no JDK needed. Or grab the Fabric jar for your exact version: 26.4 (2.51 MB), 26.3 (2.49 MB) or 26.2 (2.48 MB). The source code zip (1.23 MB) is there too. Every download shows its real SHA-256 checksum.",
+      text: "Two routes: the universal injector (crimson-injector-2.2.83.exe, 7.40 MB, Windows) bundles client 4.7.0 and covers Minecraft 26.4.1, 26.4, 26.3 and 26.2 with no JDK needed. Or grab the Fabric jar for your exact version: 26.4 (2.53 MB), 26.3 (2.50 MB) or 26.2 (2.50 MB). The source code zip (1.66 MB) is there too. Every download shows its real SHA-256 checksum.",
       links: [["#downloads", "Go to downloads"]]
     },
     {
       keys: ["injector", "inject", "hot inject", "hot-inject"],
-      text: "Start Minecraft 26.4.1, 26.4, 26.3 or 26.2 and stop at the main menu, then run crimson-injector-2.2.82.exe on Windows x64 (no Java or JDK needed). Click Refresh, pick your running game, choose a GUI surface — In-game, External desktop window, or Web at 127.0.0.1 — then click Inject and press \\ in game to open the menu. Keep the injector open while you play, especially for External and Web. The same exe can also install a Fabric jar for you.",
+      text: "Start Minecraft 26.4.1, 26.4, 26.3 or 26.2 and stop at the main menu, then run crimson-injector-2.2.83.exe on Windows x64 (no Java or JDK needed). Click Refresh, pick your running game, choose a GUI surface — In-game, External desktop window, or Web at 127.0.0.1 — then click Inject and press \\ in game to open the menu. Keep the injector open while you play, especially for External and Web. The same exe can also install a Fabric jar for you.",
       links: [["#injector-guide", "Injector guide"], ["#downloads", "Download injector"]]
     },
     {
       keys: ["install", "fabric jar", "mods folder", "manual"],
-      text: "For a manual Fabric install: add Fabric Loader 0.19 or newer for Minecraft 26.2, 26.3 or 26.4, run the game on Java 25, download the 4.6.3 jar that matches your version, and drop it in your mods folder (keep only one Crimson jar). Launch with the Fabric profile and press \\ to open the menu.",
+      text: "For a manual Fabric install: add Fabric Loader 0.19 or newer for Minecraft 26.2, 26.3 or 26.4, run the game on Java 25, download the 4.7.0 jar that matches your version, and drop it in your mods folder (keep only one Crimson jar). Launch with the Fabric profile and press \\ to open the menu.",
       links: [["#install", "Install steps"], ["#downloads", "Download a jar"]]
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       keys: ["version", "supported", "minecraft version", "26.2", "26.3", "26.4", "1.21"],
-      text: "Crimson 4.6.3 supports Minecraft 26.2, 26.3 and 26.4. The universal injector also covers 26.4.1. There is no 1.21.11 Crimson build — the injector and jars are 26.x only.",
+      text: "Crimson 4.7.0 supports Minecraft 26.2, 26.3 and 26.4. The universal injector also covers 26.4.1. There is no 1.21.11 Crimson build — the injector and jars are 26.x only.",
       links: [["#downloads", "Downloads"]]
     },
     {
@@ -61,7 +61,7 @@
     },
     {
       keys: ["search", "find a module", "look up"],
-      text: "Use the search bar in the top navigation — it searches all modules and site sections, filters the module catalog live, and clicking a module result opens its detail panel. You can also press / or Ctrl/Cmd+K to jump to it. Inside the client, the menu header search filters all 41 visible modules.",
+      text: "Use the search bar in the top navigation — it searches all modules and site sections, filters the module catalog live, and clicking a module result opens its detail panel. You can also press / or Ctrl/Cmd+K to jump to it. Inside the client, the menu header search filters all 42 visible modules.",
       links: [["#modules", "Module catalog"]]
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       keys: ["source", "source code", "github", "open source", "code"],
-      text: "The Crimson 4.6.3 source code is downloadable from this site (crimson-client-4.6.3-source.zip, 1.23 MB) and the project lives on GitHub at RandomCoderMC/Crimson-Client. The zip includes client source for 26.2 and 26.3, the addon API, injector source, build scripts and the build log, credited to RandomCoderMC.",
+      text: "The Crimson 4.7.0 source code is downloadable from this site (crimson-client-4.7.0-source.zip, 1.66 MB) and the project lives on GitHub at RandomCoderMC/Crimson-Client. The zip includes client source for 26.2 and 26.3, the addon API, injector source, build scripts and the build log, credited to RandomCoderMC.",
       links: [["#downloads", "Download source"]]
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       keys: ["script", "scripting", "javascript", "rhino", "addon"],
-      text: "Crimson's Scripting tab runs JavaScript files from config/scripts/*.js on a sandboxed Mozilla Rhino engine, with an in-client editor, auto-reload, optional module wrapping and per-script toggles. It is a system tab rather than a normal module card, which is why the catalog counts 41 visible modules.",
+      text: "Crimson's Scripting tab runs JavaScript files from config/scripts/*.js on a sandboxed Mozilla Rhino engine, with an in-client editor, auto-reload, optional module wrapping and per-script toggles. It is a system tab rather than a normal module card, which is why the catalog counts 42 visible modules.",
       links: [["#features", "Feature showcase"]]
     },
     {
@@ -102,8 +102,8 @@
     },
     {
       keys: ["how many modules", "module count", "list modules", "all modules", "categories", "tabs"],
-      text: "Crimson 4.6.3 has 41 visible modules. The menu tabs are All, Enabled, Donut, Finder, Player, Scripting and Favorites — the old Camera and Render categories are merged into Finder. The Donut tab holds only its nine Donut modules. Every module card on this site is clickable for its description, tags and controls.",
-      links: [["#modules", "Browse all 41"]]
+      text: "Crimson 4.7.0 has 42 visible modules. The menu tabs are All, Enabled, Donut, Finder, Player, Scripting and Favorites — the old Camera and Render categories are merged into Finder. The Donut tab holds only its nine Donut modules. Every module card on this site is clickable for its description, tags and controls.",
+      links: [["#modules", "Browse all 42"]]
     },
     {
       keys: ["camera and render", "camera & render", "camera category", "render category", "finder category"],

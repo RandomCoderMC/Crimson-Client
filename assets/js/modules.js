@@ -1,4 +1,4 @@
-/* Crimson Client 4.6.3 — module catalog data, taken from the client jar. */
+/* Crimson Client 4.7.0 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -537,10 +537,22 @@
       "cat": "Player",
       "icon": "home-search",
       "experimental": true,
-      "desc": "Experimental. Marked “Not working” in 4.6.3, Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-55 and search-mine for a base.",
-      "tags": ["Experimental", "Prime-chunk assisted", "Not working in 4.6.3"],
+      "desc": "Experimental. Marked “Not working” in 4.7.0, Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-55 and search-mine for a base.",
+      "tags": ["Experimental", "Prime-chunk assisted", "Not working in 4.7.0"],
       "controls": [
-        { "type": "info", "text": "Marked “Not working” in Crimson 4.6.3. Planned flow: /rtp to a Prime-flagged area, dig to Y=-55 and search-mine until it finds a base." }
+        { "type": "info", "text": "Marked “Not working” in Crimson 4.7.0. Planned flow: /rtp to a Prime-flagged area, dig to Y=-55 and search-mine until it finds a base." }
+      ]
+    },
+    {
+      "id": "donutwheel",
+      "name": "Donut Wheel",
+      "cat": "Player",
+      "icon": "donut",
+      "desc": "Radial wheel for DonutSMP commands: press the wheel key (default V), click a slice. Liquid-glass plate and hub with smooth annulus wedges, hover lift and a gloss rim. Segments are the 7 core Donut commands plus your custom Donut Macros, capped at 16.",
+      "tags": ["Liquid glass", "Wheel key V", "Donut Macros"],
+      "controls": [
+        { "type": "action", "label": "Open wheel", "toast": "The Donut Wheel opens in-game." },
+        { "type": "info", "text": "Toggle arms the wheel. Press V in game, click a slice or hold-release to run it. Esc or click outside to dismiss." }
       ]
     },
     {

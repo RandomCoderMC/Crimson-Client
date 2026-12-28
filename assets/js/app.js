@@ -26,8 +26,7 @@
   const INITIAL_ENABLED = ["storageesp", "playeresp", "nametags", "targethud", "spectresky", "trails"];
   const INITIAL_FAVS = ["storageesp", "playeresp", "xray", "targethud", "reach", "spectresky"];
   const DONUT_PRESET = ["storageesp", "respawnanchoresp", "entityesp", "workbenchesp", "amethystradar"];
-  /* Donut tab contains only these modules, nothing else. "donutwheel" is
-     listed so Donut Wheel appears the moment it exists in the catalog. */
+  /* Donut tab contains only these nine modules, nothing else. */
   const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions"];
   const isDonutModule = (m) => DONUT_MODULES.includes(m.id);
 
@@ -271,7 +270,7 @@
       const isActive = t.id === state.activeTab;
       const count = t.id === "scripting" ? "JS" : String(tabCount(t));
       return `<button class="cg-tab${isActive ? " is-active" : ""}" type="button" data-tab="${t.id}" aria-current="${isActive ? "page" : "false"}">${icon(t.icon)}<span class="cg-tab-label">${t.label}</span><span class="cg-tab-count">${count}</span></button>`;
-    }).join("") + `<div class="cg-sidebar-foot">v4.6.3 · ${THEMES.length} themes</div>`;
+    }).join("") + `<div class="cg-sidebar-foot">v4.7.0 · ${THEMES.length} themes</div>`;
     if (restore) {
       const btn = el.tabs.querySelector(restore);
       if (btn) btn.focus({ preventScroll: true });
@@ -1418,7 +1417,7 @@
     const sectionEntries = [
       { type: "Feature", title: "Feature showcase", desc: "Prime Chunk Finder, AutoMiner, Freecam, Spectre Sky, Scripting, and themes", href: "#features", icon: "sparkles", keywords: "features showcase prime autominer freecam spectre sky scripting themes liquid glass" },
       { type: "Section", title: "GUI preview", desc: "Try the Crimson menu, themes, settings, and module cards", href: "#gui", icon: "panel", keywords: "gui menu preview themes appearance settings liquid glass" },
-      { type: "Section", title: "All modules", desc: "Browse and filter all 41 visible Crimson modules", href: "#modules", icon: "grid", keywords: "modules catalog list categories search" },
+      { type: "Section", title: "All modules", desc: "Browse and filter all 42 visible Crimson modules", href: "#modules", icon: "grid", keywords: "modules catalog list categories search" },
       { type: "Section", title: "Downloads", desc: "Injector, Fabric jars, source code, sizes, and SHA-256 checksums", href: "#downloads", icon: "download", keywords: "download injector jar fabric source code sha256 checksum version" },
       { type: "Section", title: "Injector guide", desc: "How to run the universal Crimson injector", href: "#injector-guide", icon: "zap", keywords: "injector inject universal windows guide" },
       { type: "Section", title: "Install", desc: "Install Crimson with the injector or Fabric jars", href: "#install", icon: "package", keywords: "install setup fabric injector minecraft 26.2 26.3 26.4" },
