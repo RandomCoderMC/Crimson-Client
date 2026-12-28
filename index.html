@@ -238,6 +238,16 @@
           <p class="hero-lead">A dark-red arsenal forged for Minecraft 26.2–26.4.</p>
           <p class="hero-text">See through walls, automate the grind, and open a glass-dark menu that feels as sharp as it plays. <strong>41 visible modules. 4 themes plus custom accents. Zero bloat.</strong></p>
 
+          <button class="hero-featured" type="button" data-module-detail="autominer" aria-haspopup="dialog" aria-label="View featured AutoMiner details">
+            <span class="hero-featured-icon"><svg aria-hidden="true"><use href="#i-pickaxe"/></svg></span>
+            <span class="hero-featured-copy">
+              <span class="featured-badge">Featured</span>
+              <strong>AutoMiner</strong>
+              <span>Drill, crawl, hazard-aware routing, mending and auto-sell.</span>
+            </span>
+            <svg class="hero-featured-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="downloads/crimson-injector-2.2.82.exe" download="crimson-injector-2.2.82.exe">
               <svg aria-hidden="true"><use href="#i-download"/></svg>
@@ -275,6 +285,11 @@
                 <span>Active loadout</span>
                 <span>4 / 41</span>
               </div>
+              <div class="hc-row is-featured" data-module-detail="autominer" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View featured AutoMiner details">
+                <span class="hc-row-ico"><svg><use href="#i-pickaxe"/></svg></span>
+                <div class="hc-row-copy"><strong>AutoMiner <em>Featured</em></strong><span>3×3 drill <i></i> hazard aware</span></div>
+                <span class="hc-pill">ON</span>
+              </div>
               <div class="hc-row" data-module-detail="storageesp" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View StorageESP details">
                 <span class="hc-row-ico"><svg><use href="#i-chest"/></svg></span>
                 <div class="hc-row-copy"><strong>StorageESP</strong><span>12 containers <i></i> nearest 18m</span></div>
@@ -283,11 +298,6 @@
               <div class="hc-row" data-module-detail="playeresp" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Player ESP details">
                 <span class="hc-row-ico"><svg><use href="#i-user-scan"/></svg></span>
                 <div class="hc-row-copy"><strong>Player ESP</strong><span>2 players tracked <i></i> 128m</span></div>
-                <span class="hc-pill">ON</span>
-              </div>
-              <div class="hc-row" data-module-detail="targethud" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View TargetHUD details">
-                <span class="hc-row-ico"><svg><use href="#i-target"/></svg></span>
-                <div class="hc-row-copy"><strong>TargetHUD</strong><span>target locked <i></i> 12.6 hp</span></div>
                 <span class="hc-pill">ON</span>
               </div>
               <div class="hc-row" data-module-detail="spectresky" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Spectre Sky details">
@@ -341,14 +351,33 @@
         <div class="section-head showcase-head" data-reveal>
           <p class="eyebrow">Feature showcase</p>
           <h2>Built for the hunt.<br><span class="text-gradient">Tuned for DonutSMP.</span></h2>
-          <p>Prime signals, storage outlines, tunnel automation and a menu that stays out of your way. Click any highlighted module to see exactly what it does and how it is controlled.</p>
+          <p>Featured AutoMiner leads the showcase, followed by Prime signals, storage outlines and a menu that stays out of your way. Click any highlighted module to see exactly what it does and how it is controlled.</p>
           <div class="showcase-proof" aria-label="Crimson highlights">
             <span><strong>41</strong> visible modules</span><span><strong>4</strong> themes + custom accents</span><span><strong>26.2–26.4</strong> supported</span>
           </div>
         </div>
 
         <div class="showcase-rows">
-          <article class="showcase-row" data-reveal>
+          <article class="showcase-row is-featured" data-reveal>
+            <div class="showcase-copy">
+              <p class="showcase-kicker"><span class="featured-badge">Featured</span><svg aria-hidden="true"><use href="#i-pickaxe"/></svg> Automation</p>
+              <h3>AutoMiner.<br>Let the tunnel run itself.</h3>
+              <p>AutoMiner keeps the route moving with straight tunnels, drill and crawl patterns, hazard avoidance, mending, auto-sell and low-durability protection. The Donut tab keeps the tools you reach for together.</p>
+              <div class="showcase-actions">
+                <button class="showcase-module" type="button" data-module-detail="autominer">AutoMiner <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="showcase-module" href="#modules">Explore Donut modules <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+              <ul class="showcase-points"><li>2×1, 1×1 crawl and 3×3 drill</li><li>Hazard-aware routing</li><li>Mend, sell and logoff safeguards</li></ul>
+            </div>
+            <div class="showcase-visual visual-miner" aria-hidden="true">
+              <div class="tunnel"><span class="tunnel-ring r1"></span><span class="tunnel-ring r2"></span><span class="tunnel-ring r3"></span><span class="tunnel-core"><svg><use href="#i-pickaxe"/></svg></span></div>
+              <div class="visual-stat stat-a"><small>Pattern</small><strong>3×3 drill</strong></div>
+              <div class="visual-stat stat-b"><small>Route</small><strong>Hazard aware</strong></div>
+              <div class="visual-stat stat-c"><small>Donut tab</small><strong>Finder + Info</strong></div>
+            </div>
+          </article>
+
+          <article class="showcase-row is-reverse" data-reveal>
             <div class="showcase-copy">
               <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-radar"/></svg> Finder tools</p>
               <h3>Read the chunks.<br>Spot the storage.</h3>
@@ -364,25 +393,6 @@
               <div class="chunk-grid"><i></i><i></i><i class="hot"></i><i></i><i></i><i class="warm"></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i><i class="warm"></i><i></i></div>
               <div class="visual-alert"><svg><use href="#i-radar"/></svg><span><strong>Prime signal</strong><small>activity below Y=0</small></span><b>ON</b></div>
               <div class="storage-box box-a"><span>Chest</span></div><div class="storage-box box-b"><span>Hopper</span></div></div>
-            </div>
-          </article>
-
-          <article class="showcase-row is-reverse" data-reveal>
-            <div class="showcase-copy">
-              <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-pickaxe"/></svg> Automation</p>
-              <h3>Let the tunnel<br>run itself.</h3>
-              <p>AutoMiner keeps the route moving with straight tunnels, drill and crawl patterns, hazard avoidance, mending, auto-sell and low-durability protection. The Donut tab keeps the tools you reach for together.</p>
-              <div class="showcase-actions">
-                <button class="showcase-module" type="button" data-module-detail="autominer">AutoMiner <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                <a class="showcase-module" href="#modules">Explore Donut modules <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-              </div>
-              <ul class="showcase-points"><li>2×1, 1×1 crawl and 3×3 drill</li><li>Hazard-aware routing</li><li>Mend, sell and logoff safeguards</li></ul>
-            </div>
-            <div class="showcase-visual visual-miner" aria-hidden="true">
-              <div class="tunnel"><span class="tunnel-ring r1"></span><span class="tunnel-ring r2"></span><span class="tunnel-ring r3"></span><span class="tunnel-core"><svg><use href="#i-pickaxe"/></svg></span></div>
-              <div class="visual-stat stat-a"><small>Pattern</small><strong>3×3 drill</strong></div>
-              <div class="visual-stat stat-b"><small>Route</small><strong>Hazard aware</strong></div>
-              <div class="visual-stat stat-c"><small>Donut tab</small><strong>Finder + Info</strong></div>
             </div>
           </article>
 
