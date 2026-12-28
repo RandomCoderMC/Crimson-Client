@@ -1,58 +1,68 @@
-// Total download counters: lifetime + past 30 days.
-// Per-file clicks are still recorded by counter-worker; the page displays only totals.
-// Leave COUNTER_API_BASE empty until the Worker is deployed; counts then
-// show —, never invented numbers. GitHub cannot supply these counts for
-// the current repo-file downloads: only Release assets get a (lifetime
-// only) download_count, with no past-30-days breakdown. See README.md.
-const COUNTER_API_BASE = "";
+// Total download counter: GitHub Releases only.
+// Downloads are hosted as assets on GitHub Releases (tag v4.7.1), and GitHub
+// counts downloads per release asset. This script fetches the public
+// Releases API (no key, no backend) and sums every asset's download_count
+// across all releases into the lifetime total shown on the page.
+// GitHub only provides a lifetime total — there is no past-30-days
+// breakdown — so the page makes no 30-day claim.
+// (The old Cloudflare counter-worker/ backend is retired and unused.)
+// The API response is cached in sessionStorage for 10 minutes to stay
+// well under the unauthenticated rate limit; on any failure the counter
+// keeps showing — rather than an invented number.
 (function () {
   "use strict";
-  const fmt = (n) => Number.isFinite(n) ? n.toLocaleString() : "—";
-  const fileKeys = {
-    "crimson-injector-2.2.83.exe": "injector",
-    "crimson-client-4.7.0+26.4.jar": "jar-26.4",
-    "crimson-client-4.7.0+26.3.jar": "jar-26.3",
-    "crimson-client-4.7.0+26.2.jar": "jar-26.2",
-    "crimson-client-4.7.0-source.zip": "source"
-  };
+  var API_URL = "https://api.github.com/repos/RandomCoderMC/Crimson-Client/releases";
+  var CACHE_KEY = "crimson-release-downloads";
+  var CACHE_MS = 10 * 60 * 1000;
 
-  function totalsFrom(data) {
-    if (data && data.total) return data.total;
-    const total = { lifetime: 0, last30Days: 0 };
-    Object.values((data && data.files) || {}).forEach((file) => {
-      total.lifetime += Number(file.lifetime) || 0;
-      total.last30Days += Number(file.last30Days) || 0;
+  function fmt(n) {
+    return Number.isFinite(n) ? n.toLocaleString() : "—";
+  }
+
+  function lifetimeFrom(releases) {
+    var total = 0;
+    (releases || []).forEach(function (release) {
+      (release.assets || []).forEach(function (asset) {
+        total += Number(asset.download_count) || 0;
+      });
     });
     return total;
   }
 
-  async function loadCounts() {
-    if (!COUNTER_API_BASE) return;
-    try {
-      const r = await fetch(COUNTER_API_BASE + "/counts", { headers: { accept: "application/json" } });
-      if (!r.ok) return;
-      const total = totalsFrom(await r.json());
-      const lifetime = document.querySelector("[data-total-lifetime]");
-      const last30Days = document.querySelector("[data-total-30d]");
-      if (lifetime) lifetime.textContent = fmt(total.lifetime);
-      if (last30Days) last30Days.textContent = fmt(total.last30Days);
-    } catch (e) { /* counts stay — */ }
+  function show(lifetime) {
+    var el = document.querySelector("[data-total-lifetime]");
+    if (el) el.textContent = fmt(lifetime);
   }
 
-  document.querySelectorAll('a[href^="downloads/"]').forEach((link) => {
-    const filename = decodeURIComponent(link.getAttribute("href").split("/").pop() || "");
-    const file = fileKeys[filename];
-    if (!file) return;
-    link.addEventListener("click", () => {
-      if (!COUNTER_API_BASE) return;
+  function cachedLifetime() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var entry = JSON.parse(raw);
+      if (!entry || typeof entry.at !== "number" || typeof entry.total !== "number") return null;
+      if (Date.now() - entry.at > CACHE_MS) return null;
+      return entry.total;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function loadCounts() {
+    var cached = cachedLifetime();
+    if (cached !== null) {
+      show(cached);
+      return;
+    }
+    try {
+      var r = await fetch(API_URL, { headers: { accept: "application/vnd.github+json" } });
+      if (!r.ok) return;
+      var total = lifetimeFrom(await r.json());
       try {
-        fetch(COUNTER_API_BASE + "/download?file=" + encodeURIComponent(file), {
-          method: "POST",
-          keepalive: true
-        });
-      } catch (e) {}
-    });
-  });
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), total: total }));
+      } catch (e) { /* cache is best-effort */ }
+      show(total);
+    } catch (e) { /* count stays — */ }
+  }
 
   loadCounts();
 })();

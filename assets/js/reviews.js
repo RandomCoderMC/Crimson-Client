@@ -1,4 +1,6 @@
-/* Crimson reviews backend: GitHub Issues in RandomCoderMC/Crimson-Client.
+/* Crimson reviews backends.
+ *
+ * 1) GitHub Issues in RandomCoderMC/Crimson-Client (always available).
  *
  * Submit: the form opens a prefilled GitHub issue (issue form template
  * .github/ISSUE_TEMPLATE/review.yml, which auto-applies the
@@ -8,12 +10,24 @@
  *
  * Publish: only OPEN issues carrying the "review-approved" label are
  * fetched from the public GitHub API and displayed. Removing that label
- * or closing the issue hides the review again. No fake reviews: when
- * there are none (or the API is unreachable / rate-limited) the section
- * falls back to "No reviews yet".
+ * or closing the issue hides the review again.
+ *
+ * 2) Firebase / Firestore (only when window.CRIMSON_FIREBASE_CONFIG is
+ * set in assets/js/firebase-config.js — see FIREBASE-SETUP.md).
+ *
+ * A "Sign in with GitHub" button (Firebase Auth, GitHub provider) lets
+ * reviewers submit straight from this page: the review is written to
+ * the Firestore "reviews" collection with status "pending" and only
+ * appears here after it is flipped to "approved" in the console.
+ * Approved Firestore reviews are merged with the approved GitHub-issue
+ * reviews above. If the config is missing, the SDK fails to load, or
+ * Firebase errors, everything silently stays on the GitHub flow.
+ *
+ * No fake reviews: when there are none (or a backend is unreachable /
+ * rate-limited) the section falls back to "No reviews yet".
  *
  * All reviewer-supplied text is rendered with textContent, never
- * innerHTML, so issue bodies cannot inject markup into the page.
+ * innerHTML, so review text cannot inject markup into the page.
  */
 (function () {
   "use strict";
@@ -21,7 +35,7 @@
   var REPO = "RandomCoderMC/Crimson-Client";
   var PENDING_LABEL = "review-pending";
   var APPROVED_LABEL = "review-approved";
-  var VERSION = "Crimson 4.7.0";
+  var VERSION = "Crimson 4.7.1";
   var API_URL =
     "https://api.github.com/repos/" + REPO +
     "/issues?state=open&labels=" + encodeURIComponent(APPROVED_LABEL) +
@@ -166,6 +180,18 @@
   var status = document.getElementById("reviewsStatus");
   var submitStatus = document.getElementById("reviewSubmitStatus");
   var clearDraft = document.getElementById("reviewClearDraft");
+  var submitBtn = document.getElementById("reviewSubmitBtn");
+  var viaGithubBtn = document.getElementById("reviewViaGithub");
+  var noteGithub = document.getElementById("reviewNoteGithub");
+  var noteFirebase = document.getElementById("reviewNoteFirebase");
+  var authPanel = document.getElementById("reviewAuth");
+  var authSignedOut = document.getElementById("reviewAuthSignedOut");
+  var authSignedIn = document.getElementById("reviewAuthSignedIn");
+  var authStatus = document.getElementById("reviewAuthStatus");
+  var authName = document.getElementById("reviewAuthName");
+  var authAvatar = document.getElementById("reviewAuthAvatar");
+  var signInGithubBtn = document.getElementById("signInGithub");
+  var signOutBtn = document.getElementById("reviewSignOut");
   if (!list) return;
 
   function setStatus(text) {
@@ -205,6 +231,9 @@
             })
           : "";
       meta.textContent = dateText ? "Reviewed " + dateText : "Approved review";
+      if (review.providerLabel) {
+        meta.append(document.createTextNode(" · " + review.providerLabel));
+      }
       if (review.url) {
         meta.append(document.createTextNode(" · "));
         var link = document.createElement("a");
@@ -238,10 +267,32 @@
     } catch (e) { /* ignore */ }
   }
 
+  /* Approved reviews from both backends, merged newest-first. The
+     GitHub list and the Firestore list load independently; whichever
+     arrives (or is cached) is rendered through renderMerged(). */
+  var githubReviews = [];
+  var firestoreReviews = null; // null = Firestore not loaded / disabled
+
+  function mergedReviews() {
+    var all = githubReviews.slice();
+    if (Array.isArray(firestoreReviews)) all = all.concat(firestoreReviews);
+    all.sort(function (a, b) {
+      var ta = a.date ? new Date(a.date).getTime() : 0;
+      var tb = b.date ? new Date(b.date).getTime() : 0;
+      return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
+    });
+    return all;
+  }
+
+  function renderMerged() {
+    render(mergedReviews());
+  }
+
   async function loadReviews() {
     var cached = readCache();
     if (cached && Date.now() - cached.savedAt < CACHE_TTL_MS) {
-      render(cached.reviews);
+      githubReviews = cached.reviews;
+      renderMerged();
       setStatus("");
       return;
     }
@@ -262,14 +313,19 @@
       }
       var reviews = parseIssues(await response.json());
       writeCache(reviews);
-      render(reviews);
+      githubReviews = reviews;
+      renderMerged();
       setStatus("");
     } catch (error) {
       if (cached) {
-        render(cached.reviews);
+        githubReviews = cached.reviews;
+        renderMerged();
         setStatus("Showing the last loaded approved reviews; GitHub could not be reached just now.");
+      } else if (Array.isArray(firestoreReviews) && firestoreReviews.length) {
+        renderMerged();
+        setStatus("");
       } else {
-        render([]);
+        renderMerged();
         setStatus(
           error && error.message === "rate-limited"
             ? "GitHub is rate-limiting review requests right now, so approved reviews could not be loaded. Please try again later."
@@ -307,36 +363,80 @@
     } catch (e) { /* ignore */ }
   }
 
+  function readForm() {
+    if (!form) return null;
+    var data = new FormData(form);
+    var name = cleanLine(data.get("name"), 40);
+    var rating = parseInt(data.get("rating"), 10);
+    var review = cleanBody(data.get("review"), 600);
+    if (!name || !(rating >= 1 && rating <= 5) || !review) return null;
+    return { name: name, rating: rating, review: review };
+  }
+
+  /* The original submit path: open a prefilled GitHub issue. Used as
+     the only path when Firebase is not configured, and kept as the
+     "via GitHub" secondary path when it is. */
+  function submitViaGithub(name, rating, review) {
+    saveDraft();
+    var url = buildIssueUrl(name, rating, review);
+    var opened = window.open(url, "_blank", "noopener");
+    if (submitStatus) {
+      submitStatus.textContent = "";
+      submitStatus.append(
+        document.createTextNode(
+          opened
+            ? "GitHub opened in a new tab. Submit the prefilled issue there to send your review for approval. It appears here after the \"" +
+                APPROVED_LABEL + "\" label is added. "
+            : "Your browser blocked the GitHub tab. "
+        )
+      );
+      var link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open the prefilled GitHub review issue";
+      submitStatus.append(link, document.createTextNode("."));
+    }
+  }
+
   if (form) {
     restoreDraft();
     form.addEventListener("input", saveDraft);
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var data = new FormData(form);
-      var name = cleanLine(data.get("name"), 40);
-      var rating = parseInt(data.get("rating"), 10);
-      var review = cleanBody(data.get("review"), 600);
-      if (!name || !(rating >= 1 && rating <= 5) || !review) return;
-      saveDraft();
-      var url = buildIssueUrl(name, rating, review);
-      var opened = window.open(url, "_blank", "noopener");
-      if (submitStatus) {
-        submitStatus.textContent = "";
-        submitStatus.append(
-          document.createTextNode(
-            opened
-              ? "GitHub opened in a new tab. Submit the prefilled issue there to send your review for approval. It appears here after the \"" +
-                  APPROVED_LABEL + "\" label is added. "
-              : "Your browser blocked the GitHub tab. "
-          )
-        );
-        var link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Open the prefilled GitHub review issue";
-        submitStatus.append(link, document.createTextNode("."));
+      var values = readForm();
+      if (!values) return;
+      if (firebaseState.mode === "ready" && firebaseState.user) {
+        submitToFirestore(values.name, values.rating, values.review);
+        return;
       }
+      if (firebaseState.mode === "ready") {
+        /* Firebase is on but the visitor is signed out: point them at
+           the sign-in button instead of silently using the issue flow. */
+        if (submitStatus) {
+          submitStatus.textContent =
+            "Sign in with GitHub above to submit your review — or use “Submit via a GitHub issue instead”.";
+        }
+        if (authPanel) {
+          authPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+      submitViaGithub(values.name, values.rating, values.review);
+    });
+  }
+
+  if (viaGithubBtn && form) {
+    viaGithubBtn.addEventListener("click", function () {
+      var values = readForm();
+      if (!values) {
+        if (submitStatus) {
+          submitStatus.textContent =
+            "Fill in your name, a rating, and your review first — then this opens the prefilled GitHub issue.";
+        }
+        return;
+      }
+      submitViaGithub(values.name, values.rating, values.review);
     });
   }
 
@@ -348,5 +448,222 @@
     });
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Firebase backend: GitHub sign-in + Firestore reviews.              */
+  /*                                                                    */
+  /* Active only when window.CRIMSON_FIREBASE_CONFIG is set (see        */
+  /* assets/js/firebase-config.js and FIREBASE-SETUP.md). Any failure   */
+  /* — no config, SDK blocked, bad config — leaves the GitHub-issue     */
+  /* flow exactly as it was; the sign-in panel simply never appears.    */
+  /* ------------------------------------------------------------------ */
+  var FIREBASE_SDK_BASE = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var firebaseState = { mode: "off", user: null, auth: null, db: null };
+
+  function setAuthStatus(text) {
+    if (authStatus) authStatus.textContent = text || "";
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error("sdk-load-failed")); };
+      document.head.appendChild(script);
+    });
+  }
+
+  /* Firestore document -> the same review shape parseIssue returns. */
+  function parseFirestoreReview(doc) {
+    var d = (doc && doc.data && doc.data()) || {};
+    var name = cleanLine(d.name, 80);
+    var rating = parseInt(d.rating, 10);
+    var review = cleanBody(d.review, 2000);
+    if (!name || !(rating >= 1 && rating <= 5) || !review) return null;
+    var date = "";
+    if (d.createdAt && typeof d.createdAt.toDate === "function") {
+      var when = d.createdAt.toDate();
+      if (when && !isNaN(when)) date = when.toISOString();
+    }
+    return {
+      name: name,
+      rating: rating,
+      review: review,
+      date: date,
+      url: "",
+      providerLabel: "via GitHub sign-in"
+    };
+  }
+
+  function loadFirestoreReviews() {
+    if (!firebaseState.db) return;
+    firebaseState.db
+      .collection("reviews")
+      .where("status", "==", "approved")
+      .orderBy("createdAt", "desc")
+      .limit(100)
+      .get()
+      .then(function (snapshot) {
+        var out = [];
+        snapshot.forEach(function (doc) {
+          var parsed = parseFirestoreReview(doc);
+          if (parsed) out.push(parsed);
+        });
+        firestoreReviews = out;
+        renderMerged();
+        setStatus("");
+      })
+      .catch(function () {
+        /* Rules not published yet, project unreachable, etc. — the
+           GitHub-issue reviews still render on their own. */
+        if (firestoreReviews === null) firestoreReviews = [];
+        renderMerged();
+      });
+  }
+
+  function submitToFirestore(name, rating, review) {
+    var user = firebaseState.user;
+    if (!user || !firebaseState.db) return;
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitStatus) submitStatus.textContent = "Sending your review…";
+    firebaseState.db
+      .collection("reviews")
+      .add({
+        name: name,
+        rating: rating,
+        review: review,
+        version: VERSION,
+        status: "pending",
+        uid: user.uid,
+        provider: "github.com",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      })
+      .then(function () {
+        if (submitStatus) {
+          submitStatus.textContent =
+            "Thanks — your review was sent and is pending approval. It will appear here once it is approved.";
+        }
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+        if (form) {
+          form.reset();
+          if (form.elements.name && user.displayName) {
+            form.elements.name.value = cleanLine(user.displayName, 40);
+          }
+        }
+      })
+      .catch(function () {
+        if (submitStatus) {
+          submitStatus.textContent =
+            "Your review could not be sent just now. Please try again, or use “Submit via a GitHub issue instead”.";
+        }
+      })
+      .then(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  }
+
+  function signInWithGithub() {
+    if (!firebaseState.auth) return;
+    setAuthStatus("");
+    var provider = new firebase.auth.GithubAuthProvider();
+    firebaseState.auth.signInWithPopup(provider).catch(function (error) {
+      var code = (error && error.code) || "";
+      if (code === "auth/popup-blocked") {
+        /* Popups are commonly blocked on mobile; the redirect flow
+           returns to this page and onAuthStateChanged picks it up. */
+        firebaseState.auth.signInWithRedirect(provider);
+      } else if (code === "auth/popup-closed-by-user" ||
+                 code === "auth/cancelled-popup-request") {
+        setAuthStatus("Sign-in was cancelled.");
+      } else if (code === "auth/account-exists-with-different-credential") {
+        setAuthStatus("That GitHub account is already connected to this site in a different way. Try the GitHub issue option below the form instead.");
+      } else if (code === "auth/unauthorized-domain") {
+        setAuthStatus("This domain is not authorized for sign-in yet, so GitHub sign-in cannot run here.");
+      } else {
+        setAuthStatus("Sign-in failed just now. Please try again.");
+      }
+    });
+  }
+
+  function onAuthChanged(user) {
+    firebaseState.user = user || null;
+    if (!authPanel) return;
+    if (user) {
+      if (authSignedOut) authSignedOut.hidden = true;
+      if (authSignedIn) authSignedIn.hidden = false;
+      if (authName) {
+        authName.textContent = user.displayName || user.email || "GitHub user";
+      }
+      if (authAvatar) {
+        if (user.photoURL) {
+          authAvatar.src = user.photoURL;
+          authAvatar.hidden = false;
+        } else {
+          authAvatar.hidden = true;
+          authAvatar.removeAttribute("src");
+        }
+      }
+      /* Prefill the name from the account, but never overwrite text
+         the visitor (or a restored draft) already put there. */
+      if (form && form.elements.name && !form.elements.name.value && user.displayName) {
+        form.elements.name.value = cleanLine(user.displayName, 40);
+      }
+      if (submitBtn) submitBtn.textContent = "Submit review";
+      setAuthStatus("");
+    } else {
+      if (authSignedOut) authSignedOut.hidden = false;
+      if (authSignedIn) authSignedIn.hidden = true;
+      if (submitBtn) submitBtn.textContent = "Sign in to submit a review";
+    }
+  }
+
+  function setupFirebaseUi() {
+    if (authPanel) authPanel.hidden = false;
+    if (noteGithub) noteGithub.hidden = true;
+    if (noteFirebase) noteFirebase.hidden = false;
+    if (viaGithubBtn) viaGithubBtn.hidden = false;
+    if (signInGithubBtn) {
+      signInGithubBtn.addEventListener("click", signInWithGithub);
+    }
+    if (signOutBtn) {
+      signOutBtn.addEventListener("click", function () {
+        if (firebaseState.auth) firebaseState.auth.signOut();
+      });
+    }
+    /* Surface a redirect sign-in error (if any) without blocking. */
+    firebaseState.auth.getRedirectResult().catch(function () { /* ignore */ });
+    firebaseState.auth.onAuthStateChanged(onAuthChanged);
+  }
+
+  function initFirebase() {
+    var cfg = window.CRIMSON_FIREBASE_CONFIG;
+    if (!cfg || !cfg.apiKey || !cfg.projectId || !cfg.authDomain) return;
+    firebaseState.mode = "loading";
+    Promise.all([
+      loadScript(FIREBASE_SDK_BASE + "firebase-app-compat.js"),
+      loadScript(FIREBASE_SDK_BASE + "firebase-auth-compat.js"),
+      loadScript(FIREBASE_SDK_BASE + "firebase-firestore-compat.js")
+    ])
+      .then(function () {
+        if (typeof firebase === "undefined") throw new Error("sdk-missing");
+        if (!firebase.apps || !firebase.apps.length) {
+          firebase.initializeApp(cfg);
+        }
+        firebaseState.auth = firebase.auth();
+        firebaseState.db = firebase.firestore();
+        firebaseState.mode = "ready";
+        setupFirebaseUi();
+        loadFirestoreReviews();
+      })
+      .catch(function () {
+        /* Stay on the GitHub-issue flow; the panel was never shown. */
+        firebaseState.mode = "off";
+        firebaseState.auth = null;
+        firebaseState.db = null;
+      });
+  }
+
   loadReviews();
+  initFirebase();
 })();
