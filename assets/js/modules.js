@@ -538,10 +538,10 @@
       "cat": "Player",
       "icon": "home-search",
       "experimental": true,
-      "desc": "Experimental. Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-55 and search-mine for a base.",
+      "desc": "Experimental. Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-50 and search-mine for a base.",
       "tags": ["Experimental", "Prime-chunk assisted", "Groundwork", "Bypasses DonutSMP anticheat", "More detectable by manual checks"],
       "controls": [
-        { "type": "info", "text": "Planned flow: /rtp to a Prime-flagged area, dig to Y=-55 and search-mine until it finds a base." }
+        { "type": "info", "text": "Planned flow: /rtp to a Prime-flagged area, dig to Y=-50 and search-mine until it finds a base." }
       ]
     },
     {
