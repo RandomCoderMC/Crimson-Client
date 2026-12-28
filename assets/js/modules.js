@@ -3,9 +3,7 @@
   "use strict";
 
   window.CRIMSON_CATEGORIES = {
-    Finder: { label: "Finder", color: "#ff9a45", blurb: "See what the world hides." },
-    Render: { label: "Render", color: "#ff5c55", blurb: "Reshape what you see." },
-    Camera: { label: "Camera", color: "#6fb8ff", blurb: "Move your point of view." },
+    Finder: { label: "Finder", color: "#ff9a45", blurb: "See what the world hides, reshape what you see, and move your point of view." },
     Player: { label: "Player", color: "#ffd166", blurb: "Automate the busywork." },
     Info: { label: "Info", color: "#5ee0c0", blurb: "Read the server around you." }
   };
@@ -39,7 +37,7 @@
     {
       "id": "freecam",
       "name": "Freecam",
-      "cat": "Camera",
+      "cat": "Player",
       "icon": "camera",
       "desc": "Step outside your body and scout the area. Freecam detaches the camera so you can fly anywhere to survey terrain, with adjustable speed and optional interaction from afar.",
       "tags": ["Detached camera", "Adjustable speed", "Interact toggle"],
@@ -140,7 +138,7 @@
     {
       "id": "timechanger",
       "name": "TimeChanger",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "clock",
       "desc": "Bend the sky to your schedule. TimeChanger cycles a client-side time of day for the sky only, so you can mine in golden light and raid under midnight.",
       "tags": ["Client-side", "Sky only", "Day to night"],
@@ -152,7 +150,7 @@
     {
       "id": "nickchanger",
       "name": "NickChanger",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "tag",
       "desc": "Make the tab list yours. Rename yourself and other players locally with a nickname and a simple rename list — the changes stay on your screen only.",
       "tags": ["Local only", "Your nick", "Rename players"],
@@ -164,7 +162,7 @@
     {
       "id": "fakescoreboard",
       "name": "FakeScoreboard",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "panel",
       "desc": "Control the story your sidebar tells. FakeScoreboard creates a local scoreboard with a nickname of your choice and an optional real money row, rendered just for you.",
       "tags": ["Local overlay", "Custom nickname", "Real money row"],
@@ -176,7 +174,7 @@
     {
       "id": "trajectory",
       "name": "Trajectory",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "trajectory",
       "desc": "Stop guessing where that arrow will land. Trajectory previews the flight path of the projectile in your hand, with arcs for each projectile type and their own toggles and colors.",
       "tags": ["Projectile arcs", "Per-type toggles", "In-world preview"],
@@ -188,7 +186,7 @@
     {
       "id": "nametags",
       "name": "NameTags",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "idcard",
       "desc": "Read the fight before it starts. NameTags replaces vanilla nameplates with clean plates showing name, health, armor and distance for players, villagers and mobs — visible through walls.",
       "tags": ["Name, health, armor", "Through walls", "Players or mobs"],
@@ -202,7 +200,7 @@
     {
       "id": "zoom",
       "name": "Zoom",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "zoom",
       "desc": "A closer look, one key away. Zoom narrows your field of view to 30° for a quick spyglass-style check, then snaps back when you are done.",
       "tags": ["30° FOV", "Toggle key", "Zero clutter"],
@@ -237,7 +235,7 @@
     {
       "id": "swingspeed",
       "name": "SwingSpeed",
-      "cat": "Camera",
+      "cat": "Finder",
       "icon": "zap",
       "desc": "Set the rhythm of your swings. SwingSpeed speeds up or slows down your hand swing from 0.25× to 1× for a snappier or smoother feel.",
       "tags": ["0.25× to 1×", "Client-side", "Hand animation"],
@@ -260,7 +258,7 @@
     {
       "id": "arraylist",
       "name": "ArrayList",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "list",
       "desc": "Your active loadout, always in sight. ArrayList lists every enabled module in a sleek top-left HUD that you can drag anywhere and resize to suit your screen.",
       "tags": ["Draggable HUD", "Resizable", "Enabled modules"],
@@ -297,7 +295,7 @@
     {
       "id": "targethud",
       "name": "TargetHUD",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "target",
       "desc": "Everything about your target in one glance. TargetHUD displays the health and armor of the entity under your crosshair in a draggable, resizable panel.",
       "tags": ["Health + armor", "Crosshair target", "Draggable panel"],
@@ -383,7 +381,7 @@
     {
       "id": "streamermode",
       "name": "Streamer Mode",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "broadcast",
       "desc": "Keep your inventory private on stream. Streamer Mode hides your hotbar and main hand from capture, turns your hand into a fist, and can draw a replica hotbar that only you can see.",
       "tags": ["Hotbar privacy", "Replica for you", "OBS + Discord"],
@@ -398,7 +396,7 @@
     {
       "id": "norender",
       "name": "NoRender",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "eye-off",
       "desc": "Clear the screen, keep the game. NoRender removes the fire overlay, hurt camera, background tint, explosion particles, totem pop animation and world, water and lava fog — each on its own toggle.",
       "tags": ["Clean vision", "Fire + fog off", "Per-effect toggles"],
@@ -413,7 +411,7 @@
     {
       "id": "blockoutline",
       "name": "Block Outline",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "outline",
       "desc": "Give every block you aim at a sharper edge. Block Outline draws a shape-accurate highlight on your target block with custom colors, thickness, fill, animation and style.",
       "tags": ["Shape-accurate", "Color + fill", "Animated"],
@@ -428,7 +426,7 @@
     {
       "id": "trails",
       "name": "Trails",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "trail",
       "desc": "Leave a mark on every fight. Trails draws a fading ribbon behind you plus jump and landing rings, with configurable length, ring duration, colors and style.",
       "tags": ["Movement trail", "Jump + landing rings", "Custom colors"],
@@ -443,7 +441,7 @@
     {
       "id": "meteorshower",
       "name": "Meteor Shower",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "meteor",
       "desc": "Turn the night sky into a show. Meteor Shower sends depth-tested meteors streaking overhead with density and tail-length sliders, custom colors and an optional night-only mode.",
       "tags": ["Shooting meteors", "Density + tails", "Custom colors"],
@@ -485,7 +483,7 @@
     {
       "id": "spectresky",
       "name": "Spectre Sky",
-      "cat": "Render",
+      "cat": "Finder",
       "icon": "moon",
       "desc": "A completely new sky above the Nether. Spectre Sky replaces the vanilla sky with a full custom scene of nebula, aurora, ghost moon and shooting stars — with palette options and layer toggles.",
       "tags": ["Nebula + aurora", "Ghost moon", "Shooting stars"],

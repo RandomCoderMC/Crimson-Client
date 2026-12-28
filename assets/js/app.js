@@ -26,6 +26,10 @@
   const INITIAL_ENABLED = ["storageesp", "playeresp", "nametags", "targethud", "spectresky", "trails"];
   const INITIAL_FAVS = ["storageesp", "playeresp", "xray", "targethud", "reach", "spectresky"];
   const DONUT_PRESET = ["storageesp", "respawnanchoresp", "entityesp", "workbenchesp", "amethystradar"];
+  /* Donut tab contains only these modules, nothing else. "donutwheel" is
+     listed so Donut Wheel appears the moment it exists in the catalog. */
+  const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions"];
+  const isDonutModule = (m) => DONUT_MODULES.includes(m.id);
 
   /* ------------------------------------------------------------------------
      DOM references
@@ -212,9 +216,8 @@
   const TABS = [
     { id: "all", label: "All", icon: "grid", list: () => MODULES.filter((m) => m.id !== "scripts") },
     { id: "enabled", label: "Enabled", icon: "power", list: () => MODULES.filter((m) => m.id !== "scripts" && state.enabled.has(m.id)) },
-    { id: "donut", label: "Donut", icon: "donut", list: () => MODULES.filter((m) => (m.cat === "Finder" || m.cat === "Info") && m.id !== "scripts") },
-    { id: "render", label: "Render", icon: "eye", list: () => MODULES.filter((m) => m.cat === "Render") },
-    { id: "camera", label: "Camera", icon: "camera", list: () => MODULES.filter((m) => m.cat === "Camera") },
+    { id: "donut", label: "Donut", icon: "donut", list: () => MODULES.filter(isDonutModule) },
+    { id: "finder", label: "Finder", icon: "eye", list: () => MODULES.filter((m) => m.cat === "Finder") },
     { id: "player", label: "Player", icon: "user", list: () => MODULES.filter((m) => m.cat === "Player" || m.id === "reach") },
     { id: "scripting", label: "Scripting", icon: "code", list: () => [] },
     { id: "favorites", label: "Favorites", icon: "star", list: () => MODULES.filter((m) => m.id !== "scripts" && state.favorites.has(m.id)) }
@@ -404,7 +407,7 @@
       } else if (tab.id === "donut") {
         ico = "donut";
         title = "No Donut modules switched on";
-        text = "The Donut tab gathers Finder and Info modules. Turn some on from All.";
+        text = "The Donut tab holds only Auto Base Finder, AutoMiner, Donut Wheel, Donut Macros, RTP Heatmap, RTP Zone, Prime Chunk Finder, Fake Scoreboard and Donut Regions.";
       }
       el.grid.hidden = true;
       el.grid.innerHTML = "";
@@ -1237,6 +1240,7 @@
      ------------------------------------------------------------------------ */
   const CATALOG_FILTERS = [
     { id: "all", label: "All", test: () => true },
+    { id: "donut", label: "Donut", test: (m) => isDonutModule(m) },
     ...Object.keys(CATEGORIES).map((key) => ({
       id: key,
       label: CATEGORIES[key].label || key,
@@ -1426,7 +1430,7 @@
       desc: mod.desc,
       moduleId: mod.id,
       icon: mod.icon || "grid",
-      keywords: `${mod.name} ${mod.id} ${mod.cat} ${(mod.tags || []).join(" ")} ${(mod.controls || []).map((ctrl) => ctrl.label || "").join(" ")}`
+      keywords: `${mod.name} ${mod.id} ${mod.cat} ${isDonutModule(mod) ? "donut donutsmp" : ""} ${(mod.tags || []).join(" ")} ${(mod.controls || []).map((ctrl) => ctrl.label || "").join(" ")}`
     }));
     const entries = [...moduleEntries, ...sectionEntries];
     const suggestions = ["primechunkfinder", "autominer", "storageesp", "freecam", "xray"]
