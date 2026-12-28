@@ -103,7 +103,7 @@
       text: "Crimson is a utility mod, and some servers do not allow mods like this. Check the rules of the server you play on before you queue, and treat highly detectable modules with care. Nothing here is promised undetectable.",
       links: [["#install", "Before you queue"]] },
     { id: "counter", q: "How do download counts work?", keys: ["download count", "how many downloads", "downloads lifetime"],
-      text: "Downloads are hosted as GitHub Release assets, and the counter strip near the downloads section shows the lifetime total: this page reads GitHub's public Releases API and adds up the download count of every release asset (injector, jars and source). GitHub only tracks a lifetime total, so there is no past-30-days number. If the API can't be reached it shows — instead of a made-up number.",
+      text: "Downloads are hosted as GitHub Release assets on the Crimson-Client repo. GitHub tracks a lifetime download count for each release asset (injector, jars and source), visible on the release page itself — the site no longer displays a counter of its own.",
       links: [["#downloads", "Downloads"]] },
     { id: "self", q: "How does Ask AI work?", keys: ["ask ai", "are you ai", "local ai", "how do you work", "chatbot", "thinking", "real ai"],
       text: "I am Crimson's built-in local assistant. I search this site's full module data, section text and a Crimson fact base right in your browser and compose answers from what matches — no model download, no external API, and nothing you type is sent anywhere or stored. I am not a cloud LLM, so I stick to Crimson facts.",
