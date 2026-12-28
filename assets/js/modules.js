@@ -1,4 +1,4 @@
-/* Crimson Client 4.7.0 — module catalog data, taken from the client jar. */
+/* Crimson Client 4.7.1 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -366,10 +366,11 @@
       "name": "AutoMiner",
       "cat": "Player",
       "icon": "pickaxe",
-      "desc": "Let Crimson do the tunnel. AutoMiner holds W and mines a straight path, with options for smart mining, 1×1 crawl, 3×3 drill, hazard avoidance, mending, auto-sell and low-durability logoff.",
-      "tags": ["Straight tunnels", "3×3 drill + crawl", "Mend + logoff"],
+      "desc": "Hazard aware, all mining styles, autosell, and automatically goes to a base. AutoMiner mines the tunnel for you, sells what it collects, and heads to a base on its own. With Mine Ore Veins on, it also mines ore veins it runs into — only ores selected in Xray, within 5 blocks — mines and sells the entire vein, then returns to its previous track.",
+      "tags": ["Hazard aware", "All mining styles", "Autosell", "Xray ore veins"],
       "controls": [
         { "type": "toggle", "label": "Smart Mine", "value": true },
+        { "type": "toggle", "label": "Mine Ore Veins", "value": false },
         { "type": "toggle", "label": "Mend when low", "value": true },
         { "type": "toggle", "label": "Auto-logoff at low durability", "value": true },
         { "type": "toggle", "label": "1x1 Crawl", "value": false },
@@ -537,10 +538,10 @@
       "cat": "Player",
       "icon": "home-search",
       "experimental": true,
-      "desc": "Experimental. Marked “Not working” in 4.7.0, Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-55 and search-mine for a base.",
-      "tags": ["Experimental", "Prime-chunk assisted", "Not working in 4.7.0"],
+      "desc": "Experimental. Marked “Not working” in 4.7.1, Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-55 and search-mine for a base.",
+      "tags": ["Experimental", "Prime-chunk assisted", "Not working in 4.7.1"],
       "controls": [
-        { "type": "info", "text": "Marked “Not working” in Crimson 4.7.0. Planned flow: /rtp to a Prime-flagged area, dig to Y=-55 and search-mine until it finds a base." }
+        { "type": "info", "text": "Marked “Not working” in Crimson 4.7.1. Planned flow: /rtp to a Prime-flagged area, dig to Y=-55 and search-mine until it finds a base." }
       ]
     },
     {
