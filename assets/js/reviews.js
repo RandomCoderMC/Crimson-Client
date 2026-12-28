@@ -35,7 +35,7 @@
   var REPO = "RandomCoderMC/Crimson-Client";
   var PENDING_LABEL = "review-pending";
   var APPROVED_LABEL = "review-approved";
-  var VERSION = "Crimson 4.7.1";
+  var VERSION = "Crimson 4.8.0";
   var API_URL =
     "https://api.github.com/repos/" + REPO +
     "/issues?state=open&labels=" + encodeURIComponent(APPROVED_LABEL) +

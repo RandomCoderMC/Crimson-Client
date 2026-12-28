@@ -81,7 +81,7 @@
 
   /* ------------------------- grounding corpus ------------------------- */
   var FACTS = [
-    "Crimson Client 4.7.1 is a dark-red Fabric utility client for Minecraft Java Edition 26.2-26.4, built by RandomCoderMC. It has 42 visible modules plus a Scripting tab, 4 themes plus custom accents, and a universal Windows injector (2.2.84).",
+    "Crimson Client 4.8.0 is a dark-red Fabric utility client for Minecraft Java Edition 26.2-26.4, built by RandomCoderMC. It has 42 visible modules plus a Scripting tab, 4 themes plus custom accents, and a universal Windows injector (2.2.85).",
     "Vanilla: yes, the universal injector works on a running vanilla game (26.2, 26.3, 26.4, 26.4.1) with no mods, no Fabric and no Java/JDK needed. Start vanilla to the main menu, run the injector, inject, press backslash in game for the menu.",
     "Platforms: Crimson is for Minecraft Java Edition on a Windows PC. The injector is a Windows .exe. It does NOT run on Android, iOS, Bedrock/Pocket Edition, or consoles (Xbox, PlayStation, Switch). The standalone Fabric jars run anywhere Fabric Loader 0.19+ and Java 25 run.",
     "Versions: Minecraft 26.2, 26.3, 26.4 (injector also 26.4.1). There is no 1.21.11 Crimson build.",

@@ -1,4 +1,4 @@
-/* Crimson Client 4.7.1 — module catalog data, taken from the client jar. */
+/* Crimson Client 4.8.0 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -538,10 +538,10 @@
       "cat": "Player",
       "icon": "home-search",
       "experimental": true,
-      "desc": "Experimental. Auto Base Finder is the groundwork for a hands-free search loop: RTP to a Prime-flagged area, dig to Y=-50 and search-mine for a base.",
-      "tags": ["Experimental", "Prime-chunk assisted", "Groundwork", "Bypasses DonutSMP anticheat", "More detectable by manual checks"],
+      "desc": "Auto Base Finder digs straight down from where you stand: it mines the block under you, drops into the 1x1 hole and keeps digging to Y=-50. There it picks one direction itself and search-mines that way on AutoMiner logic until it finds a base, never turning back unless a base is confirmed.",
+      "tags": ["Experimental", "Prime-chunk assisted", "One-direction search", "Bypasses DonutSMP anticheat", "More detectable by manual checks"],
       "controls": [
-        { "type": "info", "text": "Planned flow: /rtp to a Prime-flagged area, dig to Y=-50 and search-mine until it finds a base." }
+        { "type": "info", "text": "Flow: dig down from where you stand to Y=-50, pick one direction, and search-mine on AutoMiner logic until it finds a base." }
       ]
     },
     {

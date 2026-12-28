@@ -270,7 +270,7 @@
       const isActive = t.id === state.activeTab;
       const count = t.id === "scripting" ? "JS" : String(tabCount(t));
       return `<button class="cg-tab${isActive ? " is-active" : ""}" type="button" data-tab="${t.id}" aria-current="${isActive ? "page" : "false"}">${icon(t.icon)}<span class="cg-tab-label">${t.label}</span><span class="cg-tab-count">${count}</span></button>`;
-    }).join("") + `<div class="cg-sidebar-foot">v4.7.1 · ${THEMES.length} themes</div>`;
+    }).join("") + `<div class="cg-sidebar-foot">v4.8.0 · ${THEMES.length} themes</div>`;
     if (restore) {
       const btn = el.tabs.querySelector(restore);
       if (btn) btn.focus({ preventScroll: true });

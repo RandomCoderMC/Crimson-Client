@@ -16,7 +16,7 @@
   var ALL_MODULES = window.CRIMSON_MODULES || [];
   var MODULES = ALL_MODULES.filter(function (m) { return m.id !== "scripts" && m.cat; });
   var CATEGORIES = window.CRIMSON_CATEGORIES || {};
-  var VERSION = "4.7.1", INJECTOR = "2.2.84";
+  var VERSION = "4.8.0", INJECTOR = "2.2.85";
   var DONUT_NINE = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions"];
   var DONUT_PRESET = ["primechunkfinder", "playeresp", "storageesp", "xray", "autotool", "fakescoreboard"];
 
