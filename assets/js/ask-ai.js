@@ -21,7 +21,7 @@
   var DONUT_PRESET = ["primechunkfinder", "playeresp", "storageesp", "xray", "autotool", "fakescoreboard"];
 
   /* ------------------------- normalization ------------------------- */
-  var STOP = { the: 1, a: 1, an: 1, is: 1, are: 1, do: 1, does: 1, i: 1, me: 1, my: 1, to: 1, of: 1, for: 1, in: 1, on: 1, what: 1, how: 1, can: 1, you: 1, it: 1, and: 1, or: 1, with: 1, this: 1, that: 1, about: 1, tell: 1, explain: 1, please: 1, have: 1, has: 1, its: 1, there: 1, any: 1, much: 1, many: 1, which: 1, who: 1, when: 1, where: 1, why: 1, should: 1, would: 1, could: 1, get: 1, got: 1, use: 1, using: 1, used: 1, work: 1, works: 1, know: 1, need: 1, want: 1, like: 1, just: 1, really: 1, thing: 1 };
+  var STOP = { the: 1, a: 1, an: 1, is: 1, are: 1, do: 1, does: 1, i: 1, me: 1, my: 1, to: 1, of: 1, for: 1, in: 1, on: 1, what: 1, how: 1, can: 1, you: 1, it: 1, and: 1, or: 1, with: 1, this: 1, that: 1, about: 1, tell: 1, explain: 1, please: 1, have: 1, has: 1, its: 1, there: 1, any: 1, much: 1, many: 1, which: 1, who: 1, when: 1, where: 1, why: 1, should: 1, would: 1, could: 1, get: 1, got: 1, use: 1, using: 1, used: 1, work: 1, works: 1, know: 1, need: 1, want: 1, like: 1, just: 1, really: 1, thing: 1, play: 1, run: 1 };
   function norm(s) {
     var out = String(s || "").toLowerCase().replace(/[^a-z0-9&+.\s]/g, " ").replace(/\s+/g, " ").trim();
     out = out.replace(/\bmc\b/g, "minecraft").replace(/\bu\b/g, "you")
@@ -102,8 +102,8 @@
     { id: "safety", q: "Is Crimson allowed on servers?", keys: ["allowed", "banned", "ban", "detectable", "undetectable", "server rules", "safe to use"],
       text: "Crimson is a utility mod, and some servers do not allow mods like this. Check the rules of the server you play on before you queue, and treat highly detectable modules with care. Nothing here is promised undetectable.",
       links: [["#install", "Before you queue"]] },
-    { id: "counter", q: "How do download counts work?", keys: ["download count", "how many downloads", "downloads lifetime", "past 30"],
-      text: "The download counter strip sits under the modules, near the downloads section, and shows lifetime downloads plus downloads in the past 30 days across the injector, jars and source. Until the counter backend is connected it shows — instead of made-up numbers.",
+    { id: "counter", q: "How do download counts work?", keys: ["download count", "how many downloads", "downloads lifetime"],
+      text: "Downloads are hosted as GitHub Release assets, and the counter strip near the downloads section shows the lifetime total: this page reads GitHub's public Releases API and adds up the download count of every release asset (injector, jars and source). GitHub only tracks a lifetime total, so there is no past-30-days number. If the API can't be reached it shows — instead of a made-up number.",
       links: [["#downloads", "Downloads"]] },
     { id: "self", q: "How does Ask AI work?", keys: ["ask ai", "are you ai", "local ai", "how do you work", "chatbot", "thinking", "real ai"],
       text: "I am Crimson's built-in local assistant. I search this site's full module data, section text and a Crimson fact base right in your browser and compose answers from what matches — no model download, no external API, and nothing you type is sent anywhere or stored. I am not a cloud LLM, so I stick to Crimson facts.",
@@ -115,6 +115,31 @@
       text: "Anytime. If you want, ask about a specific module by name, or tap one of the suggested questions.",
       links: [] }
   ];
+
+  /* Guard facts: platform/device questions are checked BEFORE any module
+     or section retrieval, so a generic verb ("play") can never drag in a
+     module like Player ESP for a question about Android. */
+  var GUARD_FACTS = [
+    { id: "platforms", keys: ["android", "ios", "iphone", "ipad", "phone", "mobile", "bedrock", "pocket edition", "console", "xbox", "playstation", "ps4", "ps5", "nintendo", "switch", "tablet"],
+      text: "No — Crimson is for Minecraft Java Edition on a Windows PC. The injector is a Windows .exe, and the standalone jars need Java 25 and Fabric Loader. It doesn't run on Android or iOS, on Bedrock / Pocket Edition, or on consoles like Xbox, PlayStation or Switch.",
+      links: [["#downloads", "Downloads"], ["#injector-guide", "Injector guide"]] },
+    { id: "maclinux", keys: ["mac", "macos", "linux", "ubuntu", "osx", "os x"],
+      text: "Partly. The injector is a Windows-only .exe, so there is no Mac or Linux injector. The standalone Fabric jars are cross-platform though: they run anywhere Minecraft Java Edition runs with Fabric Loader and Java 25, Mac and Linux included — you just drop the jar in the mods folder instead of injecting.",
+      links: [["#downloads", "Downloads"], ["#install", "Install steps"]] }
+  ];
+  function guardAnswer(q, qTokens) {
+    for (var i = 0; i < GUARD_FACTS.length; i++) {
+      var f = GUARD_FACTS[i], hit = false;
+      f.keys.forEach(function (k) {
+        if (hit) return;
+        if (k === "switch" && /master/.test(q)) return; /* the MASTER switch is not a console */
+        if (k.indexOf(" ") !== -1) { if (q.indexOf(k) !== -1) hit = true; }
+        else if (tokenHit(k, qTokens)) hit = true;
+      });
+      if (hit) return f;
+    }
+    return null;
+  }
 
   var SUGGESTIONS = [
     "What is AutoMiner?",
@@ -288,6 +313,10 @@
   function answer(raw) {
     var q = norm(raw), qTokens = tokens(raw);
     if (!q) return { text: "Ask me something about Crimson — a module name works great.", links: [] };
+
+    /* Platform/device guards outrank everything else. */
+    var guard = guardAnswer(q, qTokens);
+    if (guard) { lastFact = guard; return { text: guard.text, links: guard.links || [] }; }
 
     /* Named modules first: comparison when two are named. */
     var named = findAllModules(q, qTokens);
