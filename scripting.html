@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crimson Scripting Guide — Crimson Client</title>
+  <meta name="description" content="The full Crimson Client scripting guide: write your own modules in JavaScript with the sandboxed crimson API — events, rendering, input, packets, storage and worked examples.">
+  <meta name="theme-color" content="#0b0606">
+  <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
+  <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (() => {
+      let theme = "dark";
+      try {
+        const saved = localStorage.getItem("crimson-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        /* No saved choice always defaults to dark, never the system theme. */
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <script src="assets/js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/><path d="M17 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3 12l5.5 5M15.5 7L21 12l-5.5 5M13.5 5l-3 14"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Crimson Client — home">
+        <img class="brand-icon" src="assets/img/crimson-icon.png" alt="" width="40" height="40">
+        <span class="brand-copy">
+          <span class="brand-name">CRIMSON</span>
+          <span class="brand-sub">CLIENT</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false">
+        <svg class="nav-toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="nav-toggle-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#gui">GUI</a>
+        <a href="index.html#modules">Modules</a>
+        <a href="index.html#downloads">Downloads</a>
+        <a href="index.html#injector-guide">Injector</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#install">Install</a>
+        <a href="scripting.html" aria-current="page">Scripting</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+        <a class="btn btn-primary btn-sm nav-download" href="index.html#downloads">
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+          Download <span>4.7.1</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-wrap">
+      <div class="container">
+        <article class="guide">
+<h1 id="crimson-scripting-guide">Crimson Scripting Guide</h1>
+<p>Write your own modules in JavaScript. A script can react to ticks, frames, chat, damage, sounds and packets; read the player, entities, blocks, inventory and server state; draw world boxes, tracers, nametags and HUD elements; simulate mouse and keyboard input; store data between sessions; and register itself as a full module in the GUI — card, category tab, keybind, favorite, search and settings drawer included.</p>
+<p>Everything is exposed through one global object: <code>crimson</code> (the alias <code>thunder</code> points at the same object, so scripts written for either name work). A global <code>print(msg)</code> prints a local chat line.</p>
+<blockquote><p>Timing, distance and rate numbers in the examples in this guide are placeholders for you to tune. They are starting points for your own testing, not proven values for any particular server or situation.</p></blockquote>
+<hr>
+<h2 id="1-getting-started">1. Getting started</h2>
+<h3 id="where-scripts-live">Where scripts live</h3>
+<p>Scripts are plain <code>.js</code> files in <strong><code>config/scripts/</code></strong> inside your game folder. To use them:</p>
+<ol><li>Enable the <strong>Scripts</strong> module.</li><li>Drop a <code>.js</code> file into <code>config/scripts/</code> — or create one in the in-client editor (below).</li><li>The script loads immediately and <strong>auto-reloads whenever the file is saved</strong>. Editing in your own editor while the game runs is fine; saving is enough.</li></ol>
+<p>On first use, <code>config/scripts/example.js</code> is written for you. It registers an "Example Module" with settings and shows drawing, chat and module-toggle handlers. Copy it, edit it, or delete it.</p>
+<p>The <strong>Scripting sidebar menu</strong> manages your files: reload all scripts, enable/disable each script individually, open the scripts folder, create a new script, edit, wrap a script as a module (the checkmark), delete a script, and open the in-client Instructions.</p>
+<h3 id="the-in-client-editor">The in-client editor</h3>
+<p><strong>New script</strong> and <strong>Edit</strong> open the editor. It is a normal text field: cursor, selection and clipboard behave like vanilla text fields.</p>
+<ul><li><strong>Ctrl+S</strong> or the <strong>Save</strong> button writes <code>config/scripts/&lt;name&gt;.js</code> and reloads scripts at once. A new script asks for a file name first.</li><li><strong>Esc / Back</strong> with unsaved changes asks before discarding them.</li><li><strong>Tab</strong> moves focus like other vanilla screens — indent with spaces.</li></ul>
+<h3 id="the-checkmark-wrap-a-script-as-a-module">The checkmark: wrap a script as a module</h3>
+<p>The <strong>checkmark</strong> on a script row (also the <strong>Module</strong> checkmark in the editor) wraps the script as a module named after the file: <code>my-thing.js</code> becomes <strong>"My Thing"</strong>. It appears in the GUI like a normal module — row, toggle, keybind, favorite, search — and its enabled state persists. The first time you check it, it defaults to ON, so checking the box never pauses a running script.</p>
+<p>What the toggle gates: the script's <code>onTick</code>, <code>onChat</code> and <code>onModuleToggle</code> handlers run only while the module is on. The script <strong>body still runs once at load</strong> either way (top-level <code>print</code> and <code>registerModule</code> calls happen regardless). Modules a script registers itself with <code>crimson.registerModule(...)</code> keep their own toggles and are not gated by the checkmark.</p>
+<p>Use the checkmark for quick scripts you want a toggle and keybind for. Use <code>crimson.registerModule(...)</code> (section 3) when you want settings, a chosen name/category, and enable/disable hooks.</p>
+<h3 id="deleting-a-script">Deleting a script</h3>
+<p>The <strong>×</strong> on a script row (or <strong>Delete</strong> in the editor) asks for confirmation first, then removes the file, unregisters its module(s) — checkmark module and any it registered — and scrubs their saved config (module state, settings, profile snapshots). This cannot be undone, which is why it asks.</p>
+<h3 id="errors">Errors</h3>
+<p>A script that throws in a callback is disabled and the error is printed once in chat. A script <em>module</em> whose hook throws is auto-disabled — just that module — with a chat warning; re-enable it to retry. Scripts can never crash the game or spam the tick loop, and forced keys/buttons are always released when a script unloads, errors, or leaves the world.</p>
+<hr>
+<h2 id="2-the-language">2. The language</h2>
+<p>Scripts run on <strong>Mozilla Rhino 1.7.15</strong>, bundled and sandboxed.</p>
+<ul><li><strong>Supported:</strong> ES5 plus much of ES6 — <code>let</code>/<code>const</code>, arrow functions, template literals, destructuring, <code>Map</code>/<code>Set</code>, <code>Symbol</code>, <code>Promise</code>.</li><li><strong>Not supported:</strong> classes, optional chaining (<code>?.</code>), nullish coalescing (<code>??</code>), <code>async</code>/<code>await</code>, <code>BigInt</code>. Write plain functions and explicit null checks.</li><li><strong>Sandboxed:</strong> no Java, file, network or process access. Everything that crosses into a script is plain data — objects, arrays, strings, numbers, booleans, <code>null</code>. No Java object is ever exposed.</li><li>A step limit stops runaway loops (an infinite <code>while</code> is cut off, not hung on).</li></ul>
+<p>All numbers are doubles. Absent values are <code>null</code>, not <code>undefined</code> — check with <code>=== null</code> or a truthiness test.</p>
+<hr>
+<h2 id="3-structuring-a-script-module">3. Structuring a script module</h2>
+<h3 id="shape-a-handler-script-checkmark-gated">Shape A: handler script (checkmark-gated)</h3>
+<p>Top-level code registers handlers; the checkmark toggle gates them.</p>
+<pre><code class="language-js">// config/scripts/low-health-warn.js
+var lastWarn = 0;
+
+crimson.onTick(function (tick) {
+  if (crimson.player.health &lt;= 6 &amp;&amp; tick - lastWarn &gt;= 200) {
+    lastWarn = tick;
+    print("low health: " + crimson.player.health);
+  }
+});</code></pre>
+<h3 id="shape-b-registered-module-settings-hooks">Shape B: registered module (settings + hooks)</h3>
+<p><code>crimson.registerModule(spec)</code> creates a real module. Use this shape for anything you will tune or share.</p>
+<pre><code class="language-js">var mod = crimson.registerModule({
+  name: "My Module",              // must be unique; taken names are refused
+  description: "What it does",
+  category: "Info",               // Finder, Render, Camera, Player, Info, Warped
+  settings: [
+    { name: "Speed",   type: "slider", min: 0, max: 10, default: 5 },
+    { name: "Verbose", type: "toggle", default: false },
+    { name: "Mode",    type: "mode", options: ["A", "B"], default: "A" }
+  ],
+  onEnable:  function (settings) { },
+  onDisable: function (settings) { },
+  onTick:    function (settings) { },
+  onRender:  function (settings) { },
+  onChat:    function (text, settings) { }
+});</code></pre>
+<p>The module appears everywhere a built-in module does: card, category tab, Scripting tab, keybind, favorite, Enabled tab, search, and a settings drawer with one row per declared setting. Setting values, enabled state, keybind and favorite <strong>persist across restarts</strong>. Reloading or deleting the script unregisters its modules; re-registering restores the saved state, so iterating does not lose your settings.</p>
+<p>Reading and writing settings:</p>
+<pre><code class="language-js">settings["Speed"]        // inside a hook: live value
+mod.get("Speed")         // anywhere
+mod.set("Speed", 7)      // anywhere; clamped to min/max, saved
+mod.isEnabled()          // current toggle state</code></pre>
+<h3 id="how-to-structure-the-code">How to structure the code</h3>
+<p>A reliable layout, top to bottom:</p>
+<ol><li><strong>Constants and state.</strong> Plain variables at the top. State that must survive reloads goes in <code>crimson.storage</code> (section 6.11), not in variables — a reload re-runs the body and resets variables.</li><li><strong>Helper functions.</strong> Pure helpers first (distance checks, color picks, target filters). Keep them free of API calls where you can.</li><li><strong>The <code>registerModule</code> call</strong>, settings declared up front. Name settings for the drawer, not the code: <code>"Range"</code>, <code>"Show Tracers"</code>.</li><li><strong>Hooks</strong>, each doing one job:<ul><li><code>onEnable</code> — reset state. Do not assume the world is loaded.</li><li><code>onTick</code> — decisions and input, 20×/second: check targets, press keys, scan blocks.</li><li><code>onRender</code> — drawing only, every frame. Queue draws here so they show that same frame. Keep it cheap: no block scans per frame.</li><li><code>onDisable</code> — cleanup: release anything you forced, clear state. (Forced input also auto-releases, but explicit cleanup keeps your own state honest.)</li><li><code>onChat</code> — incoming chat (Fabric install only, section 8).</li></ul></li><li><strong>Top-level handlers</strong> (<code>crimson.onDamage</code>, <code>crimson.onSound</code>, …) for what module hooks do not cover. If they should only act while your module is on, check <code>mod.isEnabled()</code> at the top of the handler.</li></ol>
+<p>Rules of thumb:</p>
+<ul><li><strong>Tick for logic, render for drawing.</strong> Decisions at 20 Hz are plenty; drawing must be re-queued every frame to stay on screen.</li><li><strong>Cache expensive queries.</strong> Entity lists and block scans in <code>onTick</code>, reused by <code>onRender</code>, beat scanning every frame.</li><li><strong>Guard the empty cases.</strong> No player, no target, unloaded chunk, <code>null</code> health — check before you use. Most script errors are a missing null check.</li><li><strong>One script, one job.</strong> Small files reload fast and fail in isolation.</li></ul>
+<hr>
+<h2 id="4-core-api">4. Core API</h2>
+<h3 id="output-and-chat">Output and chat</h3>
+<div class="guide-table-wrap"><table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>print(msg)</code> / <code>crimson.print(msg)</code></td><td>Local chat line (only you see it).</td></tr><tr><td><code>crimson.chat(msg)</code></td><td>Send a chat message (rate-limited).</td></tr><tr><td><code>crimson.command(cmd)</code></td><td>Send a command. Requires the <strong>Allow Commands</strong> setting ON.</td></tr></tbody></table></div>
+<h3 id="time-and-lifecycle-handlers">Time and lifecycle handlers</h3>
+<div class="guide-table-wrap"><table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>crimson.onTick(fn)</code></td><td><code>fn(tick)</code> every client tick (20/second).</td></tr><tr><td><code>crimson.onRender(fn)</code></td><td><code>fn(tick)</code> every frame, before drawing. Queue draws here.</td></tr><tr><td><code>crimson.onChat(fn)</code></td><td><code>fn(text)</code> for incoming chat. <strong>Fabric install only</strong> (section 8).</td></tr><tr><td><code>crimson.onModuleToggle(fn)</code></td><td><code>fn(name, enabled)</code> when any module toggles.</td></tr><tr><td><code>crimson.tick()</code></td><td>Ticks since scripts loaded.</td></tr><tr><td><code>crimson.now()</code></td><td>Current time in milliseconds.</td></tr></tbody></table></div>
+<h3 id="the-player">The player</h3>
+<p><code>crimson.player</code> fields are live reads:</p>
+<ul><li>Position/state: <code>x</code>, <code>y</code>, <code>z</code>, <code>health</code>, <code>maxHealth</code>, <code>absorption</code>, <code>food</code>, <code>onGround</code>, <code>name</code></li><li>Look: <code>yaw</code>, <code>pitch</code> in degrees, <strong>read/write</strong> (pitch clamps to −90..90); <code>crimson.player.setRotation(yaw, pitch)</code>; <code>crimson.player.turn(dYaw, dPitch)</code> for relative turns</li><li>Movement fields (same as <code>crimson.movement.*</code>, section 6.5) also read directly on <code>crimson.player.*</code></li></ul>
+<p>Writing <code>yaw</code>/<code>pitch</code> sets your look directly. For mouse-like movement through sensitivity, use <code>crimson.mouse.move</code> / <code>mouse.look</code> (6.7).</p>
+<h3 id="crosshair-and-nearby-entities">Crosshair and nearby entities</h3>
+<pre><code class="language-js">var target = crimson.crosshair();
+// { type: "entity" | "block" | "none", name, id, health, maxHealth,
+//   distance, x, y, z, blockX, blockY, blockZ, isPlayer }</code></pre>
+<p>Fields that do not apply are <code>null</code>. <code>distance</code> is eye-to-hit-point; <code>health</code> is <code>null</code> if the target is not living.</p>
+<pre><code class="language-js">var near = crimson.entities();      // or crimson.entities(maxDistance)</code></pre>
+<p>Nearest first, excluding you. Rows: <code>{name, type, health, maxHealth, x, y, z, distance, isPlayer}</code>. For richer rows (velocity, size, held item, uuid) use <code>crimson.world.entities(...)</code> (6.4).</p>
+<h3 id="modules">Modules</h3>
+<pre><code class="language-js">crimson.modules.list()              // array of module names
+crimson.modules.isEnabled(name)
+crimson.modules.enable(name)        // also disable(name), toggle(name)</code></pre>
+<h3 id="inventory-basics">Inventory (basics)</h3>
+<pre><code class="language-js">crimson.inventory.hotbar()   // 9 slots
+crimson.inventory.all()      // 41 slots: 9-35 main, 36-39 armor, 40 offhand
+crimson.inventory.held()     // selected slot's item
+// rows: { slot, name, id, count, empty }
+
+crimson.inventory.selectedSlot        // 0-8, read/write
+crimson.inventory.select(slot)        // same, as a call</code></pre>
+<p>Writing <code>selectedSlot</code> (or calling <code>select</code>) presses the number key; it lands next tick. <code>select</code> returns <code>true</code> if the press queued or the slot was already selected. More inventory calls are in 6.9.</p>
+<hr>
+<h2 id="5-drawing-crimson-render">5. Drawing — <code>crimson.render.*</code></h2>
+<p>Render calls <strong>queue</strong> a draw; they never draw on the spot. Queued in <code>onRender</code> = shown that frame. Queued in <code>onTick</code> = shown next frame. Either way the queue clears after drawing, so <strong>re-queue every frame/tick</strong> to keep something on screen. Caps: <strong>512 world + 512 HUD draws per frame</strong>; extra calls return <code>false</code>. Draws older than 1 second (menu open, master switch off) are dropped instead of popping in stale. Master off or the Crimson menu open suppresses script draws like ESP/HUD modules.</p>
+<p>Colors: <code>[r,g,b]</code> or <code>[r,g,b,a]</code> with 0–255 values (or all 0.0–1.0), <code>"#rrggbb"</code>, or separate <code>r,g,b[,a]</code> numbers.</p>
+<div class="guide-table-wrap"><table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>crimson.render.box(x,y,z,w,h,d,color,fill,outline)</code></td><td>World box, min corner + size. <code>fill</code>/<code>outline</code> default <code>true</code>. Options form: <code>box({x,y,z,w,h,d,color,fill,outline})</code>.</td></tr><tr><td><code>crimson.render.blockBox(x,y,z,color)</code></td><td>1×1×1 box on a block position.</td></tr><tr><td><code>crimson.render.tracer(x,y,z,color)</code></td><td>Line from your eye to a world point.</td></tr><tr><td><code>crimson.render.line(x1,y1,z1,x2,y2,z2,color)</code></td><td>World line between two points.</td></tr><tr><td><code>crimson.render.rect(x,y,w,h,color)</code></td><td>Filled HUD rect (GUI pixels).</td></tr><tr><td><code>crimson.render.text(x,y,string,color)</code></td><td>HUD text. Options form: <code>text({x,y,text,color,shadow})</code>.</td></tr><tr><td><code>crimson.render.worldText(x,y,z,string,color)</code></td><td>Nametag text at a world point (alias <code>crimson.render.nametag</code>). Options: <code>{x,y,z,text,color,shadow,background}</code>.</td></tr><tr><td><code>crimson.render.bar(x,y,w,h,fraction,color,bgColor)</code></td><td>HUD progress bar; <code>fraction</code> 0–1.</td></tr><tr><td><code>crimson.hud.rect/text/bar</code></td><td>Same HUD queue, shorter names.</td></tr><tr><td><code>crimson.render.clear()</code></td><td>Drop queued draws.</td></tr><tr><td><code>crimson.render.partialTick()</code></td><td>Frame interpolation fraction.</td></tr><tr><td><code>crimson.render.worldToScreen(...)</code></td><td>Project a world point to screen coordinates.</td></tr><tr><td><code>crimson.render.info()</code> / <code>fov()</code> / <code>gamma()</code> / <code>fog()</code></td><td>Render state reads.</td></tr></tbody></table></div>
+<p>Text is capped at 256 characters per call.</p>
+<hr>
+<h2 id="6-full-api-reference">6. Full API reference</h2>
+<h3 id="6-1-events">6.1 Events</h3>
+<p>Damage/health/spawn/remove events are polled once per tick by diffing the loaded level, so they work hot-injected — at the cost of one tick of latency and <strong>no attacker or damage source</strong> (the client does not carry it). The first poll after a world join only builds a baseline: no spawn flood, no phantom damage.</p>
+<div class="guide-table-wrap"><table><thead><tr><th>Handler</th><th>Event</th></tr></thead><tbody><tr><td><code>crimson.onDamage(fn)</code></td><td>You took damage. <code>ev {entity, health, previousHealth, absorption, amount, delta, isPlayer}</code></td></tr><tr><td><code>crimson.onHealthChange(fn)</code></td><td>Any change to your health (healing included).</td></tr><tr><td><code>crimson.onEntityDamage(fn)</code></td><td>Another living entity took damage.</td></tr><tr><td><code>crimson.onEntityHealthChange(fn)</code></td><td>Another living entity's health changed.</td></tr><tr><td><code>crimson.onEntitySpawn(fn)</code> / <code>onEntityRemove(fn)</code></td><td><code>fn({entity})</code>. Entity rows carry <code>id, uuid, name, type, x/y/z, vx/vy/vz, health, distance, isPlayer, heldItem</code>.</td></tr><tr><td><code>crimson.onSound(fn)</code></td><td><code>fn({id, source, x, y, z, volume, pitch, distance, entityId})</code>. <strong>Fabric install only</strong> — never fires hot-injected.</td></tr><tr><td><code>crimson.onDeath(fn)</code> / <code>onRespawn(fn)</code> / <code>onWorldChange(fn)</code></td><td>Lifecycle.</td></tr><tr><td><code>crimson.onParticle(fn)</code> / <code>onBlockBreak(fn)</code> / <code>onBlockUpdate(fn)</code></td><td>Observed in the packet receive funnel; both install modes.</td></tr><tr><td><code>crimson.onScoreboard(fn)</code> / <code>onBossBar(fn)</code> / <code>onTitle(fn)</code> / <code>onActionBar(fn)</code> / <code>onWeatherChange(fn)</code> / <code>onScreenOpen(fn)</code> / <code>onScreenClose(fn)</code> / <code>onKey(fn)</code> / <code>onMouseButton(fn)</code> / <code>onCamera(fn)</code></td><td>Polled per tick (one tick latency, baseline on join — no flood).</td></tr><tr><td><code>crimson.onScroll(fn)</code></td><td>Mouse wheel; queued to the next tick.</td></tr><tr><td><code>crimson.onPacketSend(fn)</code> / <code>onPacketReceive(fn)</code> / <code>onOutgoingChat(fn)</code></td><td>Packet events — see 6.10.</td></tr></tbody></table></div>
+<p><code>crimson.playSound(id, volume, pitch)</code> plays a local-only sound (the server never hears it); <code>playSound({id,x,y,z,volume,pitch,category})</code> places it in the world. Works injected.</p>
+<h3 id="6-2-timers-and-scheduler">6.2 Timers and scheduler</h3>
+<p>Tick-based: <strong>20 ticks = 1 second</strong>.</p>
+<pre><code class="language-js">var id = setTimeout(fn, ticks, args...);    // also crimson.setTimeout
+var id = setInterval(fn, ticks, args...);   // also crimson.setInterval
+clearTimeout(id);  clearInterval(id);
+
+crimson.scheduler.after(ticks, fn);         // one-shot
+crimson.scheduler.every(ticks, fn);         // repeating
+crimson.scheduler.cancel(id);
+crimson.scheduler.list();</code></pre>
+<p>Caps: 256 timers/scheduled jobs per script, 64 timer fires per script per tick, delays clamp to 72,000 ticks. A gated script (checkmark module off) does not lose one-shot timers — they fire when it runs again; intervals skip missed beats instead of bursting.</p>
+<p>Use the scheduler when <em>which tick</em> does what matters: spread work across ticks (<code>after(1, ...)</code>, <code>after(2, ...)</code>), or run a slow check every 20 ticks instead of every tick.</p>
+<h3 id="6-3-world-blocks-crimson-world">6.3 World blocks — <code>crimson.world.*</code></h3>
+<pre><code class="language-js">crimson.world.blockAt(x, y, z)
+// -&gt; { x, y, z, id, name, air } or null if the chunk is unloaded
+//    id looks like "minecraft:chest"
+
+crimson.world.scanRadius(x, y, z, radius, ids, limit)
+crimson.world.scanBox(x1, y1, z1, x2, y2, z2, ids, limit)
+// -&gt; [{ x, y, z, id, name, distance }], nearest first</code></pre>
+<p><code>ids</code> accepts <code>"chest"</code>, <code>"chest,barrel"</code>, <code>["chest","barrel"]</code>, or <code>"storage"</code> for the StorageESP set (chests, barrels, shulkers, spawners, furnaces, …). The <code>"minecraft:"</code> prefix is optional; <code>"shulker_box"</code> matches every color.</p>
+<p>Limits: radius max <strong>32</strong>, result limit default 256 (max 1024), 300k positions visited per scan, and a shared scan budget per tick across all scripts — an over-budget scan returns <code>[]</code>. <strong>Scan on tick, not frame, and keep the radius small.</strong> Scans only read loaded chunks; they never load new ones.</p>
+<p>More world queries:</p>
+<pre><code class="language-js">crimson.world.info()          crimson.world.blockInfo(x, y, z)
+crimson.world.lightAt(x, y, z)   crimson.world.biomeAt(x, y, z)
+crimson.world.dimension()     crimson.world.time()
+crimson.world.chunkLoaded(x, z)  crimson.world.entityInfo(idOrEntity)
+crimson.world.blockEntities() crimson.world.signs()
+crimson.world.containers()    crimson.world.droppedItems()
+crimson.world.projectiles()   crimson.world.tnt()
+crimson.world.armorStands()
+crimson.world.weather()       crimson.world.border()
+crimson.world.spawn()
+crimson.world.raycast(...)    crimson.world.lineOfSight(...)
+crimson.world.collision(...)</code></pre>
+<h3 id="6-4-entities">6.4 Entities</h3>
+<pre><code class="language-js">crimson.world.entities([radius[, type]])
+crimson.world.players([radius])
+crimson.world.nearestEntity([radius[, type]])
+crimson.world.entityById(id)
+crimson.world.entityCount()</code></pre>
+<p>Rich rows, nearest first; <code>type</code> filters by id substring (<code>"zombie"</code>, <code>"minecraft:player"</code>). Rows carry position, velocity (<code>vx/vy/vz</code>), size (<code>width</code>, <code>height</code>), health, distance, <code>isPlayer</code>, <code>heldItem</code>, <code>id</code>, <code>uuid</code> and more. Caps: radius max 256, 512 results.</p>
+<p>Deep reads: <code>crimson.entityDeep(...)</code>, <code>crimson.entityMetadata(...)</code>, <code>crimson.entityAttributes(...)</code>, <code>crimson.itemDeep(...)</code>, <code>crimson.entityInfo(idOrEntity)</code>.</p>
+<h3 id="6-5-movement-and-actions">6.5 Movement and actions</h3>
+<p><code>crimson.movement</code> live fields (also readable on <code>crimson.player.*</code>; <code>crimson.movement.snapshot()</code> returns them as one object):</p>
+<p><code>vx, vy, vz, velocity, speed, speedBps, sprinting, sneaking, flying, mayFly, fallFlying, fallDistance, inWater, inLava, swimming, onGround, climbing, passenger, usingItem, blocking, hurtTime, air</code></p>
+<p>Actions and control:</p>
+<pre><code class="language-js">crimson.action.attack(...)     crimson.action.use(...)
+crimson.action.place(...)      crimson.action.breakBlock(...)
+crimson.action.holdUse(...)    crimson.action.swing(...)
+crimson.action.drop(...)       crimson.action.swapHands(...)
+crimson.action.jump(...)
+
+crimson.lookAt(x, y, z)
+crimson.setVelocity(...)  crimson.addVelocity(...)  crimson.velocity()
+crimson.setSprint(bool)   crimson.setSneak(bool)     crimson.setJump(bool)</code></pre>
+<h3 id="6-6-keys-held-state-and-real-key-presses">6.6 Keys — held state and real key presses</h3>
+<p>Held state (the movement/action bindings):</p>
+<pre><code class="language-js">crimson.keys.forward / back / left / right / jump / sneak / sprint /
+             attack / use        // held state, read/write
+crimson.keys.get(name)           crimson.keys.set(name, down)
+crimson.keys.click(name)         // one press next tick — this is what
+                                 // triggers attack/use
+crimson.keys.releaseAll()        // release keys you forced</code></pre>
+<p>Write held state in <code>onTick</code>; it applies next tick. Set <code>false</code> to release. Forced keys auto-release when the script unloads, errors, or leaves the world — a script can never leave a key stuck.</p>
+<p>Any key by name, through the real key path (GUI <code>keyPressed</code>, game keybinds, escape pauses):</p>
+<pre><code class="language-js">crimson.keys.press(name[, {shift, ctrl, alt, super}])
+crimson.keys.release(name)
+crimson.keys.tap(name[, holdTicks])   // holds whole ticks (default 1)
+crimson.keys.type(text)               // type into the open screen's
+                                      // focused field/chat; \n enter,
+                                      // \t tab, \b backspace; no screen
+                                      // = no-op; returns chars typed,
+                                      // cap 1024
+crimson.keys.isDown(name)             crimson.keys.code(name)</code></pre>
+<p>Names look like <code>"r"</code>, <code>"escape"</code>, <code>"left.shift"</code>, <code>"f5"</code>, or a numeric code. <code>forward</code>/<code>attack</code>/… mean whatever key is currently bound. <code>crimson.keyboard.*</code> offers the same press/release/tap/type/isDown/code/ releaseAll surface.</p>
+<h3 id="6-7-mouse">6.7 Mouse</h3>
+<pre><code class="language-js">crimson.mouse.x / y          // GUI cursor, scaled px (write moves it)
+crimson.mouse.rawX / rawY    // raw pixels
+crimson.mouse.left / middle / right   // button state
+crimson.mouse.grabbed        crimson.mouse.snapshot()
+
+crimson.mouse.move(dx, dy)   // in game: look by mouse counts
+                             // (sensitivity GCD applies);
+                             // in a GUI: cursor by scaled px
+crimson.mouse.look(dx, dy)   // look by counts, immediate
+crimson.mouse.gcd()          // degrees per count
+crimson.mouse.setPos(x, y)   // GUI cursor to scaled pos (moveTo = same)
+crimson.mouse.press(button)  crimson.mouse.release(button)
+crimson.mouse.click(button[, holdTicks])
+                             // button: "left"/"middle"/"right"/"4"/"5"
+                             // or a number. GUI: click at cursor;
+                             // game: attack/use keybinds
+crimson.mouse.scroll(amount) // +up / -down, one notch per 1 at default
+                             // wheel settings; GUI scrolls the screen
+crimson.mouse.isDown(button) crimson.mouse.releaseAll()</code></pre>
+<p>Simulated input goes through the same vanilla entry points as real input, so sensitivity, smooth camera and GUI behavior all apply exactly as for a real mouse/keyboard. It auto-releases on unload, error, module toggle-off, world leave, or Scripts off. <code>click</code>/<code>tap</code> hold for whole ticks (default 1) and release on schedule even if the script stops calling.</p>
+<p>Read-only input state: <code>crimson.input.snapshot()</code>, <code>mouseDelta()</code>, <code>scroll()</code>, <code>isDown(...)</code>, <code>keysDown()</code>, <code>buttons()</code>.</p>
+<h3 id="6-8-player-server-and-screen-queries">6.8 Player, server and screen queries</h3>
+<pre><code class="language-js">crimson.playerInfo()   crimson.server()      crimson.tablist()
+crimson.scoreboard()   crimson.bossbars()    crimson.title()
+crimson.weather()      crimson.border()      crimson.spawn()
+crimson.camera()       crimson.setPerspective(n)
+crimson.cyclePerspective()
+crimson.raycast(...)   crimson.lineOfSight(...)  crimson.collision(...)
+crimson.screen()       crimson.screenClick(...)  crimson.sliderSet(...)
+crimson.trades()       crimson.tradeSelect(...)  crimson.trade(...)</code></pre>
+<h3 id="6-9-inventory-full">6.9 Inventory (full)</h3>
+<pre><code class="language-js">crimson.inventory.hotbar()  crimson.inventory.all()
+crimson.inventory.held()    crimson.inventory.item(slot)
+crimson.inventory.armor()   crimson.inventory.offhand()
+crimson.inventory.container()
+crimson.inventory.click(...)   crimson.inventory.swap(...)
+crimson.inventory.dropSlot(...) crimson.inventory.drop(...)
+crimson.inventory.selectedSlot   // 0-8 read/write
+crimson.inventory.select(slot)</code></pre>
+<h3 id="6-10-packets">6.10 Packets</h3>
+<pre><code class="language-js">crimson.onPacketSend(fn)       // fn(ev) every outgoing packet
+crimson.onPacketReceive(fn)    // fn(ev) every incoming packet
+crimson.onOutgoingChat(fn)     // fn(ev) chat/command you send
+
+// Optional first argument filters by type substring — use it:
+crimson.onPacketSend("MovePlayer", function (ev) { ... });</code></pre>
+<p>The event: <code>ev {type, direction, fields, cancelled}</code>. <code>fields</code> are plain values extracted from the packet. From a handler you can:</p>
+<ul><li><strong>Modify:</strong> mutate <code>ev.fields.*</code> (best-effort rebuild; values that cannot convert back keep the original).</li><li><strong>Cancel:</strong> <code>ev.cancelled = true</code>.</li><li><strong>Delay:</strong> <code>ev.delay = ticks</code>.</li><li><strong>Hold:</strong> <code>ev.hold = true</code>, then release later (below).</li><li><strong>Duplicate:</strong> <code>ev.duplicate = extraCopies</code> (max 8).</li></ul>
+<p>Held/delayed queue (max 512):</p>
+<pre><code class="language-js">crimson.packets.held()          crimson.packets.count()
+crimson.packets.release(idOrType)
+crimson.packets.releaseAll()    crimson.packets.drop()</code></pre>
+<p>Release re-sends (outgoing) or re-handles (incoming) bypassing the script funnel, so a release cannot re-hold itself. Held packets are <strong>dropped, not released</strong>, on script unload/reload/world leave.</p>
+<p>Handlers run synchronously on the packet thread because cancel/modify must decide before the packet proceeds — <strong>keep them light and always use the type filter</strong>. A throwing handler disables its script and the packet proceeds unmodified (fail-open). Login/config-phase outgoing packets fail open too. Packet events work both Fabric-installed and hot-injected.</p>
+<h3 id="6-11-storage-and-keybinds">6.11 Storage and keybinds</h3>
+<pre><code class="language-js">crimson.storage.get(key)          // per-script, persistent
+crimson.storage.set(key, value)   // plain data only
+crimson.storage.remove(key)
+crimson.storage.keys()
+crimson.storage.clear()
+
+crimson.keybinds.register(name, key, fn)
+crimson.keybinds.unregister(name)
+crimson.keybinds.list()
+crimson.keybinds.isDown(key)</code></pre>
+<p>Storage survives restarts and script reloads — use it for counters, remembered positions, per-server notes, learned values. Store plain data (numbers, strings, booleans, arrays, plain objects).</p>
+<h3 id="6-12-utils">6.12 Utils</h3>
+<pre><code class="language-js">crimson.utils.clamp(v, min, max)
+crimson.utils.lerp(a, b, t)
+crimson.utils.map(v, inMin, inMax, outMin, outMax)
+crimson.utils.distance(...)
+crimson.utils.lookAngles(...)   crimson.utils.angleTo(...)
+crimson.utils.random(...)       crimson.utils.randomInt(...)
+crimson.utils.choice(array)
+crimson.utils.color(...)        crimson.utils.colorHex(...)
+crimson.utils.hexColor(...)     crimson.utils.round(...)</code></pre>
+<hr>
+<h2 id="7-worked-examples">7. Worked examples</h2>
+<p>Each example is a complete script file. Save it under <code>config/scripts/</code>, enable Scripts, and toggle the module it registers. Remember: the timing and distance numbers are placeholders to tune, not proven values.</p>
+<h3 id="7-1-triggerbot-attack-what-the-crosshair-is-on">7.1 TriggerBot — attack what the crosshair is on</h3>
+<p>Decisions in <code>onTick</code>, one attack press per cooldown window, settings for range and target filter. <code>keys.click("attack")</code> queues one real attack press for next tick.</p>
+<pre><code class="language-js">// config/scripts/trigger-bot.js
+var lastAttackTick = -1000;
+
+var mod = crimson.registerModule({
+  name: "Script TriggerBot",
+  description: "Attacks the entity under your crosshair",
+  category: "Player",
+  settings: [
+    { name: "Range", type: "slider", min: 1, max: 6, default: 3 },
+    { name: "Cooldown Ticks", type: "slider", min: 1, max: 40, default: 10 },
+    { name: "Players Only", type: "toggle", default: true }
+  ],
+  onEnable: function (settings) { lastAttackTick = -1000; },
+  onTick: function (settings) {
+    var target = crimson.crosshair();
+    if (target.type !== "entity") return;
+    if (target.distance === null || target.distance &gt; settings["Range"]) return;
+    if (settings["Players Only"] &amp;&amp; !target.isPlayer) return;
+    if (target.health !== null &amp;&amp; target.health &lt;= 0) return;
+
+    var now = crimson.tick();
+    if (now - lastAttackTick &lt; settings["Cooldown Ticks"]) return;
+    lastAttackTick = now;
+    crimson.keys.click("attack");
+  }
+});</code></pre>
+<p>Variations: gate on <code>crimson.inventory.held()</code> (only swing with a sword out), add a mode setting for target priority, or use <code>crimson.mouse.click("left")</code> instead of the key press.</p>
+<h3 id="7-2-entity-esp-boxes-and-tracers">7.2 Entity ESP — boxes and tracers</h3>
+<p>Cache the entity list on tick, draw on render. The box uses each entity's own <code>width</code>/<code>height</code>; <code>x/y/z</code> is the feet position, so the min corner is offset by half the width.</p>
+<pre><code class="language-js">// config/scripts/entity-esp.js
+var cached = [];
+
+var mod = crimson.registerModule({
+  name: "Script Entity ESP",
+  description: "Boxes and tracers around nearby entities",
+  category: "Render",
+  settings: [
+    { name: "Range", type: "slider", min: 8, max: 128, default: 48 },
+    { name: "Tracers", type: "toggle", default: true },
+    { name: "Players Only", type: "toggle", default: false }
+  ],
+  onDisable: function (settings) { cached = []; },
+  onTick: function (settings) {
+    cached = settings["Players Only"]
+      ? crimson.world.players(settings["Range"])
+      : crimson.world.entities(settings["Range"]);
+  },
+  onRender: function (settings) {
+    for (var i = 0; i &lt; cached.length; i++) {
+      var e = cached[i];
+      var color = e.isPlayer ? [255, 80, 80, 200] : [255, 200, 80, 160];
+      var w = e.width || 0.6;
+      var h = e.height || 1.8;
+      crimson.render.box(e.x - w / 2, e.y, e.z - w / 2, w, h, w, color);
+      if (settings["Tracers"]) {
+        crimson.render.tracer(e.x, e.y + h / 2, e.z,
+          [color[0], color[1], color[2], 110]);
+      }
+    }
+  }
+});</code></pre>
+<p>The same pattern makes a storage ESP: swap the tick query for <code>crimson.world.scanRadius(crimson.player.x, crimson.player.y, crimson.player.z, 16, "storage", 64)</code> and draw <code>render.blockBox(...)</code> per result. Scan on tick, never per frame.</p>
+<h3 id="7-3-sound-esp-mark-where-sounds-came-from">7.3 Sound ESP — mark where sounds came from</h3>
+<p><code>onSound</code> is <strong>Fabric install only</strong> (section 8): hot-injected it never fires, so this module does nothing there. Sounds are remembered with a tick stamp and drawn until they expire.</p>
+<pre><code class="language-js">// config/scripts/sound-esp.js
+var marks = [];   // {x, y, z, label, untilTick}
+
+var mod = crimson.registerModule({
+  name: "Script Sound ESP",
+  description: "Marks recent sound positions (Fabric install only)",
+  category: "Render",
+  settings: [
+    { name: "Show Seconds", type: "slider", min: 1, max: 10, default: 3 },
+    { name: "Max Distance", type: "slider", min: 8, max: 128, default: 64 }
+  ],
+  onDisable: function (settings) { marks = []; },
+  onRender: function (settings) {
+    var now = crimson.tick();
+    var kept = [];
+    for (var i = 0; i &lt; marks.length; i++) {
+      var m = marks[i];
+      if (m.untilTick &lt; now) continue;
+      kept.push(m);
+      crimson.render.box(m.x - 0.25, m.y - 0.25, m.z - 0.25,
+        0.5, 0.5, 0.5, [120, 220, 255, 180]);
+      crimson.render.tracer(m.x, m.y, m.z, [120, 220, 255, 100]);
+      crimson.render.worldText(m.x, m.y + 0.6, m.z, m.label,
+        [255, 255, 255, 255]);
+    }
+    marks = kept;
+  }
+});
+
+crimson.onSound(function (ev) {
+  if (!mod.isEnabled()) return;
+  if (ev.distance &gt; mod.get("Max Distance")) return;
+  marks.push({
+    x: ev.x, y: ev.y, z: ev.z,
+    label: ev.id,
+    untilTick: crimson.tick() + mod.get("Show Seconds") * 20
+  });
+  if (marks.length &gt; 64) marks.shift();
+});</code></pre>
+<p>Filter <code>ev.id</code> by substring (for example only ids containing <code>"step"</code> or <code>"hurt"</code>) to cut noise.</p>
+<h3 id="7-4-nametags-name-health-and-distance-over-players">7.4 Nametags — name, health and distance over players</h3>
+<pre><code class="language-js">// config/scripts/nametags.js
+var cached = [];
+
+var mod = crimson.registerModule({
+  name: "Script Nametags",
+  description: "Name, health and distance above players",
+  category: "Render",
+  settings: [
+    { name: "Range", type: "slider", min: 8, max: 128, default: 64 },
+    { name: "Show Health", type: "toggle", default: true }
+  ],
+  onDisable: function (settings) { cached = []; },
+  onTick: function (settings) {
+    cached = crimson.world.players(settings["Range"]);
+  },
+  onRender: function (settings) {
+    for (var i = 0; i &lt; cached.length; i++) {
+      var e = cached[i];
+      var label = e.name;
+      if (settings["Show Health"] &amp;&amp; e.health !== null) {
+        label += "  " + Math.ceil(e.health) + "hp";
+      }
+      label += "  " + Math.round(e.distance) + "m";
+      var h = e.height || 1.8;
+      crimson.render.nametag({
+        x: e.x, y: e.y + h + 0.4, z: e.z,
+        text: label,
+        color: [255, 255, 255, 255],
+        shadow: true,
+        background: true
+      });
+    }
+  }
+});</code></pre>
+<h3 id="7-5-hud-module-health-bar-and-status-line">7.5 HUD module — health bar and status line</h3>
+<p>HUD draws use GUI pixels. <code>render.bar</code> takes a 0–1 fraction; clamp it with <code>crimson.utils.clamp</code> so overheal/absorption never overflows it.</p>
+<pre><code class="language-js">// config/scripts/status-hud.js
+var mod = crimson.registerModule({
+  name: "Script Status HUD",
+  description: "Health bar, held item and speed",
+  category: "Info",
+  settings: [
+    { name: "X", type: "slider", min: 0, max: 400, default: 8 },
+    { name: "Y", type: "slider", min: 0, max: 400, default: 8 }
+  ],
+  onRender: function (settings) {
+    var x = settings["X"];
+    var y = settings["Y"];
+    var hp = crimson.player.health;
+    var maxHp = crimson.player.maxHealth || 20;
+    var frac = crimson.utils.clamp(hp / maxHp, 0, 1);
+
+    crimson.render.rect(x - 2, y - 2, 124, 34, [0, 0, 0, 120]);
+    crimson.render.text(x, y, "hp " + Math.ceil(hp) + " / " + maxHp,
+      [255, 255, 255, 255]);
+    crimson.render.bar(x, y + 11, 120, 6, frac,
+      [80, 220, 120, 255], [40, 40, 40, 255]);
+    crimson.render.text(x, y + 20,
+      "held: " + crimson.inventory.held().name +
+      "   speed: " + crimson.movement.speedBps.toFixed(1) + " m/s",
+      [200, 200, 200, 255]);
+  }
+});</code></pre>
+<h3 id="7-6-packets-observe-count-and-cancel-selectively">7.6 Packets — observe, count, and cancel selectively</h3>
+<p>Start by observing. The type filter keeps the handler off the hot path for every other packet; counting in a variable and printing on a slow tick keeps chat readable.</p>
+<pre><code class="language-js">// config/scripts/packet-watch.js
+var seen = 0;
+var lastPrint = 0;
+
+var mod = crimson.registerModule({
+  name: "Script Packet Watch",
+  description: "Counts outgoing movement packets",
+  category: "Info",
+  settings: [
+    { name: "Verbose", type: "toggle", default: false }
+  ],
+  onEnable: function (settings) { seen = 0; },
+  onTick: function (settings) {
+    if (!settings["Verbose"]) return;
+    var now = crimson.tick();
+    if (now - lastPrint &lt; 100) return;   // every 5 seconds
+    lastPrint = now;
+    print("movement packets so far: " + seen);
+  }
+});
+
+crimson.onPacketSend("MovePlayer", function (ev) {
+  if (!mod.isEnabled()) return;
+  seen++;
+  // ev.fields holds plain values; ev.type / ev.direction describe it.
+  // To drop the packet instead:  ev.cancelled = true;
+  // To send it later:            ev.delay = 5;        (ticks)
+  // To hold it for release():    ev.hold = true;
+  // To send extra copies:        ev.duplicate = 1;    (max 8)
+});</code></pre>
+<p>Cancelling, delaying and duplicating are powerful and easy to misuse: a cancelled movement stream desyncs you from the server, and held packets are dropped (not sent) when the script unloads or you leave the world. Experiment in singleplayer first, keep handlers tiny, and always filter by type.</p>
+<h3 id="7-7-storage-and-keybinds-remember-things-bind-actions">7.7 Storage and keybinds — remember things, bind actions</h3>
+<pre><code class="language-js">// config/scripts/waypoint.js
+// Press the bound key to save your position; it survives restarts.
+
+var mod = crimson.registerModule({
+  name: "Script Waypoint",
+  description: "Saves a position and draws a tracer to it",
+  category: "Finder",
+  onRender: function (settings) {
+    var wp = crimson.storage.get("waypoint");
+    if (!wp) return;
+    crimson.render.blockBox(wp.x, wp.y, wp.z, [120, 255, 160, 200]);
+    crimson.render.tracer(wp.x + 0.5, wp.y + 0.5, wp.z + 0.5,
+      [120, 255, 160, 120]);
+    crimson.render.worldText(wp.x + 0.5, wp.y + 1.4, wp.z + 0.5,
+      wp.label || "waypoint", [255, 255, 255, 255]);
+  }
+});
+
+crimson.keybinds.register("save-waypoint", "r", function () {
+  var wp = {
+    x: Math.floor(crimson.player.x),
+    y: Math.floor(crimson.player.y),
+    z: Math.floor(crimson.player.z),
+    label: "saved at tick " + crimson.tick()
+  };
+  crimson.storage.set("waypoint", wp);
+  print("waypoint saved: " + wp.x + ", " + wp.y + ", " + wp.z);
+});</code></pre>
+<p>Storage is per-script: two scripts can both use the key <code>"waypoint"</code> without colliding. Values must be plain data.</p>
+<hr>
+<h2 id="8-honest-limits">8. Honest limits</h2>
+<ul><li><strong>Sandbox.</strong> No Java, file, network or process access, ever. If a feature needs something the API does not expose, it cannot be built in a script — that boundary is deliberate.</li><li><strong>Fabric-only events.</strong> <code>crimson.onChat</code> and <code>crimson.onSound</code> (and a module's <code>onChat</code> hook) only fire on a <strong>Fabric install</strong>. Hot-injected, they never fire — silently. Everything else — tick, render, packets, input, storage, world/entity queries, damage/spawn polling — works injected.</li><li><strong>Polled events have one tick of latency</strong> and no attacker/damage source. Entity ids are runtime ids, stable only while the entity stays loaded.</li><li><strong>Language subset.</strong> Rhino ES5 + much of ES6; no classes, <code>?.</code>, <code>??</code>, <code>async</code>/<code>await</code>, <code>BigInt</code> (section 2).</li><li><strong>Caps that bite:</strong> 512 world + 512 HUD draws per frame (extra calls return <code>false</code>); draws expire after 1s; text 256 chars; block scans radius ≤ 32, ≤ 300k positions, shared per-tick budget (over-budget returns <code>[]</code>); entity queries radius ≤ 256, ≤ 512 rows; 256 timers/scheduled jobs per script, 64 fires per tick, delays ≤ 72,000 ticks; packet duplicates ≤ 8, held queue ≤ 512; <code>keys.type</code> ≤ 1024 chars per call and needs an open screen; chat sends are rate-limited and commands need <strong>Allow Commands</strong> ON.</li><li><strong>Input simulation is vanilla input.</strong> Synthetic presses do not change the physical key state; releasing a key you are physically holding clears its binding until you re-press. Scroll passes through your wheel settings, so <code>scroll(1)</code> is one notch only at defaults. Cursor warping only moves the OS cursor while the window is active.</li><li><strong>Packet modification is best-effort.</strong> Field edits rebuild the packet where possible; values that cannot convert back keep the original. Incoming held packets re-handle on the client tick and may no-op if the phase has moved on. Login/config-phase packets fail open.</li><li><strong>Errors disable, not crash.</strong> A throwing callback disables its script; a throwing module hook auto-disables that module. Check chat for the error line, fix, re-enable.</li><li><strong>Reload resets variables.</strong> Anything that must persist goes in <code>crimson.storage</code> or module settings — both survive reloads and restarts.</li></ul>
+<h2 id="9-where-to-go-next">9. Where to go next</h2>
+<ul><li>Open the <strong>Instructions</strong> in the Scripting sidebar menu for the in-client reference.</li><li>Read <code>config/scripts/example.js</code> — it is the smallest complete module.</li><li>Combine the examples: an ESP (7.2) plus nametags (7.4) plus a HUD (7.5) is most of a custom render suite, and each piece stays a separate toggleable module.</li></ul>
+        </article>
+        <p class="guide-back"><a class="text-link" href="index.html">Back to Crimson Client <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Crimson Client — home">
+          <img class="brand-icon" src="assets/img/crimson-icon.png" alt="" width="38" height="38">
+          <span class="brand-copy">
+            <span class="brand-name">CRIMSON</span>
+            <span class="brand-sub">CLIENT</span>
+          </span>
+        </a>
+        <p>A dark-red Fabric utility client forged for the Nether. Version 4.7.1, plus the universal 2.2.84 injector.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#gui">GUI</a>
+        <a href="index.html#modules">Modules</a>
+        <a href="index.html#downloads">Downloads</a>
+        <a href="index.html#injector-guide">Injector</a>
+        <a href="index.html#install">Install</a>
+        <a href="scripting.html">Scripting</a>
+      </nav>
+      <div class="footer-meta">
+        <p>Created by <strong>RandomCoderMC</strong> · Fabric · Minecraft 26.2–26.4</p>
+        <p class="footer-fine">Not affiliated with Mojang Studios or Microsoft. Use only where server rules allow.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById("siteHeader");
+      const nav = document.getElementById("primaryNav");
+      const toggle = document.getElementById("navToggle");
+      const setScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 14);
+      setScrolled();
+      addEventListener("scroll", setScrolled, { passive: true });
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
