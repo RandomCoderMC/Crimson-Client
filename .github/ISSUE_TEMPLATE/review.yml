@@ -44,6 +44,6 @@ body:
     attributes:
       label: Version
       description: The Crimson version you tried.
-      placeholder: Crimson 4.6.3
+      placeholder: Crimson 4.7.0
     validations:
       required: false
