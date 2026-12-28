@@ -27,4 +27,12 @@
      // storageBucket / messagingSenderId are optional for reviews.
    };
    ========================================================================== */
-window.CRIMSON_FIREBASE_CONFIG = null;
+window.CRIMSON_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBSPK7cbIHHLeTLMKjuMX1B0HDxElXhnDU",
+  authDomain: "crimson-client.firebaseapp.com",
+  projectId: "crimson-client",
+  storageBucket: "crimson-client.firebasestorage.app",
+  messagingSenderId: "480800860204",
+  appId: "1:480800860204:web:21455bf67cbcd57b728989",
+  measurementId: "G-W3PHXK7E6V"
+};
