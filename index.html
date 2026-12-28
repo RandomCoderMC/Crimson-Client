@@ -192,6 +192,7 @@
         <a href="#injector-guide">Injector</a>
         <a href="#reviews">Reviews</a>
         <a href="#install">Install</a>
+        <a href="scripting.html">Scripting</a>
         <div class="site-search" id="siteSearch">
           <label class="site-search-label" for="siteSearchInput">Search Crimson modules, features, and sections</label>
           <svg class="site-search-icon" aria-hidden="true"><use href="#i-search"/></svg>
@@ -494,29 +495,12 @@
 
           <article class="showcase-row" data-reveal>
             <div class="showcase-copy">
-              <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-camera"/></svg> Camera and sky</p>
-              <h3>Scout wider.<br>Play under a new sky.</h3>
-              <p>Freecam detaches the camera for a proper look around. Spectre Sky replaces the vanilla sky with nebula, aurora, a ghost moon and shooting stars, with layers you can tune.</p>
-              <div class="showcase-actions">
-                <button class="showcase-module" type="button" data-module-detail="freecam">Freecam <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                <button class="showcase-module" type="button" data-module-detail="spectresky">Spectre Sky <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-              </div>
-              <ul class="showcase-points"><li>Adjustable camera speed</li><li>Custom sky palettes</li><li>Layer-by-layer toggles</li></ul>
-            </div>
-            <div class="showcase-visual visual-sky" aria-hidden="true">
-              <span class="sky-moon"></span><span class="sky-star s1"></span><span class="sky-star s2"></span><span class="sky-star s3"></span><span class="sky-star s4"></span>
-              <div class="sky-ridge"></div>
-              <div class="visual-alert sky-alert"><svg><use href="#i-camera"/></svg><span><strong>Freecam</strong><small>detached camera</small></span><b>ON</b></div>
-            </div>
-          </article>
-
-          <article class="showcase-row is-reverse" data-reveal>
-            <div class="showcase-copy">
               <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-code"/></svg> Make it yours</p>
               <h3>Script the extras.<br>Theme the whole menu.</h3>
               <p>Write JavaScript in the Scripting tab, then finish the setup with four themes, custom accents including pink-lavender and liquid-glass menu surfaces. Every setting stays in one drawer per module.</p>
               <div class="showcase-actions">
                 <button class="showcase-module" type="button" data-module-detail="scripts">Scripting <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="showcase-module" href="scripting.html">Scripting guide <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                 <a class="showcase-module" href="#gui">Try the GUI preview <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
               <ul class="showcase-points"><li>Sandboxed JavaScript</li><li>4 themes + custom accents</li><li>Liquid-glass boxes</li></ul>
@@ -683,27 +667,6 @@
           <h3>No modules match that search.</h3>
           <p>Try a different word, or clear the filters to see all 42 visible modules again.</p>
           <button class="btn btn-ghost" id="moduleEmptyReset" type="button">Clear search &amp; filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ DOWNLOAD STATS -->
-    <section class="download-stats-section" aria-label="Crimson download statistics">
-      <div class="container">
-        <div class="download-total-stats" data-reveal aria-label="Total Crimson downloads" aria-live="polite">
-          <div class="download-total-copy">
-            <span class="download-total-label">Downloads on Crimson</span>
-            <span class="download-total-note">Every build below, counted together.</span>
-          </div>
-          <div class="download-total-main">
-            <strong class="download-total-number" data-total-lifetime>—</strong>
-            <span class="download-total-pill"><span aria-hidden="true">↗</span> Counted from GitHub Releases</span>
-          </div>
-          <ul class="download-total-parts" aria-label="Counted downloads">
-            <li>Universal injector</li>
-            <li>Fabric jars</li>
-            <li>Source code</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -1018,7 +981,7 @@
             <span class="note-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
             <div>
               <h3>Before you queue</h3>
-              <p>Crimson is a utility mod. Some servers do not allow mods like this. Check the rules of the server you play on, and treat highly detectable modules with care.</p>
+              <p>Crimson is a utility mod, and some servers do not allow mods like this — that goes for all of its modules, not just a few. Check the rules of the server you play on: staff can screenshare you and monitor your gameplay manually.</p>
             </div>
           </article>
         </div>
@@ -1120,6 +1083,7 @@
         <a href="#downloads">Downloads</a>
         <a href="#injector-guide">Injector</a>
         <a href="#install">Install</a>
+        <a href="scripting.html">Scripting</a>
       </nav>
       <div class="footer-meta">
         <p>Created by <strong>RandomCoderMC</strong> · Fabric · Minecraft 26.2–26.4</p>
@@ -1131,6 +1095,7 @@
   <script src="assets/js/modules.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/ask-ai.js" defer></script>
+  <script src="assets/js/ask-ai-llm.js" defer></script>
 
   
   <div class="module-detail-backdrop" id="moduleDetail" hidden>
@@ -1141,6 +1106,5 @@
   </div>
 <script src="assets/js/firebase-config.js" defer></script>
 <script src="assets/js/reviews.js" defer></script>
-<script src="assets/js/counters.js"></script>
 </body>
 </html>
