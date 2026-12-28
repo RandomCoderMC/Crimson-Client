@@ -73,7 +73,7 @@
       text: "The Donut preset (Crimson " + VERSION + ") turns on exactly six modules and everything else off: Prime Chunk Finder, Player ESP + Bypass, StorageESP, Xray set to diamond and emerald ores only (including deepslate variants), AutoTool, and Fake Scoreboard titled Crimson Client showing your real balance. Your keybinds are preserved when you load it. It lives in the profiles screen behind the gear icon and is never loaded automatically.",
       links: [["#gui", "GUI preview"]] },
     { id: "donuttab", q: "What is in the Donut tab?", keys: ["donut tab", "donutsmp", "donut modules"],
-      text: "The Donut tab contains only nine modules: Auto Base Finder, AutoMiner, Donut Wheel, Donut Macros, RTP Heatmap, RTP Zone, Prime Chunk Finder, Fake Scoreboard and Donut Regions — nothing else. Crimson is tuned for DonutSMP, and featured AutoMiner is hazard aware, mines in all mining styles, autosells, and automatically goes to a base.",
+      text: "The Donut tab contains only nine modules: Auto Base Finder, AutoMiner, Donut Wheel, Donut Macros, RTP Heatmap, RTP Zone, Prime Chunk Finder, Fake Scoreboard and Donut Regions — nothing else. Crimson is tuned for DonutSMP, and featured AutoMiner is hazard aware, mines in all mining styles, sells junk automatically, and automatically goes to a base.",
       links: [["#features", "Features"], ["#modules", "Modules"]] },
     { id: "counts", q: "How many modules are there?", keys: ["how many modules", "module count", "how many"],
       text: "Crimson " + VERSION + " has 42 visible modules across the Finder, Player and Info categories, plus the Scripting tab. The menu tabs are All, Enabled, Donut, Finder, Player, Scripting and Favorites.",
