@@ -1784,3 +1784,5 @@ html[data-theme="light"] .faq-item{background:#fff}
 .site-search{flex:1 1 auto;min-width:170px;max-width:360px}
 .site-search:focus-within{width:auto;max-width:420px}
 @media(max-width:1500px){.site-search{width:auto}}
+/* Logo nudge right (ethan 2026-12-28) */
+.brand{margin-left:10px}
