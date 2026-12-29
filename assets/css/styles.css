@@ -1756,3 +1756,10 @@ html[data-theme="light"] .guide pre{background:#1d1012}
 html[data-theme="light"] .guide pre code{color:#f3ddcb}
 html[data-theme="light"] .guide code{color:#8a3b12;background:rgba(217,79,4,.08);border-color:rgba(217,79,4,.2)}
 html[data-theme="light"] .guide td code{color:#8a3b12}
+/* Header fit: keep the Download button fully on-screen at laptop widths */
+.primary-nav{min-width:0}
+.nav-download{flex:none;white-space:nowrap}
+.primary-nav>a:not(.btn){white-space:nowrap}
+@media(max-width:1500px){.primary-nav{gap:1px}.primary-nav>a:not(.btn){padding-inline:9px;font-size:13.5px}.site-search{width:150px}.site-search:focus-within{width:215px}.theme-toggle{margin-left:4px;padding-inline:9px}.nav-download{margin-left:5px}.header-inner{gap:14px}}
+/* Top bar shifted a little further left */
+.site-header .header-inner{width:min(1260px,100% - 20px);margin-left:6px;margin-right:auto}
