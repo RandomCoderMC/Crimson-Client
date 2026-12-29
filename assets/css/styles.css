@@ -1784,5 +1784,189 @@ html[data-theme="light"] .faq-item{background:#fff}
 .site-search{flex:1 1 auto;min-width:170px;max-width:360px}
 .site-search:focus-within{width:auto;max-width:420px}
 @media(max-width:1500px){.site-search{width:auto}}
+
 /* Logo nudge right (ethan 2026-12-28) */
 .brand{margin-left:10px}
+
+/* --------------------------------------------------------------------------
+   Liquid glass upgrade
+   Strengthens the surfaces that already use backdrop-filter (header,
+   hero console + chips, ghost buttons, showcase windows/stats/glass card,
+   search results, module dialog, featured AutoMiner card, mobile nav,
+   FAQ boxes). Techniques: stronger blur + saturation, a diagonal
+   specular sheen layered into each surface background, a bright top
+   edge and soft inner shadow via inset box-shadows, and a gradient
+   "refraction" ring (1px mask-composite border) on the hero console,
+   glass card and featured card. No layout, spacing, content or class
+   names change. The mock in-game GUI (.cg-*) keeps its own design
+   system and is untouched. No new animation is introduced, so the
+   global prefers-reduced-motion block earlier in this file continues
+   to neutralise transitions on these surfaces.
+   -------------------------------------------------------------------------- */
+
+/* Stronger filters, sheen layer, edge light + inner shadow (dark) */
+.btn-ghost {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 42%, transparent 60%), rgba(14, 8, 9, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35) brightness(1.05); backdrop-filter: blur(14px) saturate(1.35) brightness(1.05);
+}
+.btn-ghost:hover {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 42%, transparent 60%), rgba(30, 15, 15, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+.site-header.is-scrolled {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -14px 24px -18px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4) brightness(1.04); backdrop-filter: blur(20px) saturate(1.4) brightness(1.04);
+}
+.hero-eyebrow {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.09), transparent 55%), rgba(18, 9, 8, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35); backdrop-filter: blur(12px) saturate(1.35);
+}
+.hero-console {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 40%, transparent 58%), linear-gradient(160deg, rgba(28, 14, 15, 0.84), rgba(13, 7, 8, 0.92));
+  box-shadow: 0 40px 90px -30px #000, 0 0 60px -20px rgba(255, 80, 30, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -20px 34px -20px rgba(0, 0, 0, 0.55), inset 1px 0 0 rgba(255, 255, 255, 0.05), inset -1px 0 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5) brightness(1.05); backdrop-filter: blur(24px) saturate(1.5) brightness(1.05);
+}
+.hero-chip {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.09), transparent 55%), rgba(21, 11, 12, 0.86);
+  box-shadow: 0 18px 36px -18px #000, inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+}
+.visual-window, .code-window {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07), transparent 52%), rgba(15, 8, 9, 0.82);
+  box-shadow: 0 28px 60px -34px #000, inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -16px 28px -18px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35); backdrop-filter: blur(18px) saturate(1.35);
+}
+.visual-stat {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 55%), rgba(18, 9, 10, 0.88);
+  box-shadow: 0 14px 28px -18px #000, inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35);
+}
+.glass-card {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 45%, transparent 62%), linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -14px 24px -14px rgba(0, 0, 0, 0.35), inset 1px 0 0 rgba(255, 255, 255, 0.14), inset -1px 0 0 rgba(255, 255, 255, 0.1), 0 22px 42px -24px #000;
+  -webkit-backdrop-filter: blur(20px) saturate(1.55) brightness(1.06); backdrop-filter: blur(20px) saturate(1.55) brightness(1.06);
+}
+.site-search-results {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), transparent 40%), rgba(18, 9, 10, 0.98);
+  box-shadow: 0 34px 80px -28px #000, 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -16px 28px -20px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
+}
+.module-detail {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.06), transparent 42%), linear-gradient(165deg, var(--bg-panel-2), var(--bg-panel));
+  box-shadow: 0 42px 100px -36px #000, inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -20px 34px -24px rgba(0, 0, 0, 0.45);
+}
+.module-detail-backdrop {
+  -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25);
+}
+.hero-featured {
+  position: relative;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 42%, transparent 58%), linear-gradient(145deg, rgba(255, 122, 31, 0.22), rgba(91, 18, 16, 0.58) 58%, rgba(20, 9, 10, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -16px 28px -18px rgba(0, 0, 0, 0.5), 0 28px 62px -34px rgba(255, 82, 24, 0.85);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45); backdrop-filter: blur(18px) saturate(1.45);
+}
+.hero-featured:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -16px 28px -18px rgba(0, 0, 0, 0.5), 0 34px 72px -34px rgba(255, 110, 40, 0.95);
+}
+.faq-item {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.05), transparent 48%), rgba(20, 11, 12, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -12px 22px -16px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+/* Opaque panels (reviews): edge light only, no backdrop filter */
+.reviews-empty, .review-card, .review-auth, .review-form {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient refraction ring on the three showcase glass pieces */
+.hero-console::after, .glass-card::after, .hero-featured::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 28%, rgba(255, 160, 110, 0.06) 55%, rgba(255, 160, 110, 0.34) 82%, rgba(255, 255, 255, 0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Mobile nav panel: same edge light (its blur already exists) */
+@media (max-width: 880px) {
+  .primary-nav {
+    box-shadow: 0 30px 60px -20px #000, inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -14px 24px -18px rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
+  }
+}
+
+/* Light theme: surfaces that flip light get white-hot edge light and a
+   warm inner shadow. Hero console/chips and showcase glass stay dark in
+   light mode by design, so the dark treatment above intentionally
+   still applies to them. */
+html[data-theme="light"] .site-header.is-scrolled {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -14px 24px -18px rgba(120, 50, 20, 0.28);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35) brightness(1.02); backdrop-filter: blur(20px) saturate(1.35) brightness(1.02);
+}
+html[data-theme="light"] .btn-ghost {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 45%, transparent 62%), rgba(255, 250, 244, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(120, 50, 20, 0.14);
+}
+html[data-theme="light"] .btn-ghost:hover {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.2) 45%, transparent 62%), #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(120, 50, 20, 0.14);
+}
+html[data-theme="light"] .hero-eyebrow {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.5), transparent 55%), rgba(255, 250, 244, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(120, 50, 20, 0.12);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
+}
+html[data-theme="light"] .site-search-results {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.65), transparent 42%), rgba(255, 253, 249, 0.99);
+  box-shadow: 0 34px 80px -34px rgba(120, 50, 20, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -16px 28px -22px rgba(120, 50, 20, 0.18);
+}
+html[data-theme="light"] .faq-item {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -10px 20px -14px rgba(120, 50, 20, 0.16);
+}
+html[data-theme="light"] .hero-featured {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15) 42%, transparent 58%), linear-gradient(145deg, rgba(255, 237, 220, 0.96), rgba(255, 255, 255, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -16px 28px -20px rgba(120, 50, 20, 0.22), 0 28px 62px -38px rgba(154, 52, 18, 0.72);
+}
+html[data-theme="light"] .module-detail {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.7), transparent 42%), linear-gradient(165deg, #fff, #fff1e4);
+  box-shadow: 0 42px 100px -38px rgba(120, 50, 20, 0.65), inset 0 1px 0 #fff, inset 0 -20px 34px -26px rgba(120, 50, 20, 0.2);
+}
+html[data-theme="light"] .reviews-empty, html[data-theme="light"] .review-card,
+html[data-theme="light"] .review-auth, html[data-theme="light"] .review-form {
+  box-shadow: 0 16px 40px -32px rgba(120, 50, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+@media (max-width: 880px) {
+  html[data-theme="light"] .primary-nav {
+    box-shadow: 0 30px 60px -24px rgba(120, 50, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Fallback: no backdrop-filter support -> near-opaque surfaces so text
+   stays readable without the blur doing the work. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .btn-ghost { background: rgba(26, 14, 15, 0.97); }
+  .btn-ghost:hover { background: rgba(38, 19, 19, 0.98); }
+  .site-header.is-scrolled { background: rgba(10, 5, 6, 0.97); }
+  .hero-eyebrow { background: rgba(26, 13, 11, 0.95); }
+  .hero-console { background: linear-gradient(160deg, rgba(32, 16, 17, 0.98), rgba(16, 9, 10, 0.99)); }
+  .hero-chip { background: rgba(26, 14, 15, 0.97); }
+  .visual-window, .code-window { background: rgba(19, 10, 11, 0.98); }
+  .visual-stat { background: rgba(22, 11, 12, 0.98); }
+  .glass-card { background: linear-gradient(145deg, rgba(64, 44, 40, 0.94), rgba(30, 19, 19, 0.95)); }
+  .site-search-results { background: rgba(19, 10, 11, 1); }
+  .module-detail-backdrop { background: rgba(5, 2, 3, 0.88); }
+  .hero-featured { background: linear-gradient(145deg, rgba(122, 52, 20, 0.94), rgba(70, 24, 18, 0.96) 58%, rgba(24, 11, 12, 0.98)); }
+  .faq-item { background: rgba(24, 13, 14, 0.96); }
+  html[data-theme="light"] .site-header.is-scrolled { background: rgba(255, 247, 240, 0.99); }
+  html[data-theme="light"] .btn-ghost { background: #fffaf4; }
+  html[data-theme="light"] .btn-ghost:hover { background: #fff; }
+  html[data-theme="light"] .hero-eyebrow { background: rgba(255, 250, 244, 0.97); }
+  html[data-theme="light"] .site-search-results { background: rgba(255, 253, 249, 1); }
+  html[data-theme="light"] .hero-featured { background: linear-gradient(145deg, #ffecda, #fff); }
+  @media (max-width: 880px) {
+    .primary-nav { background: rgba(16, 9, 10, 0.99); }
+    html[data-theme="light"] .primary-nav { background: rgba(255, 250, 244, 0.99); }
+  }
+}
