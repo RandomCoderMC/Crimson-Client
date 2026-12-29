@@ -2119,3 +2119,7 @@ html[data-theme="light"] .versions-list li, html[data-theme="light"] .archive-li
 .dl-version .dl-file { margin-bottom: 12px; }
 html[data-theme="light"] .dl-versions > summary { background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 237, 220, 0.85)); border-color: var(--line-strong); }
 html[data-theme="light"] .dl-versions > summary:hover { background: #fff; }
+
+/* AutoBuilder grid card: pin the version expander to the card bottom,
+   matching the jar cards' bottom-aligned download buttons */
+.download-jars .download-autobuilder .dl-versions { margin-top: auto; }
