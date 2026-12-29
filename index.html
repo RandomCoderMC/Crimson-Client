@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crimson Client — Fabric Utility Client for Minecraft 1.21.11–26.4</title>
   <meta name="description" content="Crimson Client 5.0.0 is a dark-red Fabric utility client for Minecraft 1.21.11–26.4 with 43 visible modules, 4 themes plus custom accents, a scripting engine and a universal injector. Download the injector or a Fabric jar.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crimson Client">
+  <meta property="og:title" content="Crimson Client — Fabric Utility Client for Minecraft 1.21.11–26.4">
+  <meta property="og:description" content="Crimson Client 5.0.0 is a dark-red Fabric utility client for Minecraft 1.21.11–26.4 with 43 visible modules, 4 themes plus custom accents, a scripting engine and a universal injector. Download the injector or a Fabric jar.">
+  <meta property="og:url" content="https://randomcodermc.github.io/Crimson-Client/">
   <meta name="theme-color" content="#0b0606">
   <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -345,7 +350,7 @@
         <div class="section-head showcase-head" data-reveal>
           <p class="eyebrow">Feature showcase</p>
           <h2>Built for the hunt.<br><span class="text-gradient">Tuned for DonutSMP.</span></h2>
-          <p>Featured AutoMiner leads the showcase, followed by Prime signals, storage outlines and a menu that stays out of your way. Click any highlighted module to see exactly what it does and how it is controlled.</p>
+          <p>Featured AutoMiner leads the showcase, followed by the experimental AutoBuilder, storage outlines and a menu that stays out of your way. Click any highlighted module to see exactly what it does and how it is controlled.</p>
           <div class="showcase-proof" aria-label="Crimson highlights">
             <span><strong>43</strong> visible modules</span><span><strong>4</strong> themes + custom accents</span><span><strong>1.21.11–26.4</strong> supported</span>
           </div>
@@ -470,18 +475,19 @@
 
           <article class="showcase-row is-reverse" data-reveal>
             <div class="showcase-copy">
-              <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-radar"/></svg> Finder tools</p>
-              <h3>Read the chunks.<br>Find the base.</h3>
-              <p>Prime Chunk Finder flags below-Y=0 block-light and redstone changes that point at a lived-in base, then marks the chunks worth digging into. It turns a blind search into a shortlist.</p>
+              <p class="showcase-kicker"><span class="mod-exp">Experimental</span><svg aria-hidden="true"><use href="#i-hammer"/></svg> Schematic builder</p>
+              <h3>Load a schematic.<br>Watch it build.</h3>
+              <p>AutoBuilder reads a .litematic or .schem schematic and builds it block by block. It walks you into real range on its own A* pathfinding, places only when a strict line-of-sight check hits the exact face, and works at a human pace — scaffolding with dirt it mines back afterwards, and repairing blocks that land wrong.</p>
               <div class="showcase-actions">
-                <button class="showcase-module" type="button" data-module-detail="primechunkfinder">Prime Chunk Finder <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <button class="showcase-module" type="button" data-module-detail="autobuilder">AutoBuilder <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
               </div>
-              <ul class="showcase-points"><li>Chunk markers and alerts</li><li>Block-light and redstone signals</li><li>Prime Chunk Finder in the Donut tab</li></ul>
+              <ul class="showcase-points"><li>.litematic + .schem schematics</li><li>Walks into range, strict line-of-sight placement</li><li>AutoBuilder in the Player tab</li></ul>
             </div>
-            <div class="showcase-visual visual-finder" aria-hidden="true">
-              <div class="visual-window"><div class="visual-bar"><span></span><span></span><span></span><strong>Prime Chunk Finder</strong></div>
-              <div class="chunk-grid"><i></i><i></i><i class="hot"></i><i></i><i></i><i class="warm"></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i><i class="warm"></i><i></i></div>
-              <div class="visual-alert"><svg><use href="#i-radar"/></svg><span><strong>Prime signal</strong><small>activity below Y=0</small></span><b>ON</b></div>
+            <div class="showcase-visual visual-builder" aria-hidden="true">
+              <div class="visual-window"><div class="visual-bar"><span></span><span></span><span></span><strong>AutoBuilder</strong></div>
+              <span class="mod-exp visual-exp">Experimental</span>
+              <div class="chunk-grid build-grid"><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i><i class="built"></i><i class="ghost"></i><i class="ghost"></i><i class="built"></i><i class="built"></i><i class="hot"></i><i class="built"></i><i class="built"></i><i class="built"></i><i class="built"></i><i class="built"></i></div>
+              <div class="visual-alert"><svg><use href="#i-hammer"/></svg><span><strong>Placing blocks</strong><small>A* pathing · strict line of sight</small></span><b>ON</b></div>
 </div>
             </div>
           </article>
@@ -490,7 +496,7 @@
             <div class="showcase-copy">
               <p class="showcase-kicker"><svg aria-hidden="true"><use href="#i-code"/></svg> Make it yours</p>
               <h3>Script the extras.<br>Theme the whole menu.</h3>
-              <p>Write JavaScript in the Scripting tab, then finish the setup with four themes, custom accents including pink-lavender and liquid-glass menu surfaces. Every setting stays in one drawer per module.</p>
+              <p>Write JavaScript in the Scripting tab, then finish the setup with four themes, custom accents including sakura and liquid-glass menu surfaces. Every setting stays in one drawer per module.</p>
               <div class="showcase-actions">
                 <button class="showcase-module" type="button" data-module-detail="scripts">Scripting <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 <a class="showcase-module" href="scripting.html">Scripting guide <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -546,7 +552,7 @@
             <span class="gf-num">04</span>
             <span class="gf-ico"><svg aria-hidden="true"><use href="#i-palette"/></svg></span>
             <h3>4 themes. 4 profiles.</h3>
-            <p>Crimson, Winter, Chicken and Brown Chicken, plus custom accents including pink-lavender. Save loadouts in four slots or load the Donut preset.</p>
+            <p>Crimson, Winter, Chicken and Brown Chicken, plus custom accents including sakura. Save loadouts in four slots or load the Donut preset.</p>
           </article>
         </div>
 
@@ -588,7 +594,7 @@
                   <div class="cg-main-head">
                     <div class="cg-main-title">
                       <h3 id="cgTabTitle">All</h3>
-                      <p id="cgTabMeta">43 visible modules · 6 enabled</p>
+                      <p id="cgTabMeta">43 modules · 0 enabled</p>
                     </div>
                     <p class="cg-hint">Click a card for details <span>·</span> switch toggles <span>·</span> right-click for settings</p>
                   </div>
@@ -606,7 +612,7 @@
               <footer class="cg-footer">
                 <span class="cg-foot-brand">Crimson 5.0.0</span>
                 <span class="cg-foot-dot"></span>
-                <span id="cgFooterStatus">6 modules active</span>
+                <span id="cgFooterStatus">No modules active</span>
                 <span class="cg-foot-spacer"></span>
                 <span class="cg-foot-key"><kbd>\</kbd> opens the menu in-game</span>
               </footer>

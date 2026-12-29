@@ -227,30 +227,174 @@
           <h2 id="archiveTitle">Archived versions</h2>
           <p class="versions-note">Every Crimson build before 4.6.3, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
           <ul class="archive-list">
-            <li><span class="version-num">4.6.2</span><span class="version-date">Dec 27, 2026</span></li>
-            <li><span class="version-num">4.6.1</span><span class="version-date">Dec 27, 2026</span></li>
-            <li><span class="version-num">4.6.0</span><span class="version-date">Dec 27, 2026</span></li>
-            <li><span class="version-num">4.5.0</span><span class="version-date">Dec 26, 2026</span></li>
-            <li><span class="version-num">4.4.0</span><span class="version-date">Dec 26, 2026</span></li>
-            <li><span class="version-num">4.3.1</span><span class="version-date">Dec 26, 2026</span></li>
-            <li><span class="version-num">4.3.0</span><span class="version-date">Dec 26, 2026</span></li>
-            <li><span class="version-num">4.2.0</span><span class="version-date">Dec 26, 2026</span></li>
-            <li><span class="version-num">4.1.0</span><span class="version-date">Dec 25, 2026</span></li>
-            <li><span class="version-num">4.0.1</span><span class="version-date">Dec 25, 2026</span></li>
-            <li><span class="version-num">4.0.0</span><span class="version-date">Dec 25, 2026</span></li>
-            <li><span class="version-num">3.9.0</span><span class="version-date">Dec 24, 2026</span></li>
-            <li><span class="version-num">3.8.0</span><span class="version-date">Dec 24, 2026</span></li>
-            <li><span class="version-num">3.7.0</span><span class="version-date">Dec 23, 2026</span></li>
-            <li><span class="version-num">3.6.0</span><span class="version-date">Dec 22, 2026</span></li>
-            <li><span class="version-num">3.5.0</span><span class="version-date">Dec 22, 2026</span></li>
-            <li><span class="version-num">3.4.0</span><span class="version-date">Dec 22, 2026</span></li>
-            <li><span class="version-num">3.3.0</span><span class="version-date">Dec 20, 2026</span></li>
-            <li><span class="version-num">3.2.2</span><span class="version-date">Dec 14, 2026</span></li>
-            <li><span class="version-num">3.2.1</span><span class="version-date">Dec 14, 2026</span></li>
-            <li><span class="version-num">3.2.0</span><span class="version-date">Dec 14, 2026</span></li>
-            <li><span class="version-num">3.1.19</span><span class="version-date">Dec 12, 2026</span></li>
-            <li><span class="version-num">3.1.18</span><span class="version-date">Dec 11, 2026</span></li>
-            <li><span class="version-num">3.1.17</span><span class="version-date">Dec 5, 2026</span></li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.6.2</span><span class="version-date">Dec 27, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-6-2">
+                <p class="update-long archive-desc">4.6.2 is a bot-reliability release. It fixes the /rtp typing bug at the root &mdash; the finder was pausing itself with its own chat open, so it opened the chat box and never typed &mdash; and teaches Freecam to recognise Auto Base Finder as a driving bot, not just AutoMiner. The shared mining engine learned to break whatever block is actually in the way before going for its target, to collect dropped items after a vein before selling, and to run its GUI work on a virtual pointer, so selling, mending and logging out all keep working while you are alt-tabbed. Base confirmation also got more thorough, and Auto Base Finder&rsquo;s On Reach setting defaults to Log Off from this version.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-6-2"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.6.1</span><span class="version-date">Dec 27, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-6-1">
+                <p class="update-long archive-desc">4.6.1 removes Storage ESP Bypass completely &mdash; module, card and drawer &mdash; while the normal Storage ESP stays. Auto Base Finder&rsquo;s search got smarter: instead of straight serpentine legs it follows a calculated path scored from Prime Chunk Finder&rsquo;s flagged chunks and fresh base clues, so it digs toward the most likely ground first. Its mining pattern is now decided by one thing only, whether you are carrying a drill: a drill in the inventory means 3&times;3, no drill means 2&times;1. The dig-down at the start was also rebuilt &mdash; head straight down, crosshair verified on the floor block &mdash; and /rtp is typed into chat character by character.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-6-1"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.6.0</span><span class="version-date">Dec 27, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-6-0">
+                <p class="update-long archive-desc">4.6.0 is where Auto Base Finder arrives. It /rtps until Prime Chunk Finder flags likely chunks nearby, digs straight down to Y=-55, then searches on AutoMiner&rsquo;s engine, confirming a base only when storage and building blocks show up together &mdash; four chests alone never count &mdash; and logging out the human way, through the pause menu, when it reaches one. AutoMiner itself got a never-stop recovery pass: it staircases back up out of caves, returns to its original line after small detours, and keeps going instead of giving up. The build also adds AutoTool, a Mochi colours theme, and a fix for the Winter theme contrast regression that 4.5.0 introduced.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-6-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.5.0</span><span class="version-date">Dec 26, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-5-0">
+                <p class="update-long archive-desc">4.5.0 tidies the menu and tunes the bots. The Donut tab arrives, merging the old Finder and Info modules into one place, and the PvP modules move into the Player tab. AutoMiner gains a Backtrack slider, from 0 to 40 blocks with 20 as the default, and Freecam and AutoMiner can finally run together without fighting over your input. Settings grow up too: animations, a performance mode, GUI sounds with a volume slider, HUD scale and GUI opacity all land here. A Winter contrast pass based on the Frost reference rounds it out &mdash; one that had to be revisited in 4.6.0.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-5-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.4.0</span><span class="version-date">Dec 26, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-4-0">
+                <p class="update-long archive-desc">4.4.0 cuts as much as it adds. Tracers, Night Vision, Pixel Body, SuspiciousChunks and Activity Pinpoint are removed completely, taking the client from 44 modules to 40 visible, while InventoryMove is new &mdash; your movement keys keep working with a container open. This is also where the GUI&rsquo;s Liquid Glass look lands, a clean-room approximation of the Israel Client style with chromatic rims and a specular streak over the existing blur and film, plus an optional flat ImGui-style GUI in the mod jars. Freecam is isolated so it can no longer turn your actual player or break the block it looks at, AutoMiner&rsquo;s Corz mode is renamed No Logic with its head-turn and diagonal-digging bugs fixed, and AutoEat is rewritten around a proper food priority.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-4-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.3.1</span><span class="version-date">Dec 26, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-3-1">
+                <p class="update-long archive-desc">4.3.1 is a patch with a sky in it. Spectre Sky arrives as a full custom sky &mdash; nebula bands, aurora ribbons, a star shell and shooting stars &mdash; and replaces the tint-only Atmosphere, which is removed. The CsSword and CsPickaxe modules are removed as well, the Scripting tab comes back (the Scripts module card stays gone), and PlayerESP gains a player-detected notice with a chat line and a sound when a real player shows up. It also fixes the Freecam crash that froze the first enable of every session, where the freecam camera had no entity ID and OneClient&rsquo;s Keyframe feature threw on it.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-3-1"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.3.0</span><span class="version-date">Dec 26, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-3-0">
+                <p class="update-long archive-desc">4.3.0 removes Watermark, HoleESP and the Scripts module &mdash; scripting tab and all &mdash; and fixes the Cs weapon inspect key, which had been swapping hands instead of inspecting. Streamer Mode&rsquo;s replica hotbar now paints slot names, counts and XP for your eyes only, so a capture sees no hotbar while you still do. Marlow&rsquo;s SuspiciousChunks method joins as its own module, Creamy Keys is rebuilt on Claude&rsquo;s method to end the per-keystroke lag, Prime Chunk Finder starts logging its detections to a file, and the glass gets a little glossier.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-3-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.2.0</span><span class="version-date">Dec 26, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-2-0">
+                <p class="update-long archive-desc">4.2.0 is a finder-heavy release. Storage ESP Bypass debuts, inferring storage from packets &mdash; lid events, block updates, storage sounds &mdash; instead of block data; Atmosphere adds a gradient sky overlay; Netherite Finder splits off from Ancient Debris with its own card; and Ancient Debris gains an Xray toggle while PlayerESP gains an X-ray skeleton view. Trajectory gets per-projectile toggles and colours, Logout Spots switches to the instant packet method, and AutoMiner gets a Corz 2&times;1 mode that just holds forward and attack. Underneath, the bots were moved onto real keyboard and mouse input &mdash; typed commands, key-event closes, mouse-event clicks.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-2-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.1.0</span><span class="version-date">Dec 25, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-1-0">
+                <p class="update-long archive-desc">4.1.0 is the visuals batch: Block Outline, Trails, Meteor Shower, Creamy Keys and Logout Spots all arrive as new modules, most of them extended from Claude&rsquo;s visuals work. Under the hood, AutoTotem and AutoMiner move onto real keyboard and mouse input &mdash; the inventory keybind opens the inventory, slot clicks are real mouse presses &mdash; and AutoMiner gets a sticky target that locks onto the block it is breaking instead of switching mid-swing. ESP refreshes stop restarting while you move, nothing draws outside loaded chunks anymore, and a Freecam crash on 26.2 is fixed.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-1-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.0.1</span><span class="version-date">Dec 25, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-0-1">
+                <p class="update-long archive-desc">4.0.1 is the fix patch for 4.0.0&rsquo;s rendering rewrite. A winding bug in the new batched renderer had quietly broken fills across the GUI; fixing it restored the glass, the theme cards and the mascots at the same low submission counts. The glass itself gets slightly more opaque, settings panels go properly opaque so they hide what is behind them, and AntiFog joins the NoRender drawer as a toggle, on by default, pushing fog out of sight while NoRender is on.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-0-1"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.0.0</span><span class="version-date">Dec 25, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-4-0-0">
+                <p class="update-long archive-desc">4.0.0 is the performance release. The GUI renderer is rebuilt around batched quads &mdash; every card and panel now goes to the screen as a single submission instead of hundreds of separate fills &mdash; which is the change behind the GUI FPS jump. A planned custom shader path could not ship, because hot-injected mods cannot resolve shader assets, so rounded corners are tessellated with an anti-aliased fringe instead. A performance audit rides along: Prime Chunk Finder, HoleESP, the ESP refreshers and the scripting handlers all get per-tick time budgets, so no single system can eat a frame.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-4-0-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.9.0</span><span class="version-date">Dec 24, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-9-0">
+                <p class="update-long archive-desc">3.9.0 is a fix-and-polish patch. The Brown Chicken theme card was drawn but never clickable &mdash; the click test only counted three cards &mdash; the theme picker learned to scroll on short windows, and the Chicken themes lose their HUD text shadows so the lettering sits flat. AutoMiner&rsquo;s camera got a careful audit: it no longer eases the mouse during lava escapes or settles when your crosshair is already on a breakable block. Streamer Mode&rsquo;s Windows error 1407 is fixed, and twelve ESP modules gain a Box Style setting, filled or outline, remembered per module.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-9-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.8.0</span><span class="version-date">Dec 24, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-8-0">
+                <p class="update-long archive-desc">3.8.0 changes how Crimson finds bases. Prime Chunk Finder replaces SusChunks entirely: it baselines the block-light and redstone state of chunks below Y0 and flags the ones that change afterwards &mdash; the sign of a base that is actually lived in &mdash; with tiles, tracers and alerts. The block-entity ESPs are rebuilt Meteor-style on the plain loaded-chunk list, which is much cheaper, and the Brown Chicken subtheme, a proper Watermark module and the Streamer Mode overlay fallback all land in the same build.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-8-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.7.0</span><span class="version-date">Dec 23, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-7-0">
+                <p class="update-long archive-desc">3.7.0 is the themes release. Winter and Chicken join the normal Crimson theme, built from the approved mockup: falling snow or drifting feathers, icicles or a barn awning, a snowman or chicken mascot in the corner that pops when you click it, and themed toggles, sliders and watermark to match. Everything is drawn in code, so it works the same injected as it does installed.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-7-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.6.0</span><span class="version-date">Dec 22, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-6-0">
+                <p class="update-long archive-desc">3.6.0 brings Crimson&rsquo;s scripting up to Thunder&rsquo;s level: the full general API, an editor in the scripting sidebar, and script-defined modules that behave like real ones &mdash; plus a fix for the Rhino sandbox bug that had likely kept 3.5.0&rsquo;s scripts from loading at all. BlockESP and OreSim merge into the outline Xray, DeepslateESP and PieChart are removed, VisualProfiler becomes a developer setting instead of a module, and AutoTotem learns to move the cursor onto the totem.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-6-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.5.0</span><span class="version-date">Dec 22, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-5-0">
+                <p class="update-long archive-desc">3.5.0 is the stability-and-scripting release. Modules that throw an error now disable themselves with a warning instead of crashing the client, conflicting modules and doubled keybinds get warnings, and configs gain versioning with backups. Script-defined modules arrive through Mozilla Rhino &mdash; register a module from a script and it gets a card, a keybind and persisted settings like a built-in one &mdash; and the injector learns to offer the GUI in-game, in an external window, or in a web browser. One honest footnote: a sandbox bug in this build likely kept Rhino scripts from loading; it was found and fixed in 3.6.0.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-5-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.4.0</span><span class="version-date">Dec 22, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-4-0">
+                <p class="update-long archive-desc">3.4.0 pairs Crimson with Thunder&rsquo;s work from the same night. AutoMiner switches to mouse-and-keyboard input and reaches parity with Thunder&rsquo;s, AutoTotem finally gets its dual range sliders for delay and speed, and the Scripts module lands. Player Bypass&rsquo;s decay bug is fixed, FakeScoreboard works properly when injected, StorageESP grows to 19 per-type toggles, and the smaller entity ESPs merge into one toggleable Entity ESP.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-4-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.3.0</span><span class="version-date">Dec 20, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-3-0">
+                <p class="update-long archive-desc">3.3.0 is a reshuffle. Amethyst Bypass, Farm Optimizer, Base Finder, BaseScanner, Streamer Mode and Freelook come out, while Entity ESP, a combined Player ESP with Player Bypass &mdash; the hidden-player finder recreated from Kuro&rsquo;s method &mdash; and AutoMiner all go in, settling the client at 38 modules. Version detection is fixed for 26.4.1, which gets its own dedicated jar instead of the version picker.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-3-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.2.2</span><span class="version-date">Dec 14, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-2-2">
+                <p class="update-long archive-desc">3.2.2 swaps the menu for Claude&rsquo;s slide-in drawer GUI, the one Crimson still uses, keeping FreeBuff&rsquo;s theme picker. The Frost glassy look arrives with it: backdrop blur, translucent film and a sheen outline on the menu, and camera-facing glassy boxes on the world ESPs. A new Enabled tab filters the menu live to just the modules you have on, and the Player tab returns.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-2-2"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.2.1</span><span class="version-date">Dec 14, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-2-1">
+                <p class="update-long archive-desc">3.2.1 puts the approved card-grid GUI onto the current build and runs the big cleanup: PistonESP merges into Redstone ESP, Enchanting Table ESP into Workbench ESP, the ChunkCache module goes (its behaviour stays, always on), Session Money, Sound Detector and Light Detector are removed, and light mode goes with them &mdash; dark only from here. StorageESP gains per-category toggles, RtpHeatmap starts following the theme colour, and the logo becomes the nether-vine C. 41 modules.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-2-1"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.2.0</span><span class="version-date">Dec 14, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-2-0">
+                <p class="update-long archive-desc">3.2.0 was a GUI-only rebuild that arrived for checking: a card-grid menu with a left tab rail, a right-click inspector panel for settings, and a colour-palette popup for StorageESP, built on the 3.1.17 base. It checked out clean &mdash; every module and mixin class identical to 3.1.17 &mdash; and it was approved, which is what got the GUI ported into the main line in 3.2.1 the same day.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-2-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.1.19</span><span class="version-date">Dec 12, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-1-19">
+                <p class="update-long archive-desc">3.1.19 is a small maintenance bump: a loader version-detection fix, and a check that Crimson&rsquo;s search was not hit by the text-input bug Thunder had on 26.3. It was not &mdash; every Crimson text field is a real vanilla EditBox &mdash; so no search change was needed.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-1-19"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.1.18</span><span class="version-date">Dec 11, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-1-18">
+                <p class="update-long archive-desc">3.1.18 is the Freecam fix. Camera turns move to per-frame updates instead of a 20 Hz tick poll, which ends the choppy, slow turning, and your hand now follows the camera direction. Freecam also gains the Interact option &mdash; mine, eat and switch hotbar slots while detached, on by default &mdash; with a Speed slider alongside it.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-1-18"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">3.1.17</span><span class="version-date">Dec 5, 2026</span></div>
+              <div class="update-more is-collapsed" id="more-a-3-1-17">
+                <p class="update-long archive-desc">3.1.17 upgrades SusChunks with 67&rsquo;s sustained-growth method: clusters of mature plants mark chunks that stay loaded, which usually means a base, drawn as flat pink slabs at Y=63 instead of the old boxes. Tracers are recreated alongside it &mdash; animated dots gliding to the flagged chunk centres with an ease and a fade. The detection itself stayed the same; the render is what changed.</p>
+              </div>
+              <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-a-3-1-17"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </li>
           </ul>
         </section>
       </div>
