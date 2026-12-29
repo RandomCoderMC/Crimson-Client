@@ -367,7 +367,7 @@ code { font-family: var(--mono); }
 .px-hoglin { width: 56px; height: 36px; }
 .px-soul { width: 20px; height: 24px; }
 .px-magma { width: 24px; height: 24px; }
-.px-cluster { width: 136px; height: 104px; }
+.px-cluster { width: 168px; height: 126px; }
 .eyebrow-px { width: 15px; height: 15px; filter: drop-shadow(0 0 6px rgba(255, 185, 80, 0.7)); }
 .hero-nether { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .hero-glowstones {
@@ -1110,7 +1110,7 @@ code { font-family: var(--mono); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { max-width: 720px; }
   .hero-visual { display: none; }
-  .hero-glowstones { top: 82px; right: 16px; width: 104px; height: 80px; }
+  .hero-glowstones { top: 82px; right: 16px; width: 128px; height: 96px; }
   .hero-hoglin-a { right: 18px; bottom: 60px; width: 96px; height: 62px; }
   .hero-hoglin-b { display: none; }
   .hero-veil {
@@ -1206,7 +1206,7 @@ code { font-family: var(--mono); }
   .download-grid { max-width: 620px; margin-inline: auto; }
   .download-jars { grid-template-columns: 1fr; }
   .track-head { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .hero-glowstones { top: 84px; right: 0; width: 82px; height: 63px; }
+  .hero-glowstones { top: 84px; right: 0; width: 100px; height: 75px; }
   .hero-hoglin-a { right: 14px; bottom: 54px; width: 88px; height: 57px; }
   .nether-strip { margin-top: 22px; padding: 12px 0; }
   .nether-strip-inner { gap: 9px 18px; }
