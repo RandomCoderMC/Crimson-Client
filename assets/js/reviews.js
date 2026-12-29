@@ -515,7 +515,6 @@
     firebaseState.db
       .collection("reviews")
       .where("status", "==", "approved")
-      .orderBy("createdAt", "desc")
       .limit(100)
       .get()
       .then(function (snapshot) {
