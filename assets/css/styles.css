@@ -245,8 +245,8 @@ code { font-family: var(--mono); }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: url("../img/nether-bridge.webp") center 44% / cover no-repeat;
-  filter: saturate(1.08) contrast(1.04);
+  background: url("../img/crimson-forest.jpg") center / cover no-repeat;
+  filter: blur(2px) saturate(1.08) contrast(1.04);
   transform: scale(1.025);
 }
 .hero-veil {
@@ -1409,7 +1409,7 @@ html[data-theme="light"] .theme-toggle:hover { color: #2b100d; background: #fff;
 }
 
 /* Hero: light veil over the nether art, dark console kept as-is */
-html[data-theme="light"] .hero-bg { filter: saturate(0.92) brightness(1.12) contrast(0.96); }
+html[data-theme="light"] .hero-bg { filter: blur(2px) saturate(0.92) brightness(1.12) contrast(0.96); }
 html[data-theme="light"] .hero-veil {
   background:
     linear-gradient(90deg, rgba(255, 247, 240, 0.97) 0%, rgba(255, 246, 236, 0.9) 30%, rgba(255, 244, 230, 0.62) 58%, rgba(255, 244, 230, 0.34) 100%),
