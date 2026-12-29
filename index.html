@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crimson Client — Fabric Utility Client for Minecraft 1.21.11–26.4</title>
-  <meta name="description" content="Crimson Client 4.8.0 is a dark-red Fabric utility client for Minecraft 1.21.11–26.4 with 42 visible modules, 4 themes plus custom accents, a scripting engine and a universal injector. Download the injector or a Fabric jar.">
+  <meta name="description" content="Crimson Client 5.0.0 is a dark-red Fabric utility client for Minecraft 1.21.11–26.4 with 43 visible modules, 4 themes plus custom accents, a scripting engine and a universal injector. Download the injector or a Fabric jar.">
   <meta name="theme-color" content="#0b0606">
   <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,14 +12,10 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     (() => {
-      let theme = "dark";
-      try {
-        const saved = localStorage.getItem("crimson-theme");
-        if (saved === "light" || saved === "dark") theme = saved;
-        /* No saved choice always defaults to dark, never the system theme. */
-      } catch (_) {}
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
+      /* The theme toggle is gone: the site is always dark, and a light
+         choice saved by an earlier visit no longer applies. */
+      document.documentElement.dataset.theme = "dark";
+      document.documentElement.style.colorScheme = "dark";
     })();
   </script>
   <script src="assets/js/theme.js" defer></script>
@@ -53,6 +49,7 @@
     <symbol id="i-donut" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.261.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3 12l5.5 5M15.5 7L21 12l-5.5 5M13.5 5l-3 14"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.2 5 5 5 9.5a5 5 0 0 1-10 0c0-2.3 1.5-4.2 3-5.5.2 1.6.8 2.5 1.5 3 .5-2.2 0-4.5.5-7z"/></symbol>
@@ -179,6 +176,7 @@
         <a href="#gui">GUI</a>
         <a href="#modules">Modules</a>
         <a href="#downloads">Downloads</a>
+        <a href="updates.html">Updates</a>
         <a href="#reviews">Reviews</a>
         <a href="#install">Install</a>
         <a href="scripting.html">Scripting</a>
@@ -195,14 +193,22 @@
           <p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite"></p>
           <p class="site-search-hint" id="siteSearchHint">Search modules, features, downloads, install, and reviews. Use arrow keys and Enter.</p>
         </div>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
-          <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-          <span class="theme-toggle-label">Light</span>
-        </button>
+        <div class="auth-nav" id="authNav" hidden>
+          <button class="auth-signin-btn" id="authSignInBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+            <img class="auth-avatar" id="authAvatar" alt="" width="20" height="20" hidden>
+            <svg class="auth-github-icon" aria-hidden="true"><use href="#i-github"/></svg>
+            <span class="auth-signin-label" id="authSignInLabel">Sign in</span>
+            <svg class="auth-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="auth-menu" id="authMenu" role="menu" hidden>
+            <p class="auth-menu-name" id="authMenuName"></p>
+            <button class="auth-menu-signout" id="authSignOutBtn" type="button" role="menuitem">Sign out</button>
+          </div>
+          <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+        </div>
         <a class="btn btn-primary btn-sm nav-download" href="#downloads">
           <svg aria-hidden="true"><use href="#i-download"/></svg>
-          Download <span>4.8.0</span>
+          Download <span>5.0.0</span>
         </a>
       </nav>
     </div>
@@ -218,13 +224,13 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow"><span class="live-dot"></span> Fabric client + injector <span class="eyebrow-sep">/</span> v4.8.0</p>
+          <p class="eyebrow hero-eyebrow"><span class="live-dot"></span> Fabric client + injector <span class="eyebrow-sep">/</span> v5.0.0</p>
           <h1 class="hero-title">
             <span class="hero-title-top">Crimson</span>
             <span class="hero-title-bottom">Client</span>
           </h1>
           <p class="hero-lead">A dark-red arsenal forged for Minecraft 1.21.11–26.4.</p>
-          <p class="hero-text">See through walls, automate the grind, and open a glass-dark menu that feels as sharp as it plays. <strong>42 visible modules. 4 themes plus custom accents. Zero bloat.</strong></p>
+          <p class="hero-text">See through walls, automate the grind, and open a glass-dark menu that feels as sharp as it plays. <strong>43 visible modules. 4 themes plus custom accents. Zero bloat.</strong></p>
 
           <button class="hero-featured" type="button" data-module-detail="autominer" aria-haspopup="dialog" aria-label="View featured AutoMiner details">
             <span class="hero-featured-icon"><svg aria-hidden="true"><use href="#i-pickaxe"/></svg></span>
@@ -237,7 +243,7 @@
           </button>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-injector-2.2.86.exe">
+            <a class="btn btn-primary btn-lg" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-injector-2.2.87.exe">
               <svg aria-hidden="true"><use href="#i-download"/></svg>
               <span>Download Injector</span>
               <span class="btn-tag">Universal</span>
@@ -262,7 +268,7 @@
                 <img src="assets/img/crimson-icon.png" alt="" width="44" height="44">
                 <div>
                   <strong>CRIMSON</strong>
-                  <span>client v4.8.0 <i></i> Fabric 26.4</span>
+                  <span>client v5.0.0 <i></i> Fabric 26.4</span>
                 </div>
               </div>
               <span class="hc-master"><i></i> Master on</span>
@@ -301,7 +307,7 @@
             </div>
           </div>
           <div class="hero-chip hero-chip-a"><svg><use href="#i-sparkles"/></svg> 4 themes + custom accents</div>
-          <div class="hero-chip hero-chip-b"><svg><use href="#i-zap"/></svg> Universal injector <span>·</span> 2.2.86</div>
+          <div class="hero-chip hero-chip-b"><svg><use href="#i-zap"/></svg> Universal injector <span>·</span> 2.2.87</div>
         </div>
       </div>
 
@@ -314,7 +320,7 @@
         <div class="stats-strip" data-reveal>
           <div class="stat">
             <span class="stat-ico"><svg aria-hidden="true"><use href="#i-grid"/></svg></span>
-            <div><strong><span data-module-count>42</span></strong><span>modules in 6 categories</span></div>
+            <div><strong><span data-module-count>43</span></strong><span>modules in 6 categories</span></div>
           </div>
           <div class="stat">
             <span class="stat-ico"><svg aria-hidden="true"><use href="#i-palette"/></svg></span>
@@ -326,7 +332,7 @@
           </div>
           <div class="stat">
             <span class="stat-ico"><svg aria-hidden="true"><use href="#i-zap"/></svg></span>
-            <div><strong>2.2.86</strong><span>universal injector build</span></div>
+            <div><strong>2.2.87</strong><span>universal injector build</span></div>
           </div>
         </div>
       </div>
@@ -341,7 +347,7 @@
           <h2>Built for the hunt.<br><span class="text-gradient">Tuned for DonutSMP.</span></h2>
           <p>Featured AutoMiner leads the showcase, followed by Prime signals, storage outlines and a menu that stays out of your way. Click any highlighted module to see exactly what it does and how it is controlled.</p>
           <div class="showcase-proof" aria-label="Crimson highlights">
-            <span><strong>42</strong> visible modules</span><span><strong>4</strong> themes + custom accents</span><span><strong>1.21.11–26.4</strong> supported</span>
+            <span><strong>43</strong> visible modules</span><span><strong>4</strong> themes + custom accents</span><span><strong>1.21.11–26.4</strong> supported</span>
           </div>
         </div>
 
@@ -522,7 +528,7 @@
             <span class="gf-num">01</span>
             <span class="gf-ico"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
             <h3>Search &amp; master switch</h3>
-            <p>Type to filter all 42 visible modules from the header. Flip <strong>MASTER</strong> to pause everything, then restore the same loadout on the way back.</p>
+            <p>Type to filter all 43 visible modules from the header. Flip <strong>MASTER</strong> to pause everything, then restore the same loadout on the way back.</p>
           </article>
           <article class="gui-feature">
             <span class="gf-num">02</span>
@@ -548,7 +554,7 @@
           <div class="gui-stage" id="guiStage" data-theme="crimson" data-size="compact">
             <div class="gui-stage-bg" aria-hidden="true"></div>
             <div class="gui-stage-bar">
-              <span class="gs-label"><span class="live-dot"></span> Interactive preview <span class="gs-sep">/</span> Crimson Menu 4.8.0</span>
+              <span class="gs-label"><span class="live-dot"></span> Interactive preview <span class="gs-sep">/</span> Crimson Menu 5.0.0</span>
               <button class="gs-reset" id="cgReset" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg> Reset preview</button>
             </div>
 
@@ -558,7 +564,7 @@
                   <img src="assets/img/crimson-icon.png" alt="" width="28" height="28">
                   <div>
                     <span class="cg-title">CRIMSON</span>
-                    <span class="cg-sub" id="cgSub">client v4.8.0</span>
+                    <span class="cg-sub" id="cgSub">client v5.0.0</span>
                   </div>
                 </div>
                 <label class="cg-search" for="cgSearch">
@@ -582,7 +588,7 @@
                   <div class="cg-main-head">
                     <div class="cg-main-title">
                       <h3 id="cgTabTitle">All</h3>
-                      <p id="cgTabMeta">42 visible modules · 6 enabled</p>
+                      <p id="cgTabMeta">43 visible modules · 6 enabled</p>
                     </div>
                     <p class="cg-hint">Click a card for details <span>·</span> switch toggles <span>·</span> right-click for settings</p>
                   </div>
@@ -598,7 +604,7 @@
               </div>
 
               <footer class="cg-footer">
-                <span class="cg-foot-brand">Crimson 4.8.0</span>
+                <span class="cg-foot-brand">Crimson 5.0.0</span>
                 <span class="cg-foot-dot"></span>
                 <span id="cgFooterStatus">6 modules active</span>
                 <span class="cg-foot-spacer"></span>
@@ -612,7 +618,7 @@
               <div class="cg-toast" id="cgToast" role="status" aria-live="polite"></div>
             </div>
 
-            <p class="gui-stage-note">Interactive recreation of the 4.8.0 menu. In game, Crimson renders inside Minecraft and follows your HUD scale.</p>
+            <p class="gui-stage-note">Interactive recreation of the 5.0.0 menu. In game, Crimson renders inside Minecraft and follows your HUD scale.</p>
           </div>
         </div>
       </div>
@@ -624,10 +630,10 @@
         <div class="section-head split" data-reveal>
           <div class="section-head-main">
             <p class="eyebrow">The arsenal</p>
-            <h2>42 visible modules. <span class="text-gradient">All in one menu.</span></h2>
+            <h2>43 visible modules. <span class="text-gradient">All in one menu.</span></h2>
           </div>
           <div class="section-head-side">
-            <p>Every module in Crimson 4.8.0, explained. Search by name or job, filter by category, and send any card straight to the GUI preview above.</p>
+            <p>Every module in Crimson 5.0.0, explained. Search by name or job, filter by category, and send any card straight to the GUI preview above.</p>
           </div>
         </div>
 
@@ -643,7 +649,7 @@
         </div>
 
         <div class="catalog-meta">
-          <p id="moduleCount" aria-live="polite">Showing all 42 visible modules</p>
+          <p id="moduleCount" aria-live="polite">Showing all 43 visible modules</p>
           <button class="catalog-reset" id="moduleReset" type="button" hidden>Clear filters</button>
         </div>
 
@@ -652,7 +658,7 @@
         <div class="catalog-empty" id="moduleEmpty" hidden>
           <span class="catalog-empty-ico"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
           <h3>No modules match that search.</h3>
-          <p>Try a different word, or clear the filters to see all 42 visible modules again.</p>
+          <p>Try a different word, or clear the filters to see all 43 visible modules again.</p>
           <button class="btn btn-ghost" id="moduleEmptyReset" type="button">Clear search &amp; filters</button>
         </div>
       </div>
@@ -668,7 +674,7 @@
             <h2>Pick your build. <span class="text-gradient">Enter the Nether.</span></h2>
           </div>
           <div class="section-head-side">
-            <p>Take the <strong>universal injector</strong> for a running game. It bundles Crimson Client <strong>4.8.0</strong> and covers 26.4.1, 26.4, 26.3 and 26.2 with no JDK needed. Or grab the single Fabric jar for your exact Minecraft version.</p>
+            <p>Take the <strong>universal injector</strong> for a running game. It bundles Crimson Client <strong>5.0.0</strong> and covers 26.4.1, 26.4, 26.3 and 26.2 with no JDK needed. Or grab the single Fabric jar for your exact Minecraft version.</p>
           </div>
         </div>
 
@@ -686,11 +692,11 @@
             <div class="dl-flag">Recommended</div>
             <div class="dl-injector-main">
               <div class="dl-head">
-                <span class="dl-vr">Crimson <strong>Injector 2.2.86</strong></span>
+                <span class="dl-vr">Crimson <strong>Injector 2.2.87</strong></span>
                 <span class="dl-badge">Universal · 1.21.11–26.4.1</span>
               </div>
               <h3>One injector. Every version.</h3>
-              <p class="dl-desc">The universal Crimson build for Windows. Run the injector, pick your running Minecraft game and click Inject. It bundles Crimson Client 4.8.0 and talks straight to the game, so no JDK is needed. Covers 26.4.1, 26.4, 26.3 and 26.2, and can also install a Fabric jar for you — including the new 1.21.11 build.</p>
+              <p class="dl-desc">The universal Crimson build for Windows. Run the injector, pick your running Minecraft game and click Inject. It bundles Crimson Client 5.0.0 and talks straight to the game, so no JDK is needed. Covers 26.4.1, 26.4, 26.3 and 26.2, and can also install a Fabric jar for you — including the new 1.21.11 build.</p>
               <ul class="dl-feats">
                 <li><svg aria-hidden="true"><use href="#i-check"/></svg> Hot-inject into a running game, or Install for Fabric</li>
                 <li><svg aria-hidden="true"><use href="#i-check"/></svg> Pick In-game, External or Web GUI</li>
@@ -701,13 +707,13 @@
               <div class="dl-file">
                 <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-zap"/></svg></span>
                 <div>
-                  <code>crimson-injector-2.2.86.exe</code>
-                  <span>Windows x64 app <i></i> 9.95 MB <i></i> bundles client 4.8.0</span>
+                  <code>crimson-injector-2.2.87.exe</code>
+                  <span>Windows x64 app <i></i> 10.06 MB <i></i> bundles client 5.0.0</span>
                 </div>
               </div>
               <div class="dl-actions">
-                <a class="btn btn-primary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-injector-2.2.86.exe">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg> Download Injector <span class="btn-tag">Universal · 9.95 MB</span>
+                <a class="btn btn-primary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-injector-2.2.87.exe">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg> Download Injector <span class="btn-tag">Universal · 10.06 MB</span>
                 </a>
                 <a class="btn btn-secondary btn-block" href="#injector-guide">
                   <svg aria-hidden="true"><use href="#i-key"/></svg> How to use the injector
@@ -716,8 +722,8 @@
               <details class="hash-details" open>
                 <summary>SHA-256 checksum</summary>
                 <div class="hash-row">
-                  <code>ddcde23a4f7457704399c6ece388d990221485684d91388cd05c00faf2187bd9</code>
-                  <button class="copy-hash" type="button" data-copy="ddcde23a4f7457704399c6ece388d990221485684d91388cd05c00faf2187bd9" aria-label="Copy SHA-256 checksum for the injector 2.2.86 build"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                  <code>dd97a1941760267e8225fd2aa4762c9567dee568776f23933556063fe5fedb9b</code>
+                  <button class="copy-hash" type="button" data-copy="dd97a1941760267e8225fd2aa4762c9567dee568776f23933556063fe5fedb9b" aria-label="Copy SHA-256 checksum for the injector 2.2.87 build"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
                 </div>
               </details>
             </div>
@@ -731,22 +737,22 @@
               <span class="dl-badge dl-badge-quiet">Fabric jar</span>
             </div>
             <h3>Minecraft 26.4 / 26.4.1</h3>
-            <p class="dl-desc">The 4.8.0 Fabric jar built for Minecraft 26.4 and 26.4.1. Drop it in your mods folder and launch with Fabric Loader 0.19+ on Java 25.</p>
+            <p class="dl-desc">The 5.0.0 Fabric jar built for Minecraft 26.4 and 26.4.1. Drop it in your mods folder and launch with Fabric Loader 0.19+ on Java 25.</p>
             <div class="dl-file">
               <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
               <div>
-                <code>crimson-client-4.8.0+26.4.jar</code>
-                <span>Fabric mod jar <i></i> 2.51 MB</span>
+                <code>crimson-client-5.0.0+26.4.jar</code>
+                <span>Fabric mod jar <i></i> 2.57 MB</span>
               </div>
             </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-client-4.8.0+26.4.jar">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.4 / 26.4.1 · 2.51 MB
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-client-5.0.0+26.4.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.4 / 26.4.1 · 2.57 MB
             </a>
             <details class="hash-details" open>
               <summary>SHA-256 checksum</summary>
               <div class="hash-row">
-                <code>9dfbccae732e175ddeb8006304ea6f06f5c6b328173741778e216028a8e9e122</code>
-                <button class="copy-hash" type="button" data-copy="9dfbccae732e175ddeb8006304ea6f06f5c6b328173741778e216028a8e9e122" aria-label="Copy SHA-256 checksum for the 26.4 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                <code>e70e6b4ae36218299a1800af502a1b2ddc675659fd55b568475c3206b1d635f7</code>
+                <button class="copy-hash" type="button" data-copy="e70e6b4ae36218299a1800af502a1b2ddc675659fd55b568475c3206b1d635f7" aria-label="Copy SHA-256 checksum for the 26.4 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
               </div>
             </details>
           </article>
@@ -758,22 +764,22 @@
               <span class="dl-badge dl-badge-quiet">Fabric jar</span>
             </div>
             <h3>Minecraft 26.3</h3>
-            <p class="dl-desc">The 4.8.0 Fabric jar for Minecraft 26.3. Use it when your Fabric profile stays on 26.3.</p>
+            <p class="dl-desc">The 5.0.0 Fabric jar for Minecraft 26.3. Use it when your Fabric profile stays on 26.3.</p>
             <div class="dl-file">
               <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
               <div>
-                <code>crimson-client-4.8.0+26.3.jar</code>
-                <span>Fabric mod jar <i></i> 2.50 MB</span>
+                <code>crimson-client-5.0.0+26.3.jar</code>
+                <span>Fabric mod jar <i></i> 2.54 MB</span>
               </div>
             </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-client-4.8.0+26.3.jar">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.3 · 2.50 MB
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-client-5.0.0+26.3.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.3 · 2.54 MB
             </a>
             <details class="hash-details" open>
               <summary>SHA-256 checksum</summary>
               <div class="hash-row">
-                <code>a304331dd315e93c125dd35065bc9ef4febc44871d5fe492e2e01bf0f0fe2197</code>
-                <button class="copy-hash" type="button" data-copy="a304331dd315e93c125dd35065bc9ef4febc44871d5fe492e2e01bf0f0fe2197" aria-label="Copy SHA-256 checksum for the 26.3 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                <code>04edec808a37ed5cfbc3765e649b9a5877bdec45eec6313931efe691cb91ff3a</code>
+                <button class="copy-hash" type="button" data-copy="04edec808a37ed5cfbc3765e649b9a5877bdec45eec6313931efe691cb91ff3a" aria-label="Copy SHA-256 checksum for the 26.3 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
               </div>
             </details>
           </article>
@@ -785,22 +791,22 @@
               <span class="dl-badge dl-badge-quiet">Fabric jar</span>
             </div>
             <h3>Minecraft 26.2</h3>
-            <p class="dl-desc">The 4.8.0 Fabric jar for Minecraft 26.2. Use it when your Fabric profile is still on 26.2.</p>
+            <p class="dl-desc">The 5.0.0 Fabric jar for Minecraft 26.2. Use it when your Fabric profile is still on 26.2.</p>
             <div class="dl-file">
               <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
               <div>
-                <code>crimson-client-4.8.0+26.2.jar</code>
-                <span>Fabric mod jar <i></i> 2.50 MB</span>
+                <code>crimson-client-5.0.0+26.2.jar</code>
+                <span>Fabric mod jar <i></i> 2.54 MB</span>
               </div>
             </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-client-4.8.0+26.2.jar">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.2 · 2.50 MB
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-client-5.0.0+26.2.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.2 · 2.54 MB
             </a>
             <details class="hash-details" open>
               <summary>SHA-256 checksum</summary>
               <div class="hash-row">
-                <code>6b7e6efb18e868b294befceefe20a4a7255d431ce3f276ace8d43e12dc17b6c7</code>
-                <button class="copy-hash" type="button" data-copy="6b7e6efb18e868b294befceefe20a4a7255d431ce3f276ace8d43e12dc17b6c7" aria-label="Copy SHA-256 checksum for the 26.2 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                <code>57068df8c98edc3525aa38930d0cdf8a6784cda77ea6c9cb536e7b4886c50e45</code>
+                <button class="copy-hash" type="button" data-copy="57068df8c98edc3525aa38930d0cdf8a6784cda77ea6c9cb536e7b4886c50e45" aria-label="Copy SHA-256 checksum for the 26.2 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
               </div>
             </details>
           </article>
@@ -812,22 +818,49 @@
               <span class="dl-badge dl-badge-quiet">Fabric jar</span>
             </div>
             <h3>Minecraft 1.21.11</h3>
-            <p class="dl-desc">The 4.8.0 Fabric jar for Minecraft 1.21.11, new in injector 2.2.86. Drop it in your mods folder and launch with Fabric Loader on Java 21. On 1.21.11 the client is install-only — the injector installs it for Fabric rather than hot-injecting.</p>
+            <p class="dl-desc">The 5.0.0 Fabric jar for Minecraft 1.21.11. Drop it in your mods folder and launch with Fabric Loader on Java 21. On 1.21.11 the client is install-only — the injector installs it for Fabric rather than hot-injecting.</p>
             <div class="dl-file">
               <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
               <div>
-                <code>crimson-client-4.8.0+1.21.11.jar</code>
-                <span>Fabric mod jar <i></i> 2.56 MB</span>
+                <code>crimson-client-5.0.0+1.21.11.jar</code>
+                <span>Fabric mod jar <i></i> 2.59 MB</span>
               </div>
             </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-client-4.8.0+1.21.11.jar">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 1.21.11 · 2.56 MB
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-client-5.0.0+1.21.11.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 1.21.11 · 2.59 MB
             </a>
             <details class="hash-details" open>
               <summary>SHA-256 checksum</summary>
               <div class="hash-row">
-                <code>e8237f35b8acd1b6e0f29bdbeb8f8e2732942626f31aa792df47df52c53148b9</code>
-                <button class="copy-hash" type="button" data-copy="e8237f35b8acd1b6e0f29bdbeb8f8e2732942626f31aa792df47df52c53148b9" aria-label="Copy SHA-256 checksum for the 1.21.11 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                <code>24ddfb18838db5b748d2a9e0e36b94d8a1ce8aa5cc2eb3efa5a5ef7c6867a464</code>
+                <button class="copy-hash" type="button" data-copy="24ddfb18838db5b748d2a9e0e36b94d8a1ce8aa5cc2eb3efa5a5ef7c6867a464" aria-label="Copy SHA-256 checksum for the 1.21.11 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </details>
+          </article>
+
+          <!-- 26.1.2 jar -->
+          <article class="download-card download-jar" data-reveal>
+            <div class="dl-head">
+              <span class="dl-vr">MC <strong>26.1.2</strong></span>
+              <span class="dl-badge dl-badge-quiet">Fabric jar · Standalone</span>
+            </div>
+            <h3>Minecraft 26.1.2</h3>
+            <p class="dl-desc">The 5.0.0 Fabric jar for Minecraft 26.1.2. This one is standalone only — the universal injector does not cover 26.1.2, so drop it in your mods folder and launch with Fabric Loader 0.19+ on Java 25.</p>
+            <div class="dl-file">
+              <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
+              <div>
+                <code>crimson-client-5.0.0+26.1.2.jar</code>
+                <span>Fabric mod jar <i></i> 2.56 MB</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-client-5.0.0+26.1.2.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download jar for 26.1.2 · 2.56 MB
+            </a>
+            <details class="hash-details" open>
+              <summary>SHA-256 checksum</summary>
+              <div class="hash-row">
+                <code>059d91a1ba797992d0099bba0405e338d82593dbd58cff2e26b50460e24bbcd2</code>
+                <button class="copy-hash" type="button" data-copy="059d91a1ba797992d0099bba0405e338d82593dbd58cff2e26b50460e24bbcd2" aria-label="Copy SHA-256 checksum for the 26.1.2 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
               </div>
             </details>
           </article>
@@ -836,32 +869,132 @@
           <!-- Source code -->
           <article class="download-card download-source" data-reveal>
             <div class="dl-head">
-              <span class="dl-vr">Source <strong>4.8.0</strong></span>
+              <span class="dl-vr">Source <strong>5.0.0</strong></span>
               <span class="dl-badge dl-badge-quiet">Source zip</span>
             </div>
-            <h3>Source code · Crimson 4.8.0</h3>
-            <p class="dl-desc">Client source for 26.2 and 26.3, addon API, injector source, build scripts and build log. Built by RandomCoderMC.</p>
+            <h3>Source code · Crimson 5.0.0</h3>
+            <p class="dl-desc">Client source for every version tree, the AutoBuilder spec, addon API, injector source, build scripts and the 5.0.0 build log. Built by RandomCoderMC.</p>
             <div class="dl-file">
               <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
               <div>
-                <code>crimson-client-4.8.0-source.zip</code>
-                <span>Source code zip <i></i> 1.71 MB</span>
+                <code>crimson-client-5.0.0-source.zip</code>
+                <span>Source code zip <i></i> 4.29 MB</span>
               </div>
             </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-client-4.8.0-source.zip">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download source code · 1.71 MB
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-client-5.0.0-source.zip">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download source code · 4.29 MB
             </a>
             <details class="hash-details" open>
               <summary>SHA-256 checksum</summary>
               <div class="hash-row">
-                <code>e51dea601d792bb239e1aa796e6a8eb29ea1a69e14d8c5850eb0d73f2728304d</code>
-                <button class="copy-hash" type="button" data-copy="e51dea601d792bb239e1aa796e6a8eb29ea1a69e14d8c5850eb0d73f2728304d" aria-label="Copy SHA-256 checksum for the source code zip"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                <code>e5f77e55b8af4249c3e95b9d649a7617c791b137ca209fa621dbf300762f2f0b</code>
+                <button class="copy-hash" type="button" data-copy="e5f77e55b8af4249c3e95b9d649a7617c791b137ca209fa621dbf300762f2f0b" aria-label="Copy SHA-256 checksum for the source code zip"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </details>
+          </article>
+
+          <!-- AutoBuilder standalone mod -->
+          <article class="download-card download-autobuilder" data-reveal>
+            <div class="dl-head">
+              <span class="dl-vr">AutoBuilder <strong>Standalone</strong></span>
+              <span class="dl-badge dl-badge-quiet">Standalone mod</span>
+            </div>
+            <h3>AutoBuilder, on its own</h3>
+            <p class="dl-desc">The same AutoBuilder that is built into Crimson 5.0.0, released as its own Fabric mod — no full client needed. It builds .litematic and .schem schematics block by block through the normal interaction path: A* walking into real range, strict line-of-sight placement, GCD turns at a 90 ms pace, dirt scaffolding that gets mined back, and gated wrong-block repair. Experimental. Toggle it with the &ldquo;Toggle AutoBuilder&rdquo; keybind (unbound by default); settings live in <code>config/autobuilder.json</code> and schematics go in the <code>autobuilder/schematics</code> folder. One jar per Minecraft version:</p>
+
+            <div class="dl-file">
+              <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
+              <div>
+                <code>autobuilder-standalone-26.4-1.0.0.jar</code>
+                <span>Fabric mod jar <i></i> 38 KB <i></i> for Minecraft 26.4 / 26.4.1</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/autobuilder-standalone-26.4-1.0.0.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download AutoBuilder for 26.4 / 26.4.1 · 38 KB
+            </a>
+            <details class="hash-details">
+              <summary>SHA-256 checksum</summary>
+              <div class="hash-row">
+                <code>895db79b0c88c95f59de674e279ac1135225e49b072158098d68a49078efc3d2</code>
+                <button class="copy-hash" type="button" data-copy="895db79b0c88c95f59de674e279ac1135225e49b072158098d68a49078efc3d2" aria-label="Copy SHA-256 checksum for the AutoBuilder 26.4 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </details>
+
+            <div class="dl-file">
+              <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
+              <div>
+                <code>autobuilder-standalone-26.3-1.0.0.jar</code>
+                <span>Fabric mod jar <i></i> 38 KB <i></i> for Minecraft 26.3</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/autobuilder-standalone-26.3-1.0.0.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download AutoBuilder for 26.3 · 38 KB
+            </a>
+            <details class="hash-details">
+              <summary>SHA-256 checksum</summary>
+              <div class="hash-row">
+                <code>161f74d548a69d5860c1d387cf7e801657a2fd55d79702e15cfa20baf05ceeb3</code>
+                <button class="copy-hash" type="button" data-copy="161f74d548a69d5860c1d387cf7e801657a2fd55d79702e15cfa20baf05ceeb3" aria-label="Copy SHA-256 checksum for the AutoBuilder 26.3 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </details>
+
+            <div class="dl-file">
+              <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
+              <div>
+                <code>autobuilder-standalone-26.2-1.0.0.jar</code>
+                <span>Fabric mod jar <i></i> 38 KB <i></i> for Minecraft 26.2</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/autobuilder-standalone-26.2-1.0.0.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download AutoBuilder for 26.2 · 38 KB
+            </a>
+            <details class="hash-details">
+              <summary>SHA-256 checksum</summary>
+              <div class="hash-row">
+                <code>719574778ff829c1c7e1e5b16b54233b7c9dfff678cc719752372e55e6659ffc</code>
+                <button class="copy-hash" type="button" data-copy="719574778ff829c1c7e1e5b16b54233b7c9dfff678cc719752372e55e6659ffc" aria-label="Copy SHA-256 checksum for the AutoBuilder 26.2 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </details>
+
+            <div class="dl-file">
+              <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
+              <div>
+                <code>autobuilder-standalone-26.1.2-1.0.0.jar</code>
+                <span>Fabric mod jar <i></i> 38 KB <i></i> for Minecraft 26.1.2</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/autobuilder-standalone-26.1.2-1.0.0.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download AutoBuilder for 26.1.2 · 38 KB
+            </a>
+            <details class="hash-details">
+              <summary>SHA-256 checksum</summary>
+              <div class="hash-row">
+                <code>588e89bb510c55f877c721918ea7c75371e7b3da0aff2eef4ec9a6a935a2876c</code>
+                <button class="copy-hash" type="button" data-copy="588e89bb510c55f877c721918ea7c75371e7b3da0aff2eef4ec9a6a935a2876c" aria-label="Copy SHA-256 checksum for the AutoBuilder 26.1.2 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </details>
+
+            <div class="dl-file">
+              <span class="dl-file-ico"><svg aria-hidden="true"><use href="#i-package"/></svg></span>
+              <div>
+                <code>autobuilder-standalone-1.21.11-1.0.0.jar</code>
+                <span>Fabric mod jar <i></i> 38 KB <i></i> for Minecraft 1.21.11</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/autobuilder-standalone-1.21.11-1.0.0.jar">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download AutoBuilder for 1.21.11 · 38 KB
+            </a>
+            <details class="hash-details">
+              <summary>SHA-256 checksum</summary>
+              <div class="hash-row">
+                <code>293a20330ecbad0dfa9c8c4d3b59551a73a83fd9bd08f3eeacca06b80f47940f</code>
+                <button class="copy-hash" type="button" data-copy="293a20330ecbad0dfa9c8c4d3b59551a73a83fd9bd08f3eeacca06b80f47940f" aria-label="Copy SHA-256 checksum for the AutoBuilder 1.21.11 jar"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
               </div>
             </details>
           </article>
         </div>
 
-        <p class="download-footnote" data-reveal><svg aria-hidden="true"><use href="#i-info"/></svg> <span>Every button downloads the file from the <code>v4.8.0</code> release on GitHub. Use the checksum to verify your file after downloading.</span></p>
+        <p class="download-footnote" data-reveal><svg aria-hidden="true"><use href="#i-info"/></svg> <span>Every button downloads the file from the <code>v5.0.0</code> release on GitHub. Use the checksum to verify your file after downloading.</span></p>
       </div>
     </section>
 
@@ -874,19 +1007,19 @@
             <h2>Two ways in. <span class="text-gradient">Pick your route.</span></h2>
           </div>
           <div class="section-head-side">
-            <p>Use the <strong>universal injector</strong> for a running game, with no JDK needed. Or install a 4.8.0 Fabric jar by hand for your exact version. Both open the same menu with <kbd>\</kbd>.</p>
+            <p>Use the <strong>universal injector</strong> for a running game, with no JDK needed. Or install a 5.0.0 Fabric jar by hand for your exact version. Both open the same menu with <kbd>\</kbd>.</p>
           </div>
         </div>
 
         <div class="install-track injector-track" id="injector-guide">
           <div class="track-head" data-reveal>
             <div>
-              <p class="track-kicker"><span class="dl-badge">Universal</span> <span>Windows x64 <i></i> No JDK needed <i></i> Bundles client 4.8.0</span></p>
+              <p class="track-kicker"><span class="dl-badge">Universal</span> <span>Windows x64 <i></i> No JDK needed <i></i> Bundles client 5.0.0</span></p>
               <h3>How to use the injector</h3>
               <p>Hot-inject into a game that is already running, or use the same exe to install a Fabric jar.</p>
             </div>
-            <a class="btn btn-secondary" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-injector-2.2.86.exe">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download injector 2.2.86 · 9.95 MB
+            <a class="btn btn-secondary" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-injector-2.2.87.exe">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download injector 2.2.87 · 10.06 MB
             </a>
           </div>
 
@@ -901,7 +1034,7 @@
               <span class="step-num">02</span>
               <span class="step-ico"><svg aria-hidden="true"><use href="#i-zap"/></svg></span>
               <h3>Run the injector</h3>
-              <p>Double-click <code>crimson-injector-2.2.86.exe</code> on Windows x64. No Java or JDK is needed. Keep the injector window open while you play.</p>
+              <p>Double-click <code>crimson-injector-2.2.87.exe</code> on Windows x64. No Java or JDK is needed. Keep the injector window open while you play.</p>
             </li>
             <li class="install-step" data-reveal>
               <span class="step-num">03</span>
@@ -952,7 +1085,7 @@
             <div>
               <p class="track-kicker"><span class="dl-badge dl-badge-quiet">Fabric jar</span> <span>Fabric Loader 0.19+ <i></i> Java 25</span></p>
               <h3>Or install a jar manually</h3>
-              <p>Prefer a normal mod install? Use the 4.8.0 jar that matches your Minecraft version.</p>
+              <p>Prefer a normal mod install? Use the 5.0.0 jar that matches your Minecraft version.</p>
             </div>
           </div>
 
@@ -967,7 +1100,7 @@
             <span class="step-num">02</span>
             <span class="step-ico"><svg aria-hidden="true"><use href="#i-download"/></svg></span>
             <h3>Download a jar</h3>
-            <p>Grab the 4.8.0 jar for your version: 26.4, 26.3 or 26.2. Keep only one Crimson jar in your mods folder.</p>
+            <p>Grab the 5.0.0 jar for your version: 26.4, 26.3 or 26.2. Keep only one Crimson jar in your mods folder.</p>
           </li>
           <li class="install-step" data-reveal>
             <span class="step-num">03</span>
@@ -1007,8 +1140,8 @@
             <h3>Light the portal. <span class="text-gradient">Load Crimson.</span></h3>
           </div>
           <div class="install-cta-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v4.8.0/crimson-injector-2.2.86.exe">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Download Injector <span class="btn-tag">Universal · 9.95 MB</span>
+            <a class="btn btn-primary btn-lg" href="https://github.com/RandomCoderMC/Crimson-Client/releases/download/v5.0.0/crimson-injector-2.2.87.exe">
+              <svg aria-hidden="true"><use href="#i-download"/></svg> Download Injector <span class="btn-tag">Universal · 10.06 MB</span>
             </a>
             <a class="btn btn-ghost" href="#downloads">See all builds</a>
           </div>
@@ -1024,7 +1157,7 @@
           <details class="faq-item"><summary>Will it stay free?</summary><p>Yes. Crimson is free to download and use, and there is no paid tier. Every build is on the GitHub release page.</p></details>
           <details class="faq-item"><summary>Does it bypass the DonutSMP anticheat?</summary><p>Yes — AutoMiner and Auto Base Finder bypass the DonutSMP anticheat. They are more detectable by manual checks, though: staff watching your gameplay or screensharing you can spot them.</p></details>
           <details class="faq-item"><summary>Does it work in vanilla Minecraft?</summary><p>Yes. The universal injector works on a running vanilla game — no mods, no Fabric, and no Java install needed. Start vanilla to the main menu, run the injector, inject, then press backslash in game for the menu.</p></details>
-          <details class="faq-item"><summary>Which Minecraft versions are supported?</summary><p>The injector supports Minecraft 1.21.11, 26.2, 26.3, 26.4 and 26.4.1. The mod jars only support Fabric — you need Fabric Loader to use them. On 1.21.11 the client is Fabric-install only; hot-injecting is for the 26.x versions.</p></details>
+          <details class="faq-item"><summary>Which Minecraft versions are supported?</summary><p>The injector supports Minecraft 1.21.11, 26.2, 26.3, 26.4 and 26.4.1 — on 1.21.11 it installs the client for Fabric, while hot-injecting is for the 26.x versions. The mod jars only support Fabric — you need Fabric Loader to use them. Minecraft 26.1.2 has a standalone Fabric jar only; the injector does not cover it.</p></details>
           <details class="faq-item"><summary>How do I open the menu?</summary><p>Press \ (backslash) in game. That works for both the injector and the Fabric jar.</p></details>
           <details class="faq-item"><summary>Does it work on Lunar Client?</summary><p>Lunar is not tested or confirmed. The injector is built for vanilla and Fabric setups.</p></details>
           <details class="faq-item"><summary>Can I get in trouble for using it?</summary><p>Crimson is a utility mod, and some servers do not allow mods like this — that goes for all of its modules, not just a few. Check the rules of the server you play on: staff can screenshare you and monitor your gameplay manually.</p></details>
@@ -1045,7 +1178,7 @@
         <p class="reviews-status" id="reviewsStatus" role="status" aria-live="polite">Loading approved reviews…</p>
         <div class="reviews-empty" id="reviewsEmpty" data-reveal>
           <h3>No reviews yet</h3>
-          <p>Be the first to review Crimson 4.8.0 after you try it.</p>
+          <p>Be the first to review Crimson 5.0.0 after you try it.</p>
         </div>
         <div class="reviews-list" id="reviewsList" aria-live="polite"></div>
         <!-- Sign-in panel: only shown when a Firebase config is set in
@@ -1107,13 +1240,14 @@
             <span class="brand-sub">CLIENT</span>
           </span>
         </a>
-        <p>A dark-red Fabric utility client forged for the Nether. Version 4.8.0, plus the universal 2.2.86 injector.</p>
+        <p>A dark-red Fabric utility client forged for the Nether. Version 5.0.0, plus the universal 2.2.87 injector.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#features">Features</a>
         <a href="#gui">GUI</a>
         <a href="#modules">Modules</a>
         <a href="#downloads">Downloads</a>
+        <a href="updates.html">Updates</a>
         <a href="#install">Install</a>
         <a href="scripting.html">Scripting</a>
         <a href="https://discord.gg/TA9WgBdtsD" target="_blank" rel="noopener">Discord</a>
@@ -1136,6 +1270,7 @@
     </section>
   </div>
 <script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
 <script src="assets/js/reviews.js" defer></script>
 </body>
 </html>

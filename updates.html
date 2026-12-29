@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updates — Crimson Client</title>
+  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.0.0, 4.8.0, 4.7.1, 4.7.0 and 4.6.3, the latest versions list, and the archive of older builds.">
+  <meta name="theme-color" content="#0b0606">
+  <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
+  <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (() => {
+      /* The theme toggle is gone: the site is always dark, and a light
+         choice saved by an earlier visit no longer applies. */
+      document.documentElement.dataset.theme = "dark";
+      document.documentElement.style.colorScheme = "dark";
+
+    })();
+  </script>
+  <script src="assets/js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.261.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Crimson Client — home">
+        <img class="brand-icon" src="assets/img/crimson-icon.png" alt="" width="40" height="40">
+        <span class="brand-copy">
+          <span class="brand-name">CRIMSON</span>
+          <span class="brand-sub">CLIENT</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false">
+        <svg class="nav-toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="nav-toggle-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#gui">GUI</a>
+        <a href="index.html#modules">Modules</a>
+        <a href="index.html#downloads">Downloads</a>
+        <a href="updates.html" aria-current="page">Updates</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#install">Install</a>
+        <a href="scripting.html">Scripting</a>
+        <a href="https://discord.gg/TA9WgBdtsD" target="_blank" rel="noopener">Discord</a>
+        <div class="site-search" id="siteSearch">
+          <label class="site-search-label" for="siteSearchInput">Search Crimson updates, modules, features, and sections</label>
+          <svg class="site-search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="siteSearchInput" type="search" placeholder="Search modules…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="siteSearchResults" aria-describedby="siteSearchHint">
+          <kbd class="site-search-key" aria-hidden="true">/</kbd>
+          <button class="site-search-clear" id="siteSearchClear" type="button" aria-label="Clear site search" hidden>
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+          <div class="site-search-results" id="siteSearchResults" role="listbox" aria-label="Search results" hidden></div>
+          <p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite"></p>
+          <p class="site-search-hint" id="siteSearchHint">Search these update notes, modules, downloads, install, and reviews. Use arrow keys and Enter.</p>
+        </div>
+        <div class="auth-nav" id="authNav" hidden>
+          <button class="auth-signin-btn" id="authSignInBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+            <img class="auth-avatar" id="authAvatar" alt="" width="20" height="20" hidden>
+            <svg class="auth-github-icon" aria-hidden="true"><use href="#i-github"/></svg>
+            <span class="auth-signin-label" id="authSignInLabel">Sign in</span>
+            <svg class="auth-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="auth-menu" id="authMenu" role="menu" hidden>
+            <p class="auth-menu-name" id="authMenuName"></p>
+            <button class="auth-menu-signout" id="authSignOutBtn" type="button" role="menuitem">Sign out</button>
+          </div>
+          <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-primary btn-sm nav-download" href="index.html#downloads">
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+          Download <span>5.0.0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="updates-wrap">
+      <div class="container">
+        <div class="updates-head">
+          <p class="eyebrow">Changelog</p>
+          <h1>Updates</h1>
+          <p class="updates-lead">The latest Crimson Client releases — what changed in each one, the newest versions to download, and the archive of everything that came before.</p>
+        </div>
+
+        <div class="updates-list">
+          <article class="update-card is-latest">
+            <div class="update-card-head">
+              <h2 id="u-5-0-0">Crimson 5.0.0</h2>
+              <span class="update-tag">Latest</span>
+              <span class="update-date">Dec 29, 2026</span>
+            </div>
+            <p class="update-long">Crimson 5.0.0 is the biggest update the client has had. The headline is AutoBuilder, a new experimental module that builds structures for you from schematics, working the way Corz&rsquo;s builder does: it walks into real range of each block and places through the normal interaction path, with the same careful placement order, pacing and repair behaviour — no reach tricks, no packet tricks. If you only want the builder, AutoBuilder is also released on its own as a standalone mod download, separate from the full client. The GUI&rsquo;s liquid glass is now real refraction on 26.2, 26.3, 26.4 and 26.1.2 — the world behind each panel actually bends. On 1.21.11 the glass keeps the film look, because that version&rsquo;s API cannot do the backdrop capture the effect needs. Performance mode has been overhauled to match: while it is on there is no backdrop capture or refraction at all — panels are flat film — the inner glow ring is skipped, profiler sampling is fully off, and the Meteor Shower live-meteor cap is halved, on top of the blur, animation and particle savings it already had, so the menu stays fast on weaker machines. The Mochi theme has been removed — its pink lives on as the Sakura accent in the default accents. 5.0.0 ships for Minecraft 26.4 and 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11, and arrives through injector 2.2.87 — except 26.1.2, which is a standalone Fabric jar only and is not in the injector.</p>
+            <ul class="update-points">
+              <li>New AutoBuilder module (experimental) — Corz-style safe building logic, also available as a standalone mod</li>
+              <li>Real liquid-glass refraction across the GUI on 26.2, 26.3, 26.4 and 26.1.2 — 1.21.11 keeps the film look, because its API cannot do the backdrop capture</li>
+              <li>Performance mode overhauled — no backdrop capture or refraction while it is on (flat film only), inner glow ring skipped, profiler sampling fully off, Meteor Shower live-meteor cap halved, plus its existing blur, animation and particle savings</li>
+              <li>Mochi theme removed — its pink stays as the Sakura accent in the default accents</li>
+              <li>Builds for 26.4/26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11, through injector 2.2.87</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-4-8-0">Crimson 4.8.0</h2>
+              <span class="update-date">Dec 28, 2026</span>
+            </div>
+            <div class="update-more is-collapsed" id="more-4-8-0">
+              <p class="update-long">4.8.0 reworks Auto Base Finder from the ground up. It no longer runs /rtp: instead it mines the block you are standing on, drops you into the 1&times;1 hole and digs straight down to Y=-50, all on AutoMiner logic. Once it is down there it chooses one direction and starts searching, and it does not turn back unless it actually finds a base. The old &ldquo;Not working&rdquo; badge is gone, because the module works now. This update also marks AutoMiner and Auto Base Finder plainly, in the client and on this site: both bypass the DonutSMP anticheat, and both are more detectable by manual checks. On Dec 29 the release grew a Minecraft 1.21.11 build of 4.8.0, along with injector 2.2.86, which can install it.</p>
+            </div>
+            <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-4-8-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            <ul class="update-points">
+              <li>Auto Base Finder reworked — no more /rtp; it mines the block under you, drops into the hole and digs to Y=-50 on AutoMiner logic, picks one direction and does not turn back unless it finds a base</li>
+              <li>Auto Base Finder&rsquo;s &ldquo;Not working&rdquo; badge removed</li>
+              <li>AutoMiner and Auto Base Finder marked as bypassing the DonutSMP anticheat, and more detectable by manual checks</li>
+              <li>Dec 29: a Minecraft 1.21.11 build and injector 2.2.86 were added to this release</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-4-7-1">Crimson 4.7.1</h2>
+              <span class="update-date">Dec 27, 2026</span>
+            </div>
+            <div class="update-more is-collapsed" id="more-4-7-1">
+              <p class="update-long">4.7.1 is a small patch with one job: getting you set up for a base hunt in a single click. It adds the Donut preset, which turns on Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool and Fake Scoreboard together, with Xray set to the diamond and emerald picks — diamond ore, deepslate diamond ore, emerald ore and deepslate emerald ore — so the client is configured the moment the preset lands instead of after a trip through six different cards. Nothing else about the client changed in this one; it is the preset, shipped clean.</p>
+            </div>
+            <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-4-7-1"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            <ul class="update-points">
+              <li>New Donut preset: Prime Chunk Finder, Player ESP, Storage ESP, Xray with diamond/emerald picks, AutoTool and Fake Scoreboard in one click</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-4-7-0">Crimson 4.7.0</h2>
+              <span class="update-date">Dec 27, 2026</span>
+            </div>
+            <div class="update-more is-collapsed" id="more-4-7-0">
+              <p class="update-long">4.7.0 is the polish-and-fix release. AutoMiner&rsquo;s lava handling is fixed properly: when lava is in the way it reroutes around it first, and only backs off as a last resort, instead of walking into it. Liquid glass now covers every GUI surface, including the Xray and Storage ESP pickers, the config manager and the theme cards, and the theme cards themselves got a new selection look — an outline and highlight instead of the old red text. The tabs were tidied up at the same time: Camera and Render merged into the Finder tab, and the Donut tab now holds only its nine DonutSMP modules. Donut Wheel also returns in this version, drawn with liquid glass and smooth wedges, on its default key V.</p>
+            </div>
+            <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-4-7-0"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            <ul class="update-points">
+              <li>AutoMiner lava fix — it reroutes around lava first and backs off only as a last resort</li>
+              <li>Liquid glass on every GUI surface</li>
+              <li>Theme cards with the new selection look</li>
+              <li>Camera and Render merged into the Finder tab</li>
+              <li>Donut tab trimmed to its 9 DonutSMP modules</li>
+              <li>Donut Wheel re-added (default key V)</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-4-6-3">Crimson 4.6.3</h2>
+              <span class="update-date">Dec 27, 2026</span>
+            </div>
+            <div class="update-more is-collapsed" id="more-4-6-3">
+              <p class="update-long">4.6.3 is a feel-and-reliability pass over the bots. The mouse is yours again while the game is focused — the virtual pointer only takes over when you alt-tab away, which makes the bots much less annoying to babysit. AutoMiner got staircase headroom, so it stops bumping its head when it climbs back up, its ore camera moves faster, and Human Pauses now default to off for anyone who found the random stops more suspicious than helpful. Fake Scoreboard&rsquo;s balance follows whichever theme you run, AutoTool works alongside both bots, and a ghost-block recovery fix rounds it out: when the client and the server disagree about a block, the miner sorts it out instead of getting stuck on it.</p>
+            </div>
+            <button class="update-more-btn" type="button" aria-expanded="false" aria-controls="more-4-6-3"><span class="update-more-label">Read more&hellip;</span><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            <ul class="update-points">
+              <li>Real mouse while the game is focused — the virtual pointer only takes over when alt-tabbed</li>
+              <li>AutoMiner staircase headroom fix</li>
+              <li>Human Pauses now off by default</li>
+              <li>Faster ore camera</li>
+              <li>Fake Scoreboard balance follows the theme</li>
+              <li>AutoTool works with both bots</li>
+              <li>Ghost-block recovery</li>
+            </ul>
+          </article>
+        </div>
+
+        <section class="versions-block" aria-labelledby="versionsTitle">
+          <h2 id="versionsTitle">Latest versions</h2>
+          <p class="versions-note">The five newest Crimson builds. Downloads for each one live on its GitHub release page.</p>
+          <ul class="versions-list">
+            <li>
+              <span class="version-num">5.0.0</span>
+              <span class="version-date">Dec 29, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v5.0.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
+            <li>
+              <span class="version-num">4.8.0</span>
+              <span class="version-date">Dec 28, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.8.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
+            <li>
+              <span class="version-num">4.7.1</span>
+              <span class="version-date">Dec 27, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.7.1" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
+            <li>
+              <span class="version-num">4.7.0</span>
+              <span class="version-date">Dec 27, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.7.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
+            <li>
+              <span class="version-num">4.6.3</span>
+              <span class="version-date">Dec 27, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.6.3" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="versions-block" aria-labelledby="archiveTitle">
+          <h2 id="archiveTitle">Archived versions</h2>
+          <p class="versions-note">Every Crimson build before 4.6.3, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
+          <ul class="archive-list">
+            <li><span class="version-num">4.6.2</span><span class="version-date">Dec 27, 2026</span></li>
+            <li><span class="version-num">4.6.1</span><span class="version-date">Dec 27, 2026</span></li>
+            <li><span class="version-num">4.6.0</span><span class="version-date">Dec 27, 2026</span></li>
+            <li><span class="version-num">4.5.0</span><span class="version-date">Dec 26, 2026</span></li>
+            <li><span class="version-num">4.4.0</span><span class="version-date">Dec 26, 2026</span></li>
+            <li><span class="version-num">4.3.1</span><span class="version-date">Dec 26, 2026</span></li>
+            <li><span class="version-num">4.3.0</span><span class="version-date">Dec 26, 2026</span></li>
+            <li><span class="version-num">4.2.0</span><span class="version-date">Dec 26, 2026</span></li>
+            <li><span class="version-num">4.1.0</span><span class="version-date">Dec 25, 2026</span></li>
+            <li><span class="version-num">4.0.1</span><span class="version-date">Dec 25, 2026</span></li>
+            <li><span class="version-num">4.0.0</span><span class="version-date">Dec 25, 2026</span></li>
+            <li><span class="version-num">3.9.0</span><span class="version-date">Dec 24, 2026</span></li>
+            <li><span class="version-num">3.8.0</span><span class="version-date">Dec 24, 2026</span></li>
+            <li><span class="version-num">3.7.0</span><span class="version-date">Dec 23, 2026</span></li>
+            <li><span class="version-num">3.6.0</span><span class="version-date">Dec 22, 2026</span></li>
+            <li><span class="version-num">3.5.0</span><span class="version-date">Dec 22, 2026</span></li>
+            <li><span class="version-num">3.4.0</span><span class="version-date">Dec 22, 2026</span></li>
+            <li><span class="version-num">3.3.0</span><span class="version-date">Dec 20, 2026</span></li>
+            <li><span class="version-num">3.2.2</span><span class="version-date">Dec 14, 2026</span></li>
+            <li><span class="version-num">3.2.1</span><span class="version-date">Dec 14, 2026</span></li>
+            <li><span class="version-num">3.2.0</span><span class="version-date">Dec 14, 2026</span></li>
+            <li><span class="version-num">3.1.19</span><span class="version-date">Dec 12, 2026</span></li>
+            <li><span class="version-num">3.1.18</span><span class="version-date">Dec 11, 2026</span></li>
+            <li><span class="version-num">3.1.17</span><span class="version-date">Dec 5, 2026</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Crimson Client — home">
+          <img class="brand-icon" src="assets/img/crimson-icon.png" alt="" width="38" height="38">
+          <span class="brand-copy">
+            <span class="brand-name">CRIMSON</span>
+            <span class="brand-sub">CLIENT</span>
+          </span>
+        </a>
+        <p>A dark-red Fabric utility client forged for the Nether. Version 5.0.0, plus the universal 2.2.87 injector.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#gui">GUI</a>
+        <a href="index.html#modules">Modules</a>
+        <a href="index.html#downloads">Downloads</a>
+        <a href="updates.html">Updates</a>
+        <a href="index.html#install">Install</a>
+        <a href="scripting.html">Scripting</a>
+        <a href="https://discord.gg/TA9WgBdtsD" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <div class="footer-meta">
+        <p>Created by <strong>RandomCoderMC</strong> · Fabric · Minecraft 1.21.11–26.4</p>
+        <p class="footer-fine">Not affiliated with Mojang Studios or Microsoft. Use only where server rules allow.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/firebase-config.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script>
+    (() => {
+      const header = document.getElementById("siteHeader");
+      const nav = document.getElementById("primaryNav");
+      const toggle = document.getElementById("navToggle");
+      const setScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 14);
+      setScrolled();
+      addEventListener("scroll", setScrolled, { passive: true });
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        });
+      }
+      /* Read more: older updates show a clamped preview of their long
+         write-up; the button expands it in place (and collapses it). */
+      document.querySelectorAll(".update-more-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const wrap = document.getElementById(btn.getAttribute("aria-controls"));
+          if (!wrap) return;
+          const collapsed = wrap.classList.toggle("is-collapsed");
+          btn.setAttribute("aria-expanded", String(!collapsed));
+          const label = btn.querySelector(".update-more-label");
+          if (label) label.textContent = collapsed ? "Read more…" : "Show less";
+        });
+      });
+      /* Site search: update entries on this page + main site sections. */
+      const input = document.getElementById("siteSearchInput");
+      const box = document.getElementById("siteSearch");
+      const results = document.getElementById("siteSearchResults");
+      const clearBtn = document.getElementById("siteSearchClear");
+      if (input && box && results) {
+        const entries = [];
+        document.querySelectorAll(".update-card h2[id]").forEach(h => {
+          entries.push({ title: h.textContent.trim(), type: "Update", href: "#" + h.id, keys: h.textContent.toLowerCase() + " update release notes" });
+        });
+        [["Features","index.html#features"],["GUI preview","index.html#gui"],["All modules","index.html#modules"],["Downloads","index.html#downloads"],["Reviews","index.html#reviews"],["Install","index.html#install"],["Scripting guide","scripting.html"]].forEach(([t,href]) => {
+          entries.push({ title: t, type: "Page", href, keys: t.toLowerCase() + " crimson site home" });
+        });
+        let active = -1;
+        const close = () => { results.hidden = true; input.setAttribute("aria-expanded","false"); active = -1; };
+        const render = () => {
+          const q = input.value.trim().toLowerCase();
+          box.classList.toggle("has-query", !!q);
+          if (clearBtn) clearBtn.hidden = !q;
+          if (!q) { results.textContent = ""; close(); return; }
+          const hits = entries.filter(e => e.keys.includes(q)).slice(0, 8);
+          results.textContent = "";
+          hits.forEach((e, i) => {
+            const a = document.createElement("a");
+            a.className = "site-search-option"; a.href = e.href; a.id = "ssr-" + i;
+            a.setAttribute("role","option");
+            const ic = document.createElement("span"); ic.className = "site-search-option-icon";
+            ic.innerHTML = '<svg aria-hidden="true"><use href="#i-search"/></svg>';
+            const cp = document.createElement("span"); cp.className = "site-search-option-copy";
+            const st = document.createElement("strong"); st.textContent = e.title;
+            const ds = document.createElement("span"); ds.textContent = e.type === "Update" ? "Update notes on this page" : "On the main page";
+            cp.append(st, ds);
+            const k = document.createElement("span"); k.className = "site-search-option-type"; k.textContent = e.type;
+            a.append(ic, cp, k); results.append(a);
+          });
+          results.hidden = hits.length === 0;
+          input.setAttribute("aria-expanded", String(hits.length > 0));
+          active = hits.length ? 0 : -1;
+          results.querySelectorAll(".site-search-option").forEach((o, i) => o.classList.toggle("is-active", i === active));
+        };
+        input.addEventListener("input", render);
+        input.addEventListener("keydown", (ev) => {
+          const opts = [...results.querySelectorAll(".site-search-option")];
+          if (ev.key === "Escape") close();
+          else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+            ev.preventDefault(); if (!opts.length) return;
+            active = (active + (ev.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+            opts.forEach((o, i) => o.classList.toggle("is-active", i === active));
+          } else if (ev.key === "Enter") {
+            if (opts.length) { ev.preventDefault(); opts[Math.max(active,0)].click(); }
+          }
+        });
+        if (clearBtn) clearBtn.addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
+        });
+        document.addEventListener("click", (ev) => { if (!box.contains(ev.target)) close(); });
+      }
+    })();
+  </script>
+</body>
+</html>

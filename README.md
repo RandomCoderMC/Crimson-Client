@@ -3,6 +3,15 @@
 Static GitHub Pages site for Crimson Client, created by RandomCoderMC.
 Live site: https://randomcodermc.github.io/Crimson-Client/
 
+## Reviews sign-in (Firebase, GitHub sign-in — optional)
+
+Reviewers can also sign in with GitHub (Firebase Auth) and submit
+reviews directly on the page into Firestore, where they stay `pending`
+until approved in the console. This is **off** until a Firebase web
+config is pasted into `assets/js/firebase-config.js`. Full setup:
+**[FIREBASE-SETUP.md](FIREBASE-SETUP.md)**. The GitHub Issues flow
+below always works and stays as the fallback.
+
 ## Reviews backend (GitHub Issues)
 
 Reviews are real GitHub issues in this repository — there is no separate
@@ -55,28 +64,29 @@ fallback format (`Name:`, `Rating: n/5`, `Review:`) so the website
 can parse it. Editing the name/rating/review in the issue body edits
 what the website displays.
 
-## Download counter backend
+## Download counting (GitHub only)
 
-Download counts are **not** faked: until a counter backend is deployed
-and connected, the site shows `—`.
+Download counts are **not** faked: if the GitHub API can't be reached,
+the site shows `—`.
 
-- Current state: `counter-worker/worker.js` is a Cloudflare Worker + KV
-  counter (lifetime + past 30 days, per file and total). It still needs
-  deployment (`counter-worker/wrangler.toml.example` has the setup),
-  then `COUNTER_API_BASE` in `assets/js/counters.js` must be set to the
-  deployed Worker URL.
-- GitHub-based alternative: GitHub only counts downloads for
-  **Release assets** (`download_count` in the Releases API), and only
-  as a lifetime total — there is no past-30-days breakdown. The current
-  downloads are plain files in this repository's `downloads/` folder,
-  which GitHub does not count. Moving the downloads to GitHub Releases
-  could provide a real lifetime number, but past-30-days still needs
-  the Worker (or daily snapshots of the release counts), so the Worker
-  remains the planned backend for both numbers.
+- Downloads are hosted as **GitHub Release assets** (release tag
+  `v5.0.0` on `RandomCoderMC/Crimson-Client`); every download button
+  links straight to the release asset.
+- `assets/js/counters.js` fetches the public Releases API
+  (`api.github.com/repos/RandomCoderMC/Crimson-Client/releases`, no key,
+  no backend) and sums every asset's `download_count` across all
+  releases into the lifetime total. The result is cached in
+  sessionStorage for 10 minutes to stay under the unauthenticated
+  rate limit.
+- GitHub only provides a **lifetime** total — there is no
+  past-30-days breakdown, and the site makes no 30-day claim.
+- The old Cloudflare Worker counter in `counter-worker/` is retired
+  and unused; nothing points at it anymore.
 
 ## Updating for a new Crimson build
 
 Update the version, injector, module count, download files, file
-sizes, and real SHA-256 checksums on the site, and replace the files in
-`downloads/` (including the source zip) so the buttons, sizes, and
+sizes, and real SHA-256 checksums on the site, and publish the files
+(including the source zip) as assets on a new GitHub Release, updating
+the release tag in the download links so the buttons, sizes, and
 checksums always match the shipped build.
