@@ -21,64 +21,6 @@
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
 
-      /* Site search: guide headings on this page + main site sections. */
-      const input = document.getElementById("siteSearchInput");
-      const box = document.getElementById("siteSearch");
-      const results = document.getElementById("siteSearchResults");
-      const clearBtn = document.getElementById("siteSearchClear");
-      if (input && box && results) {
-        const entries = [];
-        document.querySelectorAll(".guide h2[id], .guide h3[id]").forEach(h => {
-          entries.push({ title: h.textContent.trim(), type: "Guide", href: "#" + h.id, keys: h.textContent.toLowerCase() });
-        });
-        [["Features","index.html#features"],["GUI preview","index.html#gui"],["All modules","index.html#modules"],["Downloads","index.html#downloads"],["Reviews","index.html#reviews"],["Install","index.html#install"]].forEach(([t,href]) => {
-          entries.push({ title: t, type: "Page", href, keys: t.toLowerCase() + " crimson site home" });
-        });
-        let active = -1;
-        const close = () => { results.hidden = true; input.setAttribute("aria-expanded","false"); active = -1; };
-        const render = () => {
-          const q = input.value.trim().toLowerCase();
-          box.classList.toggle("has-query", !!q);
-          if (clearBtn) clearBtn.hidden = !q;
-          if (!q) { results.textContent = ""; close(); return; }
-          const hits = entries.filter(e => e.keys.includes(q)).slice(0, 8);
-          results.textContent = "";
-          hits.forEach((e, i) => {
-            const a = document.createElement("a");
-            a.className = "site-search-option"; a.href = e.href; a.id = "ssr-" + i;
-            a.setAttribute("role","option");
-            const ic = document.createElement("span"); ic.className = "site-search-option-icon";
-            ic.innerHTML = '<svg aria-hidden="true"><use href="#i-search"/></svg>';
-            const cp = document.createElement("span"); cp.className = "site-search-option-copy";
-            const st = document.createElement("strong"); st.textContent = e.title;
-            const ds = document.createElement("span"); ds.textContent = e.type === "Guide" ? "Scripting guide section" : "On the main page";
-            cp.append(st, ds);
-            const k = document.createElement("span"); k.className = "site-search-option-type"; k.textContent = e.type;
-            a.append(ic, cp, k); results.append(a);
-          });
-          results.hidden = hits.length === 0;
-          input.setAttribute("aria-expanded", String(hits.length > 0));
-          active = hits.length ? 0 : -1;
-          results.querySelectorAll(".site-search-option").forEach((o, i) => o.classList.toggle("is-active", i === active));
-        };
-        input.addEventListener("input", render);
-        input.addEventListener("keydown", (ev) => {
-          const opts = [...results.querySelectorAll(".site-search-option")];
-          if (ev.key === "Escape") close();
-          else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
-            ev.preventDefault(); if (!opts.length) return;
-            active = (active + (ev.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
-            opts.forEach((o, i) => o.classList.toggle("is-active", i === active));
-          } else if (ev.key === "Enter") {
-            if (opts.length) { ev.preventDefault(); opts[Math.max(active,0)].click(); }
-          }
-        });
-        if (clearBtn) clearBtn.addEventListener("click", () => { input.value = ""; render(); input.focus(); });
-        document.addEventListener("keydown", (ev) => {
-          if (ev.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
-        });
-        document.addEventListener("click", (ev) => { if (!box.contains(ev.target)) close(); });
-      }
     })();
   </script>
   <script src="assets/js/theme.js" defer></script>
@@ -701,6 +643,64 @@ crimson.keybinds.register("save-waypoint", "r", function () {
           toggle.setAttribute("aria-expanded", String(open));
           toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
         });
+      }
+      /* Site search: guide headings on this page + main site sections. */
+      const input = document.getElementById("siteSearchInput");
+      const box = document.getElementById("siteSearch");
+      const results = document.getElementById("siteSearchResults");
+      const clearBtn = document.getElementById("siteSearchClear");
+      if (input && box && results) {
+        const entries = [];
+        document.querySelectorAll(".guide h2[id], .guide h3[id]").forEach(h => {
+          entries.push({ title: h.textContent.trim(), type: "Guide", href: "#" + h.id, keys: h.textContent.toLowerCase() });
+        });
+        [["Features","index.html#features"],["GUI preview","index.html#gui"],["All modules","index.html#modules"],["Downloads","index.html#downloads"],["Reviews","index.html#reviews"],["Install","index.html#install"]].forEach(([t,href]) => {
+          entries.push({ title: t, type: "Page", href, keys: t.toLowerCase() + " crimson site home" });
+        });
+        let active = -1;
+        const close = () => { results.hidden = true; input.setAttribute("aria-expanded","false"); active = -1; };
+        const render = () => {
+          const q = input.value.trim().toLowerCase();
+          box.classList.toggle("has-query", !!q);
+          if (clearBtn) clearBtn.hidden = !q;
+          if (!q) { results.textContent = ""; close(); return; }
+          const hits = entries.filter(e => e.keys.includes(q)).slice(0, 8);
+          results.textContent = "";
+          hits.forEach((e, i) => {
+            const a = document.createElement("a");
+            a.className = "site-search-option"; a.href = e.href; a.id = "ssr-" + i;
+            a.setAttribute("role","option");
+            const ic = document.createElement("span"); ic.className = "site-search-option-icon";
+            ic.innerHTML = '<svg aria-hidden="true"><use href="#i-search"/></svg>';
+            const cp = document.createElement("span"); cp.className = "site-search-option-copy";
+            const st = document.createElement("strong"); st.textContent = e.title;
+            const ds = document.createElement("span"); ds.textContent = e.type === "Guide" ? "Scripting guide section" : "On the main page";
+            cp.append(st, ds);
+            const k = document.createElement("span"); k.className = "site-search-option-type"; k.textContent = e.type;
+            a.append(ic, cp, k); results.append(a);
+          });
+          results.hidden = hits.length === 0;
+          input.setAttribute("aria-expanded", String(hits.length > 0));
+          active = hits.length ? 0 : -1;
+          results.querySelectorAll(".site-search-option").forEach((o, i) => o.classList.toggle("is-active", i === active));
+        };
+        input.addEventListener("input", render);
+        input.addEventListener("keydown", (ev) => {
+          const opts = [...results.querySelectorAll(".site-search-option")];
+          if (ev.key === "Escape") close();
+          else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+            ev.preventDefault(); if (!opts.length) return;
+            active = (active + (ev.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+            opts.forEach((o, i) => o.classList.toggle("is-active", i === active));
+          } else if (ev.key === "Enter") {
+            if (opts.length) { ev.preventDefault(); opts[Math.max(active,0)].click(); }
+          }
+        });
+        if (clearBtn) clearBtn.addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
+        });
+        document.addEventListener("click", (ev) => { if (!box.contains(ev.target)) close(); });
       }
     })();
   </script>
