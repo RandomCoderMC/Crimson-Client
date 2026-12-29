@@ -61,7 +61,7 @@
     {
       "id": "primechunkfinder",
       "name": "Prime Chunk Finder",
-      "cat": "Finder",
+      "cat": "Donut",
       "icon": "radar",
       "desc": "Quiet bases leave a trace. This finder flags chunks where block-light or redstone activity changes below Y=0, with in-world markers, chat alerts, popups and sound.",
       "tags": ["Below Y=0", "Chat + sound alerts", "Marker memory"],
@@ -102,7 +102,7 @@
     {
       "id": "rtpzone",
       "name": "RtpZone",
-      "cat": "Info",
+      "cat": "Donut",
       "icon": "pin",
       "desc": "Know when you have wandered too far from the action. RtpZone watches your position and alerts you when you enter low-RTP areas, so you can turn back before the trip becomes a trek.",
       "tags": ["Low-RTP alerts", "Live position", "Travel helper"],
@@ -114,7 +114,7 @@
     {
       "id": "rtpheatmap",
       "name": "RtpHeatmap",
-      "cat": "Info",
+      "cat": "Donut",
       "icon": "heatmap",
       "desc": "Plan your next /rtp like a local. RtpHeatmap charts RTP activity with base-suitability scoring, from Risky to Excellent, and opens a full heatmap with its own gradient colors.",
       "tags": ["Base-suitability score", "Full heatmap screen", "Gradient colors"],
@@ -126,7 +126,7 @@
     {
       "id": "donutregions",
       "name": "Donut Regions",
-      "cat": "Finder",
+      "cat": "Donut",
       "icon": "map",
       "desc": "A live map of the DonutSMP world. Donut Regions lays out the 9×9 region grid, shows which region you are in and reports your ping. Region colors are best-effort.",
       "tags": ["DonutSMP", "9×9 region grid", "Your region + ping"],
@@ -162,7 +162,7 @@
     {
       "id": "fakescoreboard",
       "name": "FakeScoreboard",
-      "cat": "Finder",
+      "cat": "Donut",
       "icon": "panel",
       "desc": "Control the story your sidebar tells. FakeScoreboard creates a local scoreboard with a nickname of your choice and an optional real money row, rendered just for you.",
       "tags": ["Local overlay", "Custom nickname", "Real money row"],
@@ -246,7 +246,7 @@
     {
       "id": "reach",
       "name": "Reach",
-      "cat": "Player",
+      "cat": "Warped",
       "icon": "reach",
       "desc": "A little extra arm's length. Reach extends attack and block range up to 10 blocks; past 6 blocks, attacks teleport you into range and back.",
       "tags": ["Up to 10 blocks", "Attack + block reach", "Highly detectable"],
@@ -319,7 +319,7 @@
     {
       "id": "donutmacroes",
       "name": "DonutMacroes",
-      "cat": "Player",
+      "cat": "Donut",
       "icon": "command",
       "desc": "Your DonutSMP commands, one click away. DonutMacroes gives you ready-made command macros and lets you add your own, then run them from the picker or bind them to keys.",
       "tags": ["DonutSMP commands", "Custom macros", "Keybinds"],
@@ -364,7 +364,7 @@
     {
       "id": "autominer",
       "name": "AutoMiner",
-      "cat": "Player",
+      "cat": "Donut",
       "icon": "pickaxe",
       "desc": "Hazard aware, all mining styles, sells junk automatically, and automatically goes to a base. AutoMiner mines the tunnel for you, sells what it collects, and heads to a base on its own. With Mine Ore Veins on, it also mines ore veins it runs into — only ores selected in Xray, within 5 blocks — mines and sells the entire vein, then returns to its previous track.",
       "tags": ["Hazard aware", "All mining styles", "Sells junk automatically", "Xray ore veins", "Bypasses DonutSMP anticheat", "More detectable by manual checks"],
@@ -554,7 +554,7 @@
     {
       "id": "autobasefinder",
       "name": "Auto Base Finder",
-      "cat": "Player",
+      "cat": "Donut",
       "icon": "home-search",
       "experimental": true,
       "desc": "Auto Base Finder digs straight down from where you stand: it mines the block under you, drops into the 1x1 hole and keeps digging to Y=-50. There it picks one direction itself and search-mines that way on AutoMiner logic until it finds a base, never turning back unless a base is confirmed.",
@@ -566,7 +566,7 @@
     {
       "id": "donutwheel",
       "name": "Donut Wheel",
-      "cat": "Player",
+      "cat": "Donut",
       "icon": "donut",
       "desc": "Radial wheel for DonutSMP commands: press the wheel key (default V), click a slice. Liquid-glass plate and hub with smooth annulus wedges, hover lift and a gloss rim. Segments are the 7 core Donut commands plus your custom Donut Macros, capped at 16.",
       "tags": ["Liquid glass", "Wheel key V", "Donut Macros"],
@@ -594,7 +594,7 @@
   ];
 
   window.CRIMSON_ACCENT_THEMES = [
-    { "id": "crimson", "name": "Crimson", "accent": "#AA1A1A", "bright": "#FF3B36" },
+    { "id": "crimson", "name": "Crimson", "accent": "#AA1A1A", "bright": "#FF2A2A" },
     { "id": "warped", "name": "Warped", "accent": "#1A7A2A", "bright": "#33DD44" },
     { "id": "ocean", "name": "Ocean", "accent": "#1A6AAA", "bright": "#33AAFF" },
     { "id": "royal", "name": "Royal", "accent": "#7A2AD1", "bright": "#AA66FF" },
@@ -606,20 +606,35 @@
     { "id": "violet", "name": "Violet", "accent": "#4A3AD1", "bright": "#7766FF" },
     { "id": "forest", "name": "Forest", "accent": "#1A5A3A", "bright": "#33AA66" },
     { "id": "mono", "name": "Mono", "accent": "#E8E8E8", "bright": "#FFFFFF" },
-    { "id": "midnight", "name": "Midnight", "accent": "#1F3F8F", "bright": "#6F9CFF" },
+    { "id": "midnight", "name": "Midnight", "accent": "#0A1A3A", "bright": "#2A55AA" },
     { "id": "frost", "name": "Frost", "accent": "#7AB8D4", "bright": "#BFE8F5" },
     { "id": "ember", "name": "Ember", "accent": "#C22A0A", "bright": "#FF5522" },
     { "id": "mint", "name": "Mint", "accent": "#3AA87A", "bright": "#7AE8B8" },
     { "id": "lavender", "name": "Lavender", "accent": "#8A6AD4", "bright": "#BFA8F0" },
-    { "id": "blood", "name": "Blood", "accent": "#8F1A1A", "bright": "#FF4D4D" },
-    { "id": "void", "name": "Void", "accent": "#2A1B44", "bright": "#A875FF" },
+    { "id": "blood", "name": "Blood", "accent": "#6A0A0A", "bright": "#CC1111" },
+    { "id": "void", "name": "Void", "accent": "#0A0A0A", "bright": "#8A3AD4" },
     { "id": "emerald", "name": "Emerald", "accent": "#0A6A3A", "bright": "#22CC66" },
     { "id": "rose", "name": "Rose", "accent": "#B86A7A", "bright": "#E8A8B8" },
     { "id": "slime", "name": "Slime", "accent": "#44CC00", "bright": "#88FF22" },
-    { "id": "pink-lavender", "name": "Pink Lavender", "accent": "#FF7FB6", "bright": "#FFB3D6" }
+    { "id": "sakura", "name": "Sakura", "accent": "#FF9CC6", "bright": "#FF7FB6" }
   ];
 
   window.CRIMSON_FULL_THEMES = [
+    {
+      "id": "normal",
+      "name": "Normal",
+      "note": "Current Crimson",
+      "accent": "#AA1A1A",
+      "bright": "#FF2A2A",
+      "palette": {
+        "accent": "#AA1A1A", "bright": "#FF2A2A", "win": "#1e090a", "panel": "#260b0c",
+        "sideTop": "#2c0d0e", "sideBottom": "#1a090a", "card": "#2f0e0f", "cardHi": "#411113",
+        "border": "#692c2e", "text": "#f2eef0", "dim": "#c1a1a4", "off": "#52363a",
+        "searchBg": "#1a090a", "chipBg": "rgba(170,26,26,0.27)", "chipText": "#FF2A2A",
+        "sideText": "#d3b4b6", "sideActive": "#f7f3f5", "sideActiveBg": "rgba(170,26,26,0.24)",
+        "sideHover": "rgba(170,26,26,0.14)", "radius": "8px"
+      }
+    },
     {
       "id": "winter",
       "name": "Winter",

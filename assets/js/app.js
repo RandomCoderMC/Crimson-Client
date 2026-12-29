@@ -23,9 +23,15 @@
   const FULL_THEMES = window.CRIMSON_FULL_THEMES || [];
   const BY_ID = new Map(MODULES.map((m) => [m.id, m]));
 
-  const INITIAL_ENABLED = ["storageesp", "playeresp", "nametags", "targethud", "spectresky", "trails"];
-  const INITIAL_FAVS = ["storageesp", "playeresp", "xray", "targethud", "reach", "spectresky"];
-  const DONUT_PRESET = ["storageesp", "respawnanchoresp", "entityesp", "workbenchesp", "amethystradar"];
+  /* Fresh-install state, matching the client: every module starts
+     disabled and unfavorited until the user toggles it (states persist
+     in the client config from there). */
+  const INITIAL_ENABLED = [];
+  const INITIAL_FAVS = [];
+  /* The client's built-in Donut preset (ModuleManager.DONUT_PRESET):
+     Prime Chunk Finder, Player ESP + Bypass, StorageESP, Xray,
+     AutoTool, FakeScoreboard — everything else off. */
+  const DONUT_PRESET = ["primechunkfinder", "playeresp", "storageesp", "xray", "autotool", "fakescoreboard"];
   /* Donut tab contains only these nine modules, nothing else. */
   const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions"];
   const isDonutModule = (m) => DONUT_MODULES.includes(m.id);
@@ -80,7 +86,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     Palette builders for the 22 accent themes
+     Palette builders for the 23 accent themes
      ------------------------------------------------------------------------ */
   function hexToRgb(hex) {
     let h = String(hex).replace("#", "");
@@ -132,6 +138,10 @@
     }))
   ];
   const THEME_BY_ID = new Map(THEMES.map((t) => [t.id, t]));
+  /* Distinct themes in the client (CrimsonTheme.values() = 26): the
+     "Normal" full-theme card is the accent-theme state itself, not an
+     additional theme, so it is not counted twice. */
+  const THEME_TOTAL = ACCENTS.length + FULL_THEMES.length - 1;
 
   const CSS_VAR_ALIASES = { accent: "--cg-accent", bright: "--cg-accent-bright" };
   function cssVarName(key) {
@@ -171,8 +181,9 @@
     return map;
   }
   function initialProfiles() {
+    /* Fresh install: all four profile slots start empty, as in the client. */
     return [
-      { name: "Main", enabled: INITIAL_ENABLED.slice() },
+      { name: "", enabled: null },
       { name: "", enabled: null },
       { name: "", enabled: null },
       { name: "", enabled: null }
@@ -270,7 +281,7 @@
       const isActive = t.id === state.activeTab;
       const count = t.id === "scripting" ? "JS" : String(tabCount(t));
       return `<button class="cg-tab${isActive ? " is-active" : ""}" type="button" data-tab="${t.id}" aria-current="${isActive ? "page" : "false"}">${icon(t.icon)}<span class="cg-tab-label">${t.label}</span><span class="cg-tab-count">${count}</span></button>`;
-    }).join("") + `<div class="cg-sidebar-foot">v5.0.0 · ${THEMES.length} themes</div>`;
+    }).join("") + `<div class="cg-sidebar-foot">v5.0.0 · ${THEME_TOTAL} themes</div>`;
     if (restore) {
       const btn = el.tabs.querySelector(restore);
       if (btn) btn.focus({ preventScroll: true });
@@ -1415,7 +1426,7 @@
     if (!el.siteSearch || !el.siteSearchInput || !el.siteSearchResults) return;
 
     const sectionEntries = [
-      { type: "Feature", title: "Feature showcase", desc: "Prime Chunk Finder, AutoMiner, Scripting, and themes", href: "#features", icon: "sparkles", keywords: "features showcase prime autominer scripting themes liquid glass" },
+      { type: "Feature", title: "Feature showcase", desc: "AutoBuilder, AutoMiner, Scripting, and themes", href: "#features", icon: "sparkles", keywords: "features showcase autobuilder autominer scripting themes liquid glass" },
       { type: "Page", title: "Scripting guide", desc: "The full Crimson scripting guide: write your own modules in JavaScript with the crimson API", href: "scripting.html", icon: "code", keywords: "scripting guide scripts javascript rhino api crimson.registerModule modules docs documentation" },
       { type: "Section", title: "GUI preview", desc: "Try the Crimson menu, themes, settings, and module cards", href: "#gui", icon: "panel", keywords: "gui menu preview themes appearance settings liquid glass" },
       { type: "Section", title: "All modules", desc: "Browse and filter all 43 visible Crimson modules", href: "#modules", icon: "grid", keywords: "modules catalog list categories search" },
