@@ -1773,3 +1773,9 @@ html[data-theme="light"] .guide td code{color:#8a3b12}
 .faq-item summary{cursor:pointer;font-weight:700;font-size:1.02rem;color:var(--text)}
 .faq-item p{margin:10px 0 2px;color:var(--text-2);line-height:1.65}
 html[data-theme="light"] .faq-item{background:#fff}
+/* FAQ compact */
+.faq-list{grid-template-columns:1fr 1fr;gap:10px;max-width:1020px}
+.faq-item{padding:11px 15px;border-radius:11px}
+.faq-item summary{font-size:.95rem}
+.faq-item p{font-size:.9rem;margin-top:7px;line-height:1.55}
+@media(max-width:720px){.faq-list{grid-template-columns:1fr}}
