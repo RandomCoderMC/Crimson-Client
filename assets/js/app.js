@@ -1288,7 +1288,7 @@
     const q = catalog.query.trim();
     const list = catalogVisible();
     const filtering = catalog.filter !== "all" || q.length > 0;
-    const total = MODULES.length;
+    const total = MODULES.filter((m) => m.id !== "scripts").length;
 
     el.catalogEmpty.hidden = list.length > 0;
     el.catalogGrid.hidden = list.length === 0;
