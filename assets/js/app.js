@@ -1257,7 +1257,7 @@
 
   function renderCatalogFilters() {
     el.catalogFilter.innerHTML = CATALOG_FILTERS.map((f) => {
-      const count = MODULES.filter(f.test).length;
+      const count = MODULES.filter((m) => m.id !== "scripts" && f.test(m)).length;
       const on = f.id === catalog.filter;
       return `<button class="filter-pill${on ? " is-active" : ""}" type="button" data-filter="${f.id}" aria-pressed="${on}">${esc(f.label)} <span class="filter-pill-count">${count}</span></button>`;
     }).join("");
