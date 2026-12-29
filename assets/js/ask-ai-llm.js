@@ -90,6 +90,7 @@
     "Donut preset: turns on exactly Prime Chunk Finder, Player ESP + Bypass, StorageESP, Xray (diamond and emerald ores incl. deepslate only), AutoTool, and Fake Scoreboard titled 'Crimson Client' with real balance. Everything else off; keybinds preserved.",
     "Donut tab: Auto Base Finder, AutoMiner, Donut Wheel, Donut Macros, RTP Heatmap, RTP Zone, Prime Chunk Finder, Fake Scoreboard, Donut Regions.",
     "AutoMiner: hazard aware (detects lava and reroutes), all mining styles, sells junk automatically, automatically goes to a base, optional Mine Ore Veins for Xray-selected ores within 5 blocks (sells the whole vein, returns to track).",
+    "DonutSMP anticheat: AutoMiner and Auto Base Finder DO bypass the DonutSMP anticheat. They are more detectable by manual checks (staff watching gameplay or screensharing). Never say Crimson does not bypass DonutSMP, and never say it runs on a different or separate modded world — Crimson is tuned for DonutSMP itself.",
     "Themes: Crimson, Winter, Chicken, Brown Chicken, plus custom accents. The website defaults to dark with a light toggle.",
     "Reviews: visitors can sign in with GitHub on the site and submit a review; reviews are stored as pending and appear only after approval. There is also a submit-via-GitHub-issue option.",
     "Scripting: the Scripting tab runs JavaScript files from config/scripts/*.js on a sandboxed Rhino engine with an in-client editor. Config saves to config/crimson-client.json.",
