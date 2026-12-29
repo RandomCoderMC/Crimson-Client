@@ -1779,3 +1779,8 @@ html[data-theme="light"] .faq-item{background:#fff}
 .faq-item summary{font-size:.95rem}
 .faq-item p{font-size:.9rem;margin-top:7px;line-height:1.55}
 @media(max-width:720px){.faq-list{grid-template-columns:1fr}}
+/* Top bar: shift left, give the search room */
+.site-header .header-inner{width:min(1420px,100% - 12px);margin-left:2px;margin-right:auto}
+.site-search{flex:1 1 auto;min-width:170px;max-width:360px}
+.site-search:focus-within{width:auto;max-width:420px}
+@media(max-width:1500px){.site-search{width:auto}}
