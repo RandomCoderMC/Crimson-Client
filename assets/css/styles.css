@@ -2093,3 +2093,17 @@ html[data-theme="light"] .versions-list li, html[data-theme="light"] .archive-li
   .update-card { padding: 18px 16px; }
   .update-date { margin-left: 0; }
 }
+
+/* Archived versions: description paragraphs under each version row,
+   collapsed with the same read-more behaviour as the update entries. */
+.archive-list li.archive-entry { display: block; padding: 13px 18px 4px; }
+.archive-head { display: flex; align-items: center; gap: 14px; }
+.archive-entry .archive-desc { font-size: 14.5px; margin: 10px 0 12px; }
+.archive-entry .update-more.is-collapsed .archive-desc { margin-bottom: 0; }
+.archive-entry .update-more-btn { margin: 8px 0 12px; }
+
+/* AutoBuilder showcase (replaces the Prime Chunk Finder showcase) */
+.showcase-kicker .mod-exp{margin-right:2px}
+.visual-builder .visual-exp{position:absolute;top:14px;right:14px;z-index:2;background:rgba(24,12,13,.92)}
+.build-grid i.ghost{border-style:dashed;background:rgba(255,170,120,.03)}
+.build-grid i.built{background:linear-gradient(145deg,rgba(255,150,80,.5),rgba(160,60,25,.55));border-color:rgba(255,190,120,.7)}
