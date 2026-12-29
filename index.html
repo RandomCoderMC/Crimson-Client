@@ -1034,6 +1034,8 @@
             <img class="review-auth-avatar" id="reviewAuthAvatar" alt="" width="36" height="36" hidden>
             <p class="review-auth-who">Signed in as <strong id="reviewAuthName"></strong></p>
             <button class="btn btn-ghost btn-sm" type="button" id="reviewSignOut">Sign out</button>
+            <label class="review-username-field">Username (optional) <input id="reviewUsername" type="text" maxlength="40" placeholder="Shown on your review instead of the name below" autocomplete="off" spellcheck="false"></label>
+            <p class="review-auth-status review-existing-status" id="reviewExistingStatus" role="status" aria-live="polite" hidden></p>
           </div>
         </div>
         <form class="review-form" id="reviewForm" data-reveal>
@@ -1055,7 +1057,7 @@
             <button class="btn btn-ghost" type="button" id="reviewViaGithub" hidden>Submit via a GitHub issue instead</button>
           </div>
           <p class="review-note" id="reviewNoteGithub">Submitting opens a prefilled GitHub issue in RandomCoderMC/Crimson-Client (a GitHub account is required) labeled <code>review-pending</code>. Your review appears here only after it is approved with the <code>review-approved</code> label; removing that label or closing the issue hides it again. Until you submit on GitHub, your text is kept only as a draft in this browser.</p>
-          <p class="review-note" id="reviewNoteFirebase" hidden>Signed-in reviews are saved as <strong>pending</strong> and appear here only after they are approved. Your text is also kept as a draft in this browser until you submit.</p>
+          <p class="review-note" id="reviewNoteFirebase" hidden>Signed-in reviews are saved as <strong>pending</strong> and appear here only after they are approved. One review per person: signing in loads your existing review so you can edit it, and saving an edit sends it back for approval. Your text is also kept as a draft in this browser until you submit.</p>
           <p class="review-note" id="reviewSubmitStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
