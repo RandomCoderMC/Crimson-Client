@@ -20,6 +20,65 @@
       } catch (_) {}
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
+
+      /* Site search: guide headings on this page + main site sections. */
+      const input = document.getElementById("siteSearchInput");
+      const box = document.getElementById("siteSearch");
+      const results = document.getElementById("siteSearchResults");
+      const clearBtn = document.getElementById("siteSearchClear");
+      if (input && box && results) {
+        const entries = [];
+        document.querySelectorAll(".guide h2[id], .guide h3[id]").forEach(h => {
+          entries.push({ title: h.textContent.trim(), type: "Guide", href: "#" + h.id, keys: h.textContent.toLowerCase() });
+        });
+        [["Features","index.html#features"],["GUI preview","index.html#gui"],["All modules","index.html#modules"],["Downloads","index.html#downloads"],["Reviews","index.html#reviews"],["Install","index.html#install"]].forEach(([t,href]) => {
+          entries.push({ title: t, type: "Page", href, keys: t.toLowerCase() + " crimson site home" });
+        });
+        let active = -1;
+        const close = () => { results.hidden = true; input.setAttribute("aria-expanded","false"); active = -1; };
+        const render = () => {
+          const q = input.value.trim().toLowerCase();
+          box.classList.toggle("has-query", !!q);
+          if (clearBtn) clearBtn.hidden = !q;
+          if (!q) { results.textContent = ""; close(); return; }
+          const hits = entries.filter(e => e.keys.includes(q)).slice(0, 8);
+          results.textContent = "";
+          hits.forEach((e, i) => {
+            const a = document.createElement("a");
+            a.className = "site-search-option"; a.href = e.href; a.id = "ssr-" + i;
+            a.setAttribute("role","option");
+            const ic = document.createElement("span"); ic.className = "site-search-option-icon";
+            ic.innerHTML = '<svg aria-hidden="true"><use href="#i-search"/></svg>';
+            const cp = document.createElement("span"); cp.className = "site-search-option-copy";
+            const st = document.createElement("strong"); st.textContent = e.title;
+            const ds = document.createElement("span"); ds.textContent = e.type === "Guide" ? "Scripting guide section" : "On the main page";
+            cp.append(st, ds);
+            const k = document.createElement("span"); k.className = "site-search-option-type"; k.textContent = e.type;
+            a.append(ic, cp, k); results.append(a);
+          });
+          results.hidden = hits.length === 0;
+          input.setAttribute("aria-expanded", String(hits.length > 0));
+          active = hits.length ? 0 : -1;
+          results.querySelectorAll(".site-search-option").forEach((o, i) => o.classList.toggle("is-active", i === active));
+        };
+        input.addEventListener("input", render);
+        input.addEventListener("keydown", (ev) => {
+          const opts = [...results.querySelectorAll(".site-search-option")];
+          if (ev.key === "Escape") close();
+          else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+            ev.preventDefault(); if (!opts.length) return;
+            active = (active + (ev.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+            opts.forEach((o, i) => o.classList.toggle("is-active", i === active));
+          } else if (ev.key === "Enter") {
+            if (opts.length) { ev.preventDefault(); opts[Math.max(active,0)].click(); }
+          }
+        });
+        if (clearBtn) clearBtn.addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
+        });
+        document.addEventListener("click", (ev) => { if (!box.contains(ev.target)) close(); });
+      }
     })();
   </script>
   <script src="assets/js/theme.js" defer></script>
@@ -33,6 +92,7 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/><path d="M17 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3 12l5.5 5M15.5 7L21 12l-5.5 5M13.5 5l-3 14"/></symbol>
@@ -61,6 +121,18 @@
         <a href="index.html#reviews">Reviews</a>
         <a href="index.html#install">Install</a>
         <a href="scripting.html" aria-current="page">Scripting</a>
+        <div class="site-search" id="siteSearch">
+          <label class="site-search-label" for="siteSearchInput">Search the scripting guide and the Crimson site</label>
+          <svg class="site-search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="siteSearchInput" type="search" placeholder="Search modules…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="siteSearchResults" aria-describedby="siteSearchHint">
+          <kbd class="site-search-key" aria-hidden="true">/</kbd>
+          <button class="site-search-clear" id="siteSearchClear" type="button" aria-label="Clear site search" hidden>
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+          <div class="site-search-results" id="siteSearchResults" role="listbox" aria-label="Search results" hidden></div>
+          <p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite"></p>
+          <p class="site-search-hint" id="siteSearchHint">Search this guide, modules, downloads, install, and reviews. Use arrow keys and Enter.</p>
+        </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
           <svg class="theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
