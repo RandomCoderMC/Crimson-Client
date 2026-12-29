@@ -1,4 +1,4 @@
-/* Crimson Client 4.8.0 — module catalog data, taken from the client jar. */
+/* Crimson Client 5.0.0 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -377,6 +377,25 @@
         { "type": "toggle", "label": "Drill 3x3", "value": false },
         { "type": "slider", "label": "Durability floor", "min": 5, "max": 500, "step": 5, "value": 80, "suffix": "" },
         { "type": "info", "text": "Face the way you want to tunnel, keep a pickaxe in the hotbar, then enable." }
+      ]
+    },
+    {
+      "id": "autobuilder",
+      "name": "AutoBuilder",
+      "cat": "Player",
+      "icon": "hammer",
+      "desc": "Experimental: builds a loaded schematic (.litematic / .schem) block by block, Corz-style. It walks into real range on its own A* pathing and only places when a strict line-of-sight raytrace hits the exact support face — no reach extension, no packet tricks. Turns are GCD-quantised, placements pace at 90 ms, it scaffolds with dirt and mines the scaffolding back afterwards, and a wrong block becomes a repair target once its neighbourhood settles. Also available as a standalone mod.",
+      "tags": ["Experimental", ".litematic + .schem", "A* walking", "Dirt scaffolding", "Wrong-block repair"],
+      "controls": [
+        { "type": "toggle", "label": "Auto Move", "value": true },
+        { "type": "toggle", "label": "Strict Raytrace", "value": true },
+        { "type": "toggle", "label": "Temp Blocks", "value": true },
+        { "type": "toggle", "label": "Remove Temp After", "value": true },
+        { "type": "toggle", "label": "Auto Inventory Swap", "value": true },
+        { "type": "toggle", "label": "Pause If No Path", "value": true },
+        { "type": "slider", "label": "Placement Delay", "min": 0, "max": 1000, "step": 10, "value": 90, "suffix": " ms" },
+        { "type": "slider", "label": "Reach", "min": 1, "max": 6, "step": 0.5, "value": 3, "suffix": "" },
+        { "type": "info", "text": "Drop .litematic or .schem files into the crimson/schematics folder, choose the schematic in the module, then enable. Turning it on asks for the usual more-detectable confirmation." }
       ]
     },
     {
