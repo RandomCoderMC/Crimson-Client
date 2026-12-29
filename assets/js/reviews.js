@@ -16,9 +16,20 @@
  * set in assets/js/firebase-config.js — see FIREBASE-SETUP.md).
  *
  * A "Sign in with GitHub" button (Firebase Auth, GitHub provider) lets
- * reviewers submit straight from this page: the review is written to
- * the Firestore "reviews" collection with status "pending" and only
- * appears here after it is flipped to "approved" in the console.
+ * reviewers submit straight from this page. One review per person: the
+ * review is stored in the Firestore "reviews" collection in a document
+ * whose ID is the reviewer's Firebase uid, with status "pending", and
+ * only appears here after it is flipped to "approved" in the console.
+ * Signing in loads that document (if it exists) and prefills the form,
+ * so submitting again edits the same review instead of adding a
+ * second one; every save sets status back to "pending" (edits need
+ * re-approval) and keeps the original createdAt. An optional username
+ * can be stored on the review as "username" and is then used as the
+ * displayed name in place of "name". The Firestore security rules that
+ * enforce all of this (owner-only read/write of the uid document,
+ * status must stay "pending" on create and update, field validation,
+ * public read only where status == "approved") are written out in
+ * FIREBASE-SETUP.md, step 5.
  * Approved Firestore reviews are merged with the approved GitHub-issue
  * reviews above. If the config is missing, the SDK fails to load, or
  * Firebase errors, everything silently stays on the GitHub flow.
@@ -192,6 +203,8 @@
   var authAvatar = document.getElementById("reviewAuthAvatar");
   var signInGithubBtn = document.getElementById("signInGithub");
   var signOutBtn = document.getElementById("reviewSignOut");
+  var usernameInput = document.getElementById("reviewUsername");
+  var existingStatus = document.getElementById("reviewExistingStatus");
   if (!list) return;
 
   function setStatus(text) {
@@ -457,7 +470,7 @@
   /* flow exactly as it was; the sign-in panel simply never appears.    */
   /* ------------------------------------------------------------------ */
   var FIREBASE_SDK_BASE = "https://www.gstatic.com/firebasejs/10.12.5/";
-  var firebaseState = { mode: "off", user: null, auth: null, db: null };
+  var firebaseState = { mode: "off", user: null, auth: null, db: null, existing: null };
 
   function setAuthStatus(text) {
     if (authStatus) authStatus.textContent = text || "";
@@ -477,7 +490,8 @@
   /* Firestore document -> the same review shape parseIssue returns. */
   function parseFirestoreReview(doc) {
     var d = (doc && doc.data && doc.data()) || {};
-    var name = cleanLine(d.name, 80);
+    /* The optional username, when set, is the displayed name. */
+    var name = cleanLine(d.username, 80) || cleanLine(d.name, 80);
     var rating = parseInt(d.rating, 10);
     var review = cleanBody(d.review, 2000);
     if (!name || !(rating >= 1 && rating <= 5) || !review) return null;
@@ -522,35 +536,116 @@
       });
   }
 
+  /* Note shown in the signed-in panel when the visitor already has a
+     review: its current status, and that editing sends it back for
+     approval. Rendered with textContent only. */
+  function showExistingNote() {
+    if (!existingStatus) return;
+    var existing = firebaseState.existing;
+    if (!existing) {
+      existingStatus.hidden = true;
+      existingStatus.textContent = "";
+      return;
+    }
+    var state =
+      existing.status === "approved"
+        ? "approved and shown on this page"
+        : existing.status === "pending"
+          ? "pending approval"
+          : "currently \"" + cleanLine(existing.status, 20) + "\"";
+    existingStatus.textContent =
+      "You already have a review — it is " + state +
+      ". You can edit it below; saving sends it back for approval before it shows again.";
+    existingStatus.hidden = false;
+  }
+
+  /* Load the signed-in user's own review document (ID = their uid),
+     if any, and prefill the form with it so the form edits that one
+     review instead of creating another. */
+  function loadOwnReview(user) {
+    if (!user || !firebaseState.db) return;
+    firebaseState.db
+      .collection("reviews")
+      .doc(user.uid)
+      .get()
+      .then(function (snap) {
+        if (firebaseState.user !== user) return; // signed out meanwhile
+        if (!snap.exists) {
+          firebaseState.existing = null;
+          showExistingNote();
+          return;
+        }
+        var d = snap.data() || {};
+        firebaseState.existing = d;
+        if (usernameInput) {
+          usernameInput.value = cleanLine(d.username, 40);
+        }
+        if (form) {
+          if (form.elements.name && d.name) {
+            form.elements.name.value = cleanLine(d.name, 40);
+          }
+          if (form.elements.rating && d.rating) {
+            form.elements.rating.value = String(parseInt(d.rating, 10) || "");
+          }
+          if (form.elements.review && d.review) {
+            form.elements.review.value = cleanBody(d.review, 600);
+          }
+        }
+        if (submitBtn) submitBtn.textContent = "Update review";
+        showExistingNote();
+      })
+      .catch(function () {
+        /* Rules not published yet, project unreachable, etc. — leave
+           the form as a fresh submit; saving still targets the same
+           uid document, so no duplicate can be created. */
+      });
+  }
+
+  /* One review per person: the review always lives in the document
+     whose ID is the user's uid, so submitting again updates that same
+     document. Every save resets status to "pending" (edits need
+     re-approval), stamps updatedAt, and keeps the original createdAt. */
   function submitToFirestore(name, rating, review) {
     var user = firebaseState.user;
     if (!user || !firebaseState.db) return;
+    var existing = firebaseState.existing;
+    var isUpdate = !!existing;
+    var username = usernameInput ? cleanLine(usernameInput.value, 40) : "";
     if (submitBtn) submitBtn.disabled = true;
-    if (submitStatus) submitStatus.textContent = "Sending your review…";
+    if (submitStatus) {
+      submitStatus.textContent = isUpdate
+        ? "Saving your updated review…"
+        : "Sending your review…";
+    }
     firebaseState.db
       .collection("reviews")
-      .add({
+      .doc(user.uid)
+      .set({
         name: name,
+        username: username,
         rating: rating,
         review: review,
         version: VERSION,
         status: "pending",
         uid: user.uid,
         provider: "github.com",
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        createdAt:
+          isUpdate && existing.createdAt
+            ? existing.createdAt
+            : firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       })
       .then(function () {
         if (submitStatus) {
-          submitStatus.textContent =
-            "Thanks — your review was sent and is pending approval. It will appear here once it is approved.";
+          submitStatus.textContent = isUpdate
+            ? "Thanks — your review was updated and is pending approval again. It will appear here once it is approved."
+            : "Thanks — your review was sent and is pending approval. It will appear here once it is approved.";
         }
         try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
-        if (form) {
-          form.reset();
-          if (form.elements.name && user.displayName) {
-            form.elements.name.value = cleanLine(user.displayName, 40);
-          }
-        }
+        /* Refresh the local copy from the server so createdAt and the
+           status note are exact for the next edit. The form keeps the
+           saved values, ready to edit again. */
+        loadOwnReview(user);
       })
       .catch(function () {
         if (submitStatus) {
@@ -611,7 +706,13 @@
       }
       if (submitBtn) submitBtn.textContent = "Submit review";
       setAuthStatus("");
+      /* One review per person: load theirs (if any) and prefill the
+         form, switching the button to "Update review". */
+      loadOwnReview(user);
     } else {
+      firebaseState.existing = null;
+      if (usernameInput) usernameInput.value = "";
+      showExistingNote();
       if (authSignedOut) authSignedOut.hidden = false;
       if (authSignedIn) authSignedIn.hidden = true;
       if (submitBtn) submitBtn.textContent = "Sign in to submit a review";
