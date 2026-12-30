@@ -822,12 +822,6 @@ code { font-family: var(--mono); }
   color: var(--cg-accent-bright); font: inherit; font-size: 9px; font-weight: 700; cursor: pointer;
 }
 .cg-mini-btn:hover { border-color: var(--cg-accent-bright); background: var(--cg-card-hi); }
-.cg-donut-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 10px;
-  border-radius: 8px; border: 1px dashed var(--cg-border); background: color-mix(in srgb, var(--cg-accent) 10%, var(--cg-card));
-}
-.cg-donut-row strong { display: block; color: var(--cg-text); font-size: 10.5px; }
-.cg-donut-row span { display: block; margin-top: 2px; color: var(--cg-dim); font-size: 9px; line-height: 1.35; }
 .cg-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .cg-modal-foot small { color: var(--cg-dim); font-family: var(--mono); font-size: 8.5px; }
 .cg-toast {
@@ -1243,7 +1237,6 @@ code { font-family: var(--mono); }
   .cg-theme-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .cg-full-themes { grid-template-columns: 1fr; }
   .cg-full-theme { padding: 7px; }
-  .cg-donut-row { flex-direction: column; align-items: flex-start; }
   .gui-stage-note { font-size: 0.74rem; }
   .footer-brand p { max-width: none; }
   .mod-card { padding: 20px 18px 16px; }
