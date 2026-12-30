@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Updates — Crimson Client</title>
-  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.0.0, 4.8.0, 4.7.1, 4.7.0 and 4.6.3, the latest versions list, and the archive of older builds.">
+  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.0.1, 5.0.0, 4.8.0, 4.7.1 and 4.7.0, the latest versions list, and the archive of older builds.">
   <meta name="theme-color" content="#0b0606">
   <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,7 +87,7 @@
         </div>
         <a class="btn btn-primary btn-sm nav-download" href="index.html#downloads">
           <svg aria-hidden="true"><use href="#i-download"/></svg>
-          Download <span>5.0.0</span>
+          Download <span>5.0.1</span>
         </a>
       </nav>
     </div>
@@ -105,8 +105,22 @@
         <div class="updates-list">
           <article class="update-card is-latest">
             <div class="update-card-head">
-              <h2 id="u-5-0-0">Crimson 5.0.0</h2>
+              <h2 id="u-5-0-1">Crimson 5.0.1</h2>
               <span class="update-tag">Latest</span>
+              <span class="update-date">Dec 30, 2026</span>
+            </div>
+            <ul class="update-points">
+              <li>The built-in Donut preset is removed — the one-click setup that turned on Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool and Fake Scoreboard together is gone, and every one of those modules is still there, unchanged</li>
+              <li>GUI sounds are a setting now, not part of Creamy Keys — the creamy key sounds you hear while a menu is open live in Settings, in the GUI tab, as their own GUI Sounds toggle, and they work whether or not Creamy Keys is on</li>
+              <li>Creamy Keys keeps its in-game key press sounds; its old In menus option is gone, because menu sounds are the new setting instead</li>
+              <li>One heads-up: if you used that In menus option, menu sounds stay off after this update until you turn GUI Sounds on — the old option does not carry over</li>
+              <li>Builds for Minecraft 26.4 and 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11, through injector 2.2.88 — except 26.1.2, which is a standalone Fabric jar only and is not in the injector</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-5-0-0">Crimson 5.0.0</h2>
               <span class="update-date">Dec 29, 2026</span>
             </div>
             <ul class="update-points">
@@ -162,27 +176,17 @@
             </ul>
           </article>
 
-          <article class="update-card">
-            <div class="update-card-head">
-              <h2 id="u-4-6-3">Crimson 4.6.3</h2>
-              <span class="update-date">Dec 27, 2026</span>
-            </div>
-            <ul class="update-points">
-              <li>The mouse is yours again while the game is focused — the virtual pointer only takes over when you alt-tab away</li>
-              <li>AutoMiner staircase headroom — it stops bumping its head when it climbs back up</li>
-              <li>Faster ore camera</li>
-              <li>Human Pauses now default to off</li>
-              <li>Fake Scoreboard&rsquo;s balance follows whichever theme you run</li>
-              <li>AutoTool works alongside both bots</li>
-              <li>Ghost-block recovery — when the client and the server disagree about a block, the miner sorts it out instead of getting stuck on it</li>
-            </ul>
-          </article>
         </div>
 
         <section class="versions-block" aria-labelledby="versionsTitle">
           <h2 id="versionsTitle">Latest versions</h2>
           <p class="versions-note">The five newest Crimson builds. Downloads for each one live on its GitHub release page.</p>
           <ul class="versions-list">
+            <li>
+              <span class="version-num">5.0.1</span>
+              <span class="version-date">Dec 30, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v5.0.1" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
             <li>
               <span class="version-num">5.0.0</span>
               <span class="version-date">Dec 29, 2026</span>
@@ -203,18 +207,25 @@
               <span class="version-date">Dec 27, 2026</span>
               <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.7.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
             </li>
-            <li>
-              <span class="version-num">4.6.3</span>
-              <span class="version-date">Dec 27, 2026</span>
-              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.6.3" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-            </li>
           </ul>
         </section>
 
         <section class="versions-block" aria-labelledby="archiveTitle">
           <h2 id="archiveTitle">Archived versions</h2>
-          <p class="versions-note">Every Crimson build before 4.6.3, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
+          <p class="versions-note">Every Crimson build before 4.7.0, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
           <ul class="archive-list">
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.6.3</span><span class="version-date">Dec 27, 2026</span></div>
+              <ul class="update-points archive-points">
+                <li>The mouse is yours again while the game is focused — the virtual pointer only takes over when you alt-tab away</li>
+                <li>AutoMiner staircase headroom — it stops bumping its head when it climbs back up</li>
+                <li>Faster ore camera</li>
+                <li>Human Pauses now default to off</li>
+                <li>Fake Scoreboard&rsquo;s balance follows whichever theme you run</li>
+                <li>AutoTool works alongside both bots</li>
+                <li>Ghost-block recovery — when the client and the server disagree about a block, the miner sorts it out instead of getting stuck on it</li>
+              </ul>
+            </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.6.2</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
@@ -481,7 +492,7 @@
             <span class="brand-sub">CLIENT</span>
           </span>
         </a>
-        <p>A dark-red Fabric utility client forged for the Nether. Version 5.0.0, plus the universal 2.2.87 injector.</p>
+        <p>A dark-red Fabric utility client forged for the Nether. Version 5.0.1, plus the universal 2.2.88 injector.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="index.html#features">Features</a>
