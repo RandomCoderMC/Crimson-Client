@@ -82,7 +82,8 @@
     siteSearchResults: $("#siteSearchResults"),
     siteSearchStatus: $("#siteSearchStatus"),
     moduleDetail: $("#moduleDetail"),
-    moduleDetailContent: $("#moduleDetailContent")
+    moduleDetailContent: $("#moduleDetailContent"),
+    autobuilderDownload: $("#autobuilderDownload")
   };
 
   /* ------------------------------------------------------------------------
@@ -1174,6 +1175,7 @@
   function openModuleDetail(id, trigger) {
     const mod = BY_ID.get(id);
     if (!mod || !el.moduleDetail || !el.moduleDetailContent) return;
+    closeAutobuilderDownload();
     moduleDetailReturnFocus = trigger || document.activeElement;
     const controls = state.controls[id] || mod.controls || [];
     const settings = controls.length ? controls.map((ctrl) => {
@@ -1237,6 +1239,50 @@
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeModuleDetail(); return; }
       if (e.key !== "Tab") return;
       const focusables = $$("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])", el.moduleDetail)
+        .filter((node) => !node.disabled && node.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }, true);
+  }
+
+  /* ------------------------------------------------------------------------
+     AutoBuilder standalone download menu (overlay opened from the
+     Downloads grid card; same dialog pattern as the module detail modal)
+     ------------------------------------------------------------------------ */
+  let autobuilderDownloadReturnFocus = null;
+  function openAutobuilderDownload(trigger) {
+    if (!el.autobuilderDownload) return;
+    closeModuleDetail();
+    autobuilderDownloadReturnFocus = trigger || document.activeElement;
+    el.autobuilderDownload.hidden = false;
+    document.body.classList.add("module-detail-open");
+    const closeBtn = el.autobuilderDownload.querySelector(".module-detail-close");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeAutobuilderDownload() {
+    if (!el.autobuilderDownload || el.autobuilderDownload.hidden) return;
+    el.autobuilderDownload.hidden = true;
+    document.body.classList.remove("module-detail-open");
+    if (autobuilderDownloadReturnFocus && document.contains(autobuilderDownloadReturnFocus) && autobuilderDownloadReturnFocus.offsetParent !== null) {
+      autobuilderDownloadReturnFocus.focus({ preventScroll: true });
+    }
+    autobuilderDownloadReturnFocus = null;
+  }
+  function initAutobuilderDownload() {
+    if (!el.autobuilderDownload) return;
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-autobuilder-download]");
+      if (trigger) { openAutobuilderDownload(trigger); return; }
+      if (e.target.closest("[data-autobuilder-download-close]")) { closeAutobuilderDownload(); return; }
+      if (e.target === el.autobuilderDownload) closeAutobuilderDownload();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (el.autobuilderDownload.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeAutobuilderDownload(); return; }
+      if (e.key !== "Tab") return;
+      const focusables = $$("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])", el.autobuilderDownload)
         .filter((node) => !node.disabled && node.offsetParent !== null);
       if (!focusables.length) return;
       const first = focusables[0], last = focusables[focusables.length - 1];
@@ -1605,6 +1651,7 @@
       const commandK = e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey);
       if ((!slash && !commandK) || (typing && !commandK)) return;
       if (el.moduleDetail && !el.moduleDetail.hidden) return;
+      if (el.autobuilderDownload && !el.autobuilderDownload.hidden) return;
       e.preventDefault();
       if (window.innerWidth <= 880 && el.nav && !el.nav.classList.contains("is-open")) {
         el.nav.classList.add("is-open");
@@ -1804,4 +1851,5 @@
   initSiteSearch();
   initPreview();
   initModuleDetails();
+  initAutobuilderDownload();
 })();
