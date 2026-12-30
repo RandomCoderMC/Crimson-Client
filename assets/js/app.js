@@ -28,10 +28,6 @@
      in the client config from there). */
   const INITIAL_ENABLED = [];
   const INITIAL_FAVS = [];
-  /* The client's built-in Donut preset (ModuleManager.DONUT_PRESET):
-     Prime Chunk Finder, Player ESP + Bypass, StorageESP, Xray,
-     AutoTool, FakeScoreboard — everything else off. */
-  const DONUT_PRESET = ["primechunkfinder", "playeresp", "storageesp", "xray", "autotool", "fakescoreboard"];
   /* Donut tab contains only these nine modules, nothing else. */
   const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions"];
   const isDonutModule = (m) => DONUT_MODULES.includes(m.id);
@@ -261,7 +257,6 @@
     if (target.dataset.modalTab) return `[data-modal-tab="${target.dataset.modalTab}"]`;
     if (target.dataset.profileSave !== undefined) return `[data-profile-save="${target.dataset.profileSave}"]`;
     if (target.dataset.profileLoad !== undefined) return `[data-profile-load="${target.dataset.profileLoad}"]`;
-    if (target.dataset.donutLoad !== undefined) return "[data-donut-load]";
     if (target.dataset.themeId) return `[data-theme-id="${target.dataset.themeId}"]`;
     if (target.dataset.drawerAction) return `[data-drawer-action="${target.dataset.drawerAction}"]`;
     if (target.dataset.controlToggle !== undefined) return `[data-control-toggle="${target.dataset.controlToggle}"]`;
@@ -282,7 +277,7 @@
       const isActive = t.id === state.activeTab;
       const count = t.id === "scripting" ? "JS" : String(tabCount(t));
       return `<button class="cg-tab${isActive ? " is-active" : ""}" type="button" data-tab="${t.id}" aria-current="${isActive ? "page" : "false"}">${icon(t.icon)}<span class="cg-tab-label">${t.label}</span><span class="cg-tab-count">${count}</span></button>`;
-    }).join("") + `<div class="cg-sidebar-foot">v5.0.0 · ${THEME_TOTAL} themes</div>`;
+    }).join("") + `<div class="cg-sidebar-foot">v5.0.1 · ${THEME_TOTAL} themes</div>`;
     if (restore) {
       const btn = el.tabs.querySelector(restore);
       if (btn) btn.focus({ preventScroll: true });
@@ -651,10 +646,8 @@
      ------------------------------------------------------------------------ */
   function popoverHtml() {
     const theme = THEME_BY_ID.get(state.theme) || THEMES[0];
-    let profileVal = "4 + Donut";
-    if (state.loadedProfile === "donut") {
-      profileVal = "Donut preset";
-    } else if (state.loadedProfile && /^p\d$/.test(state.loadedProfile)) {
+    let profileVal = "4 slots";
+    if (state.loadedProfile && /^p\d$/.test(state.loadedProfile)) {
       const slot = state.profiles[Number(state.loadedProfile.slice(1))];
       if (slot) profileVal = slot.name || `Profile ${Number(state.loadedProfile.slice(1)) + 1}`;
     }
@@ -705,7 +698,7 @@
     const title = tab === "appearance" ? "Appearance" : "Profiles";
     const sub = tab === "appearance"
       ? "Recolor the menu. Changes apply live to the preview."
-      : "Save and load enabled-module loadouts, or load the built-in Donut preset.";
+      : "Save and load enabled-module loadouts.";
     let body = "";
 
     if (tab === "appearance") {
@@ -735,14 +728,8 @@
           <button class="cg-mini-btn" type="button" data-profile-load="${i}" title="Load Profile ${i + 1}">Load</button>
         </div>`;
       }).join("");
-      const donutLoaded = state.loadedProfile === "donut" && setsEqual(new Set(DONUT_PRESET), state.enabled);
       body = `<p class="cg-section-label">Loadout profiles · 4 slots</p>
         ${rows}
-        <p class="cg-section-label" style="margin-top:14px">Built-in preset</p>
-        <div class="cg-donut-row">
-          <div><strong>Donut preset</strong><span>StorageESP · RespawnAnchorESP · Entity ESP · WorkbenchESP · AmethystRadar</span></div>
-          <button class="cg-mini-btn" type="button" data-donut-load>${donutLoaded ? "Reload" : "Load preset"}</button>
-        </div>
         <div class="cg-modal-foot"><small>Profiles store enabled modules for this preview</small></div>`;
     }
 
@@ -815,11 +802,6 @@
     }
     applyLoadout(slot.enabled, "p" + index);
     toast(`${slot.name || "Profile " + (index + 1)} loaded · ${state.enabled.size} module${state.enabled.size === 1 ? "" : "s"}`);
-  }
-
-  function loadDonut() {
-    applyLoadout(DONUT_PRESET, "donut");
-    toast(`Donut preset loaded · ${state.enabled.size} modules`);
   }
 
   /* ------------------------------------------------------------------------
@@ -1140,8 +1122,6 @@
         loadProfile(Number(loadBtn.dataset.profileLoad));
         return;
       }
-      const donutBtn = e.target.closest("[data-donut-load]");
-      if (donutBtn) loadDonut();
     });
 
     el.reset.addEventListener("click", () => resetPreview(false));

@@ -1,4 +1,4 @@
-/* Crimson Client 5.0.0 — module catalog data, taken from the client jar. */
+/* Crimson Client 5.0.1 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -477,11 +477,10 @@
       "name": "Creamy Keys",
       "cat": "Player",
       "icon": "keyboard",
-      "desc": "Every keystroke, oddly satisfying. Creamy Keys plays a creamy click on key presses with optional release sounds, menu support, volume and pitch variation controls, plus a deeper sound for big keys.",
-      "tags": ["Key press sounds", "Volume + pitch", "Menu support"],
+      "desc": "Every keystroke, oddly satisfying. Creamy Keys plays a creamy click on key presses with optional release sounds, volume and pitch variation controls, plus a deeper sound for big keys. Menu key sounds are separate now — they are the GUI Sounds toggle in Settings.",
+      "tags": ["Key press sounds", "Volume + pitch", "Release sounds"],
       "controls": [
         { "type": "toggle", "label": "Release sounds", "value": true },
-        { "type": "toggle", "label": "In menus", "value": false },
         { "type": "slider", "label": "Volume", "min": 0, "max": 100, "step": 1, "value": 70, "suffix": "%" },
         { "type": "slider", "label": "Pitch variation", "min": 0, "max": 20, "step": 1, "value": 6, "suffix": "" }
       ]
