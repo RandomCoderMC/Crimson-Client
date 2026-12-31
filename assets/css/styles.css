@@ -744,10 +744,12 @@ code { font-family: var(--mono); }
 .cg-foot-spacer { flex: 1; }
 .cg-foot-key { white-space: nowrap; }
 .cg-foot-key kbd { padding: 2px 5px; border-radius: 4px; font-size: 9px; border-color: var(--cg-border); background: var(--cg-card); color: var(--cg-text); }
-/* Winter snowman mascot: in the client (ThemeDecor) it floats over
-   the panel's bottom-right corner as a 50x60 overlay with a gentle
-   bob, a hover lift, and a snowball pop on click. Shown only while
-   the Winter theme is applied; sits below the scrim/drawer/modal. */
+/* Theme mascots: in the client (ThemeDecor) the full themes float
+   a mascot over the panel's bottom-right corner as a 50x60 overlay
+   with a gentle bob, a hover lift, and a pop on click — a snowball
+   for the Winter snowman, an egg for the Chicken / Brown Chicken
+   hens (with an "eggs: N" tally beside the hen). Shown only while
+   a mascot theme is applied; sits below the scrim/drawer/modal. */
 .cg-mascot {
   position: absolute; right: 12px; bottom: 8px; z-index: 4; width: 50px; height: 60px;
   cursor: pointer; transition: transform 0.18s ease;
@@ -764,6 +766,22 @@ code { font-family: var(--mono); }
   position: absolute; left: 50%; top: 0; width: 13px; height: 13px; margin-left: -6.5px;
   border-radius: 50%; background: #fff; box-shadow: inset -3px -3px 0 #BAE6FD;
   opacity: 0; pointer-events: none;
+}
+/* Chicken themes pop an egg instead of a snowball: egg-shaped,
+   cream shell (#FFFDF4) with the yolk (#F4B942) low in the shell,
+   matching the client's ThemeDecor egg. */
+.cg-mascot[data-mascot-pop="egg"] .cg-mascot-pop {
+  height: 17px; top: -2px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 64%, #F4B942 0 23%, #FFFDF4 30%);
+  box-shadow: none;
+}
+/* "eggs: N" tally the client draws left of the hen mascot once it
+   has been clicked; hidden until the first egg. */
+.cg-mascot-eggs {
+  position: absolute; right: calc(100% + 8px); bottom: 6px; white-space: nowrap;
+  color: var(--cg-dim); font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.02em;
+  pointer-events: none;
 }
 .cg-mascot.is-popping .cg-mascot-pop { animation: cgMascotPop 0.9s ease-out; }
 @keyframes cgMascotPop {
