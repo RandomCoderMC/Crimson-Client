@@ -175,6 +175,62 @@
       + `</svg>`;
   }
 
+  /* Chicken / Brown Chicken mascots, redrawn as inline SVG from
+     the client's ThemeDecor chicken (same 50x60 box): tail feathers
+     behind a round body, a wing ellipse, head with a three-lobe red
+     comb, an orange beak triangle (#F4B942), a red wattle, orange
+     legs and feet, a dark eye (#2B1A0E) and a pink cheek. Chicken
+     stays white/cream — body #FFFFFF, wing #FDF3D8, tail #F1E3C2,
+     comb #E63946, legs #F59E0B. Brown Chicken is the reddish-brown
+     hen — body #B45A32, wing #6E3418, tail #7A3B1E, comb #D92B2B,
+     legs #F08A24, plus an orange eye ring (#F08A24) the white
+     chicken does not have. Behaviour matches the snowman's (same
+     corner, bob and hover lift) except the click pop: chicken
+     themes pop an egg instead of a snowball and count the clicks
+     ("eggs: N" left of the mascot), as the client does. */
+  function chickenSvg(brown, cls) {
+    const body = brown ? "#B45A32" : "#FFFFFF";
+    const wing = brown ? "#6E3418" : "#FDF3D8";
+    const tail = brown ? "#7A3B1E" : "#F1E3C2";
+    const comb = brown ? "#D92B2B" : "#E63946";
+    const legs = brown ? "#F08A24" : "#F59E0B";
+    return `<svg class="${cls}" viewBox="0 0 50 60" aria-hidden="true" focusable="false">`
+      + `<ellipse cx="8" cy="20" rx="7" ry="12" fill="${tail}"/>`
+      + `<ellipse cx="12" cy="15" rx="6" ry="10" fill="${tail}"/>`
+      + `<g stroke="${legs}" stroke-linecap="round"><path d="M14 50 L12 56" stroke-width="3"/><path d="M30 50 L32 56" stroke-width="3"/><path d="M6 57 L18 57" stroke-width="2"/><path d="M26 57 L38 57" stroke-width="2"/></g>`
+      + `<ellipse cx="22" cy="37" rx="16" ry="15" fill="${body}"/>`
+      + `<ellipse cx="18" cy="37" rx="10" ry="10" fill="${wing}"/>`
+      + `<circle cx="34" cy="20" r="10" fill="${body}"/>`
+      + `<circle cx="29" cy="9" r="5" fill="${comb}"/><circle cx="34" cy="6" r="6" fill="${comb}"/><circle cx="39" cy="9" r="5" fill="${comb}"/>`
+      + `<path d="M42 18 L50 21 L42 24 Z" fill="#F4B942"/>`
+      + `<ellipse cx="39" cy="30" rx="3" ry="5" fill="${comb}"/>`
+      + (brown ? `<circle cx="36" cy="18" r="3" fill="#F08A24"/>` : "")
+      + `<circle cx="36" cy="18" r="2" fill="#2B1A0E"/>`
+      + `<circle cx="31" cy="23" r="3" fill="#FDA4AF" opacity="0.75"/>`
+      + `</svg>`;
+  }
+
+  /* Mascot per full theme, mirroring ThemeDecor: Winter gets the
+     snowman, Chicken and Brown Chicken get their hen, and every
+     other theme gets none. applyTheme() below is the single choke
+     point that swaps and shows/hides the art. */
+  const MASCOT_THEMES = {
+    winter: { title: "Snowman", pop: "snowball", art: (cls) => snowmanSvg(cls) },
+    chicken: { title: "Chicken", pop: "egg", art: (cls) => chickenSvg(false, cls) },
+    brown_chicken: { title: "Brown Chicken", pop: "egg", art: (cls) => chickenSvg(true, cls) }
+  };
+  let mascotEggs = 0;
+
+  function syncMascotEggs() {
+    if (!el.mascot) return;
+    const label = $(".cg-mascot-eggs", el.mascot);
+    if (!label) return;
+    const mascot = MASCOT_THEMES[state.theme];
+    const show = mascotEggs > 0 && !!mascot && mascot.pop === "egg";
+    label.hidden = !show;
+    if (show) label.textContent = "eggs: " + mascotEggs;
+  }
+
   function applyTheme(id) {
     const theme = THEME_BY_ID.get(id);
     if (!theme) return;
@@ -183,9 +239,23 @@
       el.window.style.setProperty(cssVarName(key), value);
     });
     el.stage.dataset.theme = id;
-    /* The client's Winter theme floats its snowman mascot in the
-       menu's bottom-right corner; show the mock's only under Winter. */
-    if (el.mascot) el.mascot.hidden = id !== "winter";
+    /* The client's full themes float a mascot in the menu's
+       bottom-right corner (snowman under Winter, a hen under the
+       chicken themes); swap the mock's art to match the applied
+       theme and hide it for every other theme. */
+    if (el.mascot) {
+      const mascot = MASCOT_THEMES[id] || null;
+      el.mascot.hidden = !mascot;
+      if (mascot && el.mascot.dataset.theme !== id) {
+        el.mascot.dataset.theme = id;
+        el.mascot.dataset.mascotPop = mascot.pop;
+        el.mascot.title = mascot.title;
+        el.mascot.innerHTML = mascot.art("cg-mascot-art")
+          + `<span class="cg-mascot-pop" aria-hidden="true"></span>`
+          + `<span class="cg-mascot-eggs" aria-hidden="true" hidden></span>`;
+      }
+      syncMascotEggs();
+    }
     if (el.modalCard) {
       $$("[data-theme-id]", el.modalCard).forEach((btn) => {
         const active = btn.dataset.themeId === id;
@@ -738,7 +808,8 @@
       const accentHtml = THEMES.filter((t) => t.type === "accent").map((t) => swatchHtml(t, "cg-theme-swatch", `${t.name} accent theme`, state.theme === t.id, t.name)).join("");
       const fullHtml = THEMES.filter((t) => t.type === "full").map((t) => {
         const activeTheme = state.theme === t.id;
-        const mascotHtml = t.id === "winter" ? `<span class="cg-full-theme-mascot">${snowmanSvg("cg-mini-snowman")}</span>` : "";
+        const cardMascot = MASCOT_THEMES[t.id];
+        const mascotHtml = cardMascot ? `<span class="cg-full-theme-mascot">${cardMascot.art("cg-mini-mascot")}</span>` : "";
         return `<button class="cg-full-theme${activeTheme ? " is-active" : ""}" type="button" data-theme-id="${esc(t.id)}" aria-pressed="${activeTheme}" title="${esc(t.name)} — ${esc(t.note)}"><span class="cg-full-theme-swatch" style="background:linear-gradient(135deg, ${esc(t.accent)}, ${esc(t.bright)})"></span><span><strong>${esc(t.name)}</strong><span>${esc(t.note)}</span></span>${mascotHtml}</button>`;
       }).join("");
       body = `<p class="cg-section-label">Accent themes · ${ACCENTS.length}</p>
@@ -849,6 +920,7 @@
     el.modal.hidden = true;
     el.stage.dataset.size = "compact";
     el.scripting.innerHTML = "";
+    mascotEggs = 0;
     applyTheme("crimson");
     renderMenu({ grid: { resetScroll: true } });
     el.grid.scrollTop = 0;
@@ -1161,16 +1233,23 @@
     el.reset.addEventListener("click", () => resetPreview(false));
 
     if (el.mascot) {
-      el.mascot.innerHTML = snowmanSvg("cg-mascot-art") + `<span class="cg-mascot-pop" aria-hidden="true"></span>`;
-      el.mascot.title = "Snowman";
-      /* Client behaviour: clicking the mascot pops a snowball that
-         rises and fades above it. */
+      /* The mascot's art, title and visibility are owned by
+         applyTheme(); these listeners sit on the container itself,
+         so they survive the art swaps. Client behaviour: clicking
+         the mascot pops a snowball (Winter) or an egg (chicken
+         themes) that rises and fades above it, and chicken clicks
+         count up the egg tally shown beside the mascot. */
       el.mascot.addEventListener("click", (e) => {
         e.stopPropagation();
         if (prefersReducedMotion()) return;
         el.mascot.classList.remove("is-popping");
         void el.mascot.offsetWidth;
         el.mascot.classList.add("is-popping");
+        const mascot = MASCOT_THEMES[state.theme];
+        if (mascot && mascot.pop === "egg") {
+          mascotEggs += 1;
+          syncMascotEggs();
+        }
       });
       el.mascot.addEventListener("animationend", (e) => {
         if (e.animationName === "cgMascotPop") el.mascot.classList.remove("is-popping");
