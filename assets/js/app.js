@@ -63,6 +63,7 @@
     modal: $("#cgModal"),
     modalCard: $("#cgModalCard"),
     toast: $("#cgToast"),
+    mascot: $("#cgMascot"),
     reset: $("#cgReset"),
     catalogSearch: $("#moduleSearch"),
     catalogClear: $("#moduleSearchClear"),
@@ -145,6 +146,35 @@
     if (CSS_VAR_ALIASES[key]) return CSS_VAR_ALIASES[key];
     return "--cg-" + key.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
   }
+
+  /* Winter snowman mascot, redrawn as inline SVG from the client's
+     ThemeDecor snowman: three stacked snowballs, brown stick arms,
+     ice-blue cap (#38BDF8) with a darker brim (#0284C7) and white
+     pompom, dark eyes and buttons (#16324A), orange carrot nose,
+     pink cheeks, blue scarf. In the client it floats over the menu
+     panel's bottom-right corner (50x60 box, gentle bob, click pops
+     a snowball); the mock mirrors that, and the Winter full-theme
+     card carries a miniature of the same art. */
+  function snowmanSvg(cls) {
+    return `<svg class="${cls}" viewBox="0 0 50 60" aria-hidden="true" focusable="false">`
+      + `<g stroke="#7A4A21" stroke-linecap="round"><path d="M15 33 L3 25" stroke-width="2.6"/><path d="M8.5 27.5 L3.5 20.5" stroke-width="1.8"/><path d="M35 33 L47 24" stroke-width="2.6"/><path d="M41.5 26.5 L46.5 19.5" stroke-width="1.8"/></g>`
+      + `<ellipse cx="25" cy="49" rx="16" ry="10.5" fill="#FFFFFF"/>`
+      + `<circle cx="25" cy="34" r="12" fill="#FFFFFF"/>`
+      + `<circle cx="25" cy="16" r="10" fill="#FFFFFF"/>`
+      + `<ellipse cx="25" cy="9" rx="9.5" ry="4.6" fill="#38BDF8"/>`
+      + `<rect x="13.5" y="10.5" width="23" height="3.6" rx="1.8" fill="#0284C7"/>`
+      + `<circle cx="25" cy="3.4" r="3.4" fill="#FFFFFF"/>`
+      + `<circle cx="21.3" cy="15" r="1.6" fill="#16324A"/><circle cx="28.7" cy="15" r="1.6" fill="#16324A"/>`
+      + `<path d="M25 16 L34 17.8 L25 19.6 Z" fill="#F97316"/>`
+      + `<circle cx="16.8" cy="19.5" r="2.7" fill="#FDA4AF" opacity="0.8"/><circle cx="33.2" cy="19.5" r="2.7" fill="#FDA4AF" opacity="0.8"/>`
+      + `<rect x="14.5" y="23.5" width="21" height="5.4" rx="2.7" fill="#0284C7"/>`
+      + `<rect x="28.5" y="27.5" width="6.4" height="9.5" rx="2" fill="#0369A1"/>`
+      + `<path d="M28.9 34.3 L34.5 34.3" stroke="#7DD3FC" stroke-width="1.2"/>`
+      + `<circle cx="25" cy="33" r="1.7" fill="#16324A"/><circle cx="25" cy="40.5" r="1.7" fill="#16324A"/>`
+      + `<circle cx="25" cy="45.5" r="1.7" fill="#16324A"/><circle cx="25" cy="53" r="1.7" fill="#16324A"/>`
+      + `</svg>`;
+  }
+
   function applyTheme(id) {
     const theme = THEME_BY_ID.get(id);
     if (!theme) return;
@@ -153,6 +183,9 @@
       el.window.style.setProperty(cssVarName(key), value);
     });
     el.stage.dataset.theme = id;
+    /* The client's Winter theme floats its snowman mascot in the
+       menu's bottom-right corner; show the mock's only under Winter. */
+    if (el.mascot) el.mascot.hidden = id !== "winter";
     if (el.modalCard) {
       $$("[data-theme-id]", el.modalCard).forEach((btn) => {
         const active = btn.dataset.themeId === id;
@@ -705,7 +738,8 @@
       const accentHtml = THEMES.filter((t) => t.type === "accent").map((t) => swatchHtml(t, "cg-theme-swatch", `${t.name} accent theme`, state.theme === t.id, t.name)).join("");
       const fullHtml = THEMES.filter((t) => t.type === "full").map((t) => {
         const activeTheme = state.theme === t.id;
-        return `<button class="cg-full-theme${activeTheme ? " is-active" : ""}" type="button" data-theme-id="${esc(t.id)}" aria-pressed="${activeTheme}" title="${esc(t.name)} — ${esc(t.note)}"><span class="cg-full-theme-swatch" style="background:linear-gradient(135deg, ${esc(t.accent)}, ${esc(t.bright)})"></span><span><strong>${esc(t.name)}</strong><span>${esc(t.note)}</span></span></button>`;
+        const mascotHtml = t.id === "winter" ? `<span class="cg-full-theme-mascot">${snowmanSvg("cg-mini-snowman")}</span>` : "";
+        return `<button class="cg-full-theme${activeTheme ? " is-active" : ""}" type="button" data-theme-id="${esc(t.id)}" aria-pressed="${activeTheme}" title="${esc(t.name)} — ${esc(t.note)}"><span class="cg-full-theme-swatch" style="background:linear-gradient(135deg, ${esc(t.accent)}, ${esc(t.bright)})"></span><span><strong>${esc(t.name)}</strong><span>${esc(t.note)}</span></span>${mascotHtml}</button>`;
       }).join("");
       body = `<p class="cg-section-label">Accent themes · ${ACCENTS.length}</p>
         <div class="cg-theme-grid">${accentHtml}</div>
@@ -1125,6 +1159,23 @@
     });
 
     el.reset.addEventListener("click", () => resetPreview(false));
+
+    if (el.mascot) {
+      el.mascot.innerHTML = snowmanSvg("cg-mascot-art") + `<span class="cg-mascot-pop" aria-hidden="true"></span>`;
+      el.mascot.title = "Snowman";
+      /* Client behaviour: clicking the mascot pops a snowball that
+         rises and fades above it. */
+      el.mascot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (prefersReducedMotion()) return;
+        el.mascot.classList.remove("is-popping");
+        void el.mascot.offsetWidth;
+        el.mascot.classList.add("is-popping");
+      });
+      el.mascot.addEventListener("animationend", (e) => {
+        if (e.animationName === "cgMascotPop") el.mascot.classList.remove("is-popping");
+      });
+    }
 
     document.addEventListener("click", (e) => {
       if (el.popover.hidden) return;
