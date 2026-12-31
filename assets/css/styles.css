@@ -744,6 +744,33 @@ code { font-family: var(--mono); }
 .cg-foot-spacer { flex: 1; }
 .cg-foot-key { white-space: nowrap; }
 .cg-foot-key kbd { padding: 2px 5px; border-radius: 4px; font-size: 9px; border-color: var(--cg-border); background: var(--cg-card); color: var(--cg-text); }
+/* Winter snowman mascot: in the client (ThemeDecor) it floats over
+   the panel's bottom-right corner as a 50x60 overlay with a gentle
+   bob, a hover lift, and a snowball pop on click. Shown only while
+   the Winter theme is applied; sits below the scrim/drawer/modal. */
+.cg-mascot {
+  position: absolute; right: 12px; bottom: 8px; z-index: 4; width: 50px; height: 60px;
+  cursor: pointer; transition: transform 0.18s ease;
+}
+.cg-mascot[hidden] { display: none; }
+.cg-mascot:hover { transform: translateY(-3px); }
+.cg-mascot-art {
+  display: block; width: 100%; height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  animation: cgMascotBob 2.86s ease-in-out infinite;
+}
+@keyframes cgMascotBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.cg-mascot-pop {
+  position: absolute; left: 50%; top: 0; width: 13px; height: 13px; margin-left: -6.5px;
+  border-radius: 50%; background: #fff; box-shadow: inset -3px -3px 0 #BAE6FD;
+  opacity: 0; pointer-events: none;
+}
+.cg-mascot.is-popping .cg-mascot-pop { animation: cgMascotPop 0.9s ease-out; }
+@keyframes cgMascotPop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.4); }
+  35% { opacity: 1; transform: translateY(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(1.1); }
+}
 .cg-popover {
   position: absolute; top: 54px; right: 12px; z-index: 20; width: 208px; padding: 5px; border-radius: 9px;
   background: var(--cg-panel); border: 1px solid color-mix(in srgb, var(--cg-border) 55%, var(--cg-accent-bright) 45%);
@@ -803,8 +830,10 @@ code { font-family: var(--mono); }
 .cg-full-theme.is-active { border-color: var(--cg-accent-bright); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cg-accent) 30%, transparent); }
 .cg-full-theme-swatch { width: 26px; height: 26px; border-radius: 7px; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
 .cg-full-theme strong { display: block; font-size: 10px; font-weight: 800; line-height: 1.2; }
-.cg-full-theme > span:last-child { min-width: 0; }
-.cg-full-theme > span:last-child > span { display: block; margin-top: 2px; color: var(--cg-dim); font-size: 8.5px; line-height: 1.2; }
+.cg-full-theme > span:nth-child(2) { min-width: 0; }
+.cg-full-theme > span:nth-child(2) > span { display: block; margin-top: 2px; color: var(--cg-dim); font-size: 8.5px; line-height: 1.2; }
+.cg-full-theme-mascot { flex: none; margin-left: auto; display: grid; place-items: center; }
+.cg-full-theme-mascot svg { display: block; width: 20px; height: 24px; }
 .cg-profile-row {
   display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding: 7px 8px; border-radius: 7px;
   border: 1px solid var(--cg-border); background: var(--cg-card);
