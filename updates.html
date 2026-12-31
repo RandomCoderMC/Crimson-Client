@@ -110,11 +110,14 @@
               <span class="update-date">Dec 30, 2026</span>
             </div>
             <ul class="update-points">
-              <li>The built-in Donut preset is removed — the one-click setup that turned on Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool and Fake Scoreboard together is gone, and every one of those modules is still there, unchanged</li>
-              <li>GUI sounds are a setting now, not part of Creamy Keys — the creamy key sounds you hear while a menu is open live in Settings, in the GUI tab, as their own GUI Sounds toggle, and they work whether or not Creamy Keys is on</li>
-              <li>Creamy Keys keeps its in-game key press sounds; its old In menus option is gone, because menu sounds are the new setting instead</li>
-              <li>One heads-up: if you used that In menus option, menu sounds stay off after this update until you turn GUI Sounds on — the old option does not carry over</li>
-              <li>Builds for Minecraft 26.4 and 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11, through injector 2.2.88 — except 26.1.2, which is a standalone Fabric jar only and is not in the injector</li>
+              <li>Removed the built-in Donut preset; every module it enabled stays, unchanged</li>
+              <li>The preset enabled: Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool, Fake Scoreboard</li>
+              <li>GUI Sounds is now its own toggle in Settings, GUI tab — no longer part of Creamy Keys</li>
+              <li>Menu key sounds work whether or not Creamy Keys is enabled</li>
+              <li>Creamy Keys keeps its in-game key sounds; its In menus option is removed</li>
+              <li>Old In menus setting does not carry over — turn GUI Sounds on to restore menu sounds</li>
+              <li>Builds for 26.4, 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11; injector 2.2.88</li>
+              <li>26.1.2 is a standalone Fabric jar only — not in the injector</li>
             </ul>
           </article>
 
@@ -124,13 +127,18 @@
               <span class="update-date">Dec 29, 2026</span>
             </div>
             <ul class="update-points">
-              <li>New AutoBuilder module (experimental) — builds structures from schematics the Corz way: it walks into real range of each block and places through the normal interaction path, with the same careful placement order, pacing and repair behaviour — no reach tricks, no packet tricks</li>
-              <li>AutoBuilder is also released on its own as a standalone mod download, separate from the full client</li>
-              <li>Liquid glass is now real refraction on 26.2, 26.3, 26.4 and 26.1.2 — the world behind each panel actually bends</li>
-              <li>1.21.11 keeps the film look — that version&rsquo;s API cannot do the backdrop capture the effect needs</li>
-              <li>Performance mode overhauled — no backdrop capture or refraction while it is on (panels are flat film), the inner glow ring is skipped, profiler sampling is fully off, and the Meteor Shower live-meteor cap is halved, on top of the blur, animation and particle savings it already had</li>
-              <li>Mochi theme removed — its pink lives on as the Sakura accent in the default accents</li>
-              <li>Builds for Minecraft 26.4 and 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11, through injector 2.2.87 — except 26.1.2, which is a standalone Fabric jar only and is not in the injector</li>
+              <li>New AutoBuilder module (experimental) — builds structures from schematics</li>
+              <li>Corz-style placement order, pacing and repair behaviour</li>
+              <li>Walks into real range and places normally — no reach or packet tricks</li>
+              <li>AutoBuilder also released standalone, separate from the full client</li>
+              <li>Liquid glass is now real refraction on 26.2, 26.3, 26.4 and 26.1.2</li>
+              <li>1.21.11 keeps the film look — its API cannot do the backdrop capture</li>
+              <li>Performance mode: no backdrop capture or refraction — panels are flat film</li>
+              <li>Performance mode: inner glow ring skipped, profiler sampling fully off</li>
+              <li>Performance mode: Meteor Shower live-meteor cap halved</li>
+              <li>Mochi theme removed — its pink lives on as the Sakura accent</li>
+              <li>Builds for 26.4, 26.4.1, 26.3, 26.2, 26.1.2 and 1.21.11; injector 2.2.87</li>
+              <li>26.1.2 is a standalone Fabric jar only — not in the injector</li>
             </ul>
           </article>
 
@@ -141,11 +149,12 @@
             </div>
             <ul class="update-points">
               <li>Auto Base Finder reworked from the ground up — it no longer runs /rtp</li>
-              <li>It mines the block you are standing on, drops you into the 1&times;1 hole and digs straight down to Y=-50, all on AutoMiner logic</li>
-              <li>Once down, it chooses one direction and starts searching — and it does not turn back unless it actually finds a base</li>
-              <li>The old &ldquo;Not working&rdquo; badge is gone, because the module works now</li>
-              <li>AutoMiner and Auto Base Finder marked plainly, in the client and on this site: both bypass the DonutSMP anticheat, and both are more detectable by manual checks</li>
-              <li>Dec 29: a Minecraft 1.21.11 build of 4.8.0 was added to this release, along with injector 2.2.86, which can install it</li>
+              <li>Digs a 1&times;1 hole straight down to Y=-50, on AutoMiner logic</li>
+              <li>Picks one direction and never turns back unless it finds a base</li>
+              <li>The old &ldquo;Not working&rdquo; badge is removed</li>
+              <li>Marked in the client and on this site: both bypass the DonutSMP anticheat</li>
+              <li>AutoMiner and Auto Base Finder are more detectable by manual checks</li>
+              <li>Dec 29: a 1.21.11 build of 4.8.0 added, with injector 2.2.86</li>
             </ul>
           </article>
 
@@ -155,9 +164,10 @@
               <span class="update-date">Dec 27, 2026</span>
             </div>
             <ul class="update-points">
-              <li>New Donut preset — turns on Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool and Fake Scoreboard together in a single click</li>
-              <li>Xray is preset to the diamond and emerald picks — diamond ore, deepslate diamond ore, emerald ore and deepslate emerald ore — so the client is configured the moment the preset lands</li>
-              <li>Nothing else about the client changed in this one — it is the preset, shipped clean</li>
+              <li>New Donut preset — enables six modules in a single click</li>
+              <li>Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool, Fake Scoreboard</li>
+              <li>Xray preset to diamond and emerald ores — normal and deepslate</li>
+              <li>Nothing else changed in this release</li>
             </ul>
           </article>
 
@@ -167,12 +177,13 @@
               <span class="update-date">Dec 27, 2026</span>
             </div>
             <ul class="update-points">
-              <li>AutoMiner lava fix — when lava is in the way it reroutes around it first, and only backs off as a last resort, instead of walking into it</li>
-              <li>Liquid glass now covers every GUI surface, including the Xray and Storage ESP pickers, the config manager and the theme cards</li>
-              <li>Theme cards get a new selection look — an outline and highlight instead of the old red text</li>
+              <li>AutoMiner lava fix — reroutes around lava first, backs off only as a last resort</li>
+              <li>Liquid glass now covers every GUI surface</li>
+              <li>Including the Xray and Storage ESP pickers, config manager and theme cards</li>
+              <li>Theme cards get a new selection look — outline and highlight, not red text</li>
               <li>Camera and Render merged into the Finder tab</li>
               <li>Donut tab trimmed to only its nine DonutSMP modules</li>
-              <li>Donut Wheel returns — drawn with liquid glass and smooth wedges, on its default key V</li>
+              <li>Donut Wheel returns — liquid glass, smooth wedges, default key V</li>
             </ul>
           </article>
 
@@ -217,114 +228,128 @@
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.6.3</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>The mouse is yours again while the game is focused — the virtual pointer only takes over when you alt-tab away</li>
-                <li>AutoMiner staircase headroom — it stops bumping its head when it climbs back up</li>
+                <li>Your mouse is yours while focused — virtual pointer only when alt-tabbed</li>
+                <li>AutoMiner staircase headroom — no more head bumps climbing back up</li>
                 <li>Faster ore camera</li>
                 <li>Human Pauses now default to off</li>
-                <li>Fake Scoreboard&rsquo;s balance follows whichever theme you run</li>
+                <li>Fake Scoreboard&rsquo;s balance follows your theme</li>
                 <li>AutoTool works alongside both bots</li>
-                <li>Ghost-block recovery — when the client and the server disagree about a block, the miner sorts it out instead of getting stuck on it</li>
+                <li>Ghost-block recovery — the miner unsticks itself when client and server disagree</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.6.2</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Fixed the /rtp typing bug at the root — the finder was pausing itself with its own chat open, so it opened the chat box and never typed</li>
-                <li>Freecam now recognises Auto Base Finder as a driving bot, not just AutoMiner</li>
-                <li>The shared mining engine learned to break whatever block is actually in the way before going for its target</li>
-                <li>The engine collects dropped items after a vein before selling</li>
-                <li>GUI work runs on a virtual pointer — selling, mending and logging out all keep working while you are alt-tabbed</li>
+                <li>Fixed the /rtp typing bug at the root</li>
+                <li>Freecam recognises Auto Base Finder as a driving bot, not just AutoMiner</li>
+                <li>Mining engine breaks the block actually in the way before its target</li>
+                <li>Engine collects dropped items after a vein, before selling</li>
+                <li>Selling, mending and logging out work while alt-tabbed, via the virtual pointer</li>
                 <li>Base confirmation got more thorough</li>
-                <li>Auto Base Finder&rsquo;s On Reach setting defaults to Log Off from this version</li>
+                <li>Auto Base Finder&rsquo;s On Reach setting defaults to Log Off</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.6.1</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Storage ESP Bypass removed completely — module, card and drawer — while the normal Storage ESP stays</li>
-                <li>Auto Base Finder&rsquo;s search got smarter: instead of straight serpentine legs it follows a calculated path scored from Prime Chunk Finder&rsquo;s flagged chunks and fresh base clues, so it digs toward the most likely ground first</li>
-                <li>Mining pattern is decided by one thing only — whether you are carrying a drill: a drill in the inventory means 3&times;3, no drill means 2&times;1</li>
-                <li>The dig-down at the start was rebuilt — head straight down, crosshair verified on the floor block</li>
-                <li>/rtp is typed into chat character by character</li>
+                <li>Storage ESP Bypass removed completely — module, card and drawer</li>
+                <li>Normal Storage ESP stays</li>
+                <li>Auto Base Finder search follows a calculated path, not straight serpentine legs</li>
+                <li>Path scored from Prime Chunk Finder&rsquo;s flagged chunks and fresh base clues</li>
+                <li>Mining pattern by drill only: 3&times;3 with a drill in inventory, 2&times;1 without</li>
+                <li>Dig-down rebuilt — straight down, crosshair verified on the floor block</li>
+                <li>/rtp typed into chat character by character</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.6.0</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Auto Base Finder arrives — it /rtps until Prime Chunk Finder flags likely chunks nearby, digs straight down to Y=-55, then searches on AutoMiner&rsquo;s engine</li>
-                <li>A base is confirmed only when storage and building blocks show up together — four chests alone never count</li>
-                <li>It logs out the human way, through the pause menu, when it reaches a base</li>
-                <li>AutoMiner got a never-stop recovery pass: it staircases back up out of caves, returns to its original line after small detours, and keeps going instead of giving up</li>
+                <li>Auto Base Finder arrives — /rtps until Prime Chunk Finder flags likely chunks nearby</li>
+                <li>Then digs straight down to Y=-55 and searches on AutoMiner&rsquo;s engine</li>
+                <li>A base counts only when storage and building blocks show up together</li>
+                <li>Four chests alone never count</li>
+                <li>Logs out through the pause menu when it reaches a base</li>
+                <li>AutoMiner never-stop recovery: staircases back up out of caves</li>
+                <li>Returns to its original line after small detours, keeps going</li>
                 <li>AutoTool added</li>
                 <li>Mochi colours theme added</li>
-                <li>Fixed the Winter theme contrast regression that 4.5.0 introduced</li>
+                <li>Fixed the Winter theme contrast regression 4.5.0 introduced</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.5.0</span><span class="version-date">Dec 26, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>The Donut tab arrives, merging the old Finder and Info modules into one place</li>
+                <li>The Donut tab arrives, merging the old Finder and Info modules</li>
                 <li>The PvP modules move into the Player tab</li>
-                <li>AutoMiner gains a Backtrack slider — 0 to 40 blocks, with 20 as the default</li>
-                <li>Freecam and AutoMiner can finally run together without fighting over your input</li>
-                <li>Settings grow up: animations, a performance mode, GUI sounds with a volume slider, HUD scale and GUI opacity all land here</li>
-                <li>A Winter contrast pass based on the Frost reference rounds it out — one that had to be revisited in 4.6.0</li>
+                <li>AutoMiner gains a Backtrack slider — 0 to 40 blocks, default 20</li>
+                <li>Freecam and AutoMiner can run together without fighting over input</li>
+                <li>Settings: animations, a performance mode and GUI opacity land</li>
+                <li>Settings: GUI sounds with a volume slider, and HUD scale</li>
+                <li>Winter contrast pass from the Frost reference — revisited in 4.6.0</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.4.0</span><span class="version-date">Dec 26, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Tracers, Night Vision, Pixel Body, SuspiciousChunks and Activity Pinpoint are removed completely — the client goes from 44 modules to 40 visible</li>
-                <li>InventoryMove is new — your movement keys keep working with a container open</li>
-                <li>The GUI&rsquo;s Liquid Glass look lands — a clean-room approximation of the Israel Client style, with chromatic rims and a specular streak over the existing blur and film</li>
-                <li>An optional flat ImGui-style GUI in the mod jars</li>
-                <li>Freecam is isolated, so it can no longer turn your actual player or break the block it looks at</li>
-                <li>AutoMiner&rsquo;s Corz mode is renamed No Logic, with its head-turn and diagonal-digging bugs fixed</li>
-                <li>AutoEat is rewritten around a proper food priority</li>
+                <li>Tracers, Night Vision, Pixel Body, SuspiciousChunks and Activity Pinpoint removed</li>
+                <li>Client drops from 44 modules to 40 visible</li>
+                <li>New InventoryMove — movement keys keep working with a container open</li>
+                <li>Liquid Glass GUI look lands — clean-room take on the Israel Client style</li>
+                <li>Chromatic rims and a specular streak over the existing blur and film</li>
+                <li>Optional flat ImGui-style GUI in the mod jars</li>
+                <li>Freecam isolated — cannot turn your player or break the block it looks at</li>
+                <li>AutoMiner&rsquo;s Corz mode renamed No Logic; head-turn and diagonal-digging bugs fixed</li>
+                <li>AutoEat rewritten around a proper food priority</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.3.1</span><span class="version-date">Dec 26, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Spectre Sky arrives as a full custom sky — nebula bands, aurora ribbons, a star shell and shooting stars</li>
-                <li>Atmosphere is removed — Spectre Sky replaces the tint-only sky</li>
-                <li>CsSword and CsPickaxe modules are removed</li>
-                <li>The Scripting tab comes back — the Scripts module card stays gone</li>
-                <li>PlayerESP gains a player-detected notice, with a chat line and a sound when a real player shows up</li>
-                <li>Fixed the Freecam crash that froze the first enable of every session — the freecam camera had no entity ID and OneClient&rsquo;s Keyframe feature threw on it</li>
+                <li>Spectre Sky arrives — nebula bands, aurora ribbons, star shell, shooting stars</li>
+                <li>Atmosphere removed — Spectre Sky replaces the tint-only sky</li>
+                <li>CsSword and CsPickaxe modules removed</li>
+                <li>Scripting tab returns — the Scripts module card stays gone</li>
+                <li>PlayerESP player-detected notice — a chat line and a sound</li>
+                <li>Fixed the Freecam freeze on the first enable of every session</li>
+                <li>Cause: the freecam camera had no entity ID, and OneClient&rsquo;s Keyframe threw on it</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.3.0</span><span class="version-date">Dec 26, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Watermark, HoleESP and the Scripts module removed — scripting tab and all</li>
-                <li>Fixed the Cs weapon inspect key, which had been swapping hands instead of inspecting</li>
-                <li>Streamer Mode&rsquo;s replica hotbar now paints slot names, counts and XP for your eyes only — a capture sees no hotbar while you still do</li>
+                <li>Watermark, HoleESP and the Scripts module removed — scripting tab too</li>
+                <li>Fixed the Cs weapon inspect key swapping hands instead of inspecting</li>
+                <li>Streamer Mode replica hotbar paints slot names, counts and XP</li>
+                <li>The replica shows only to you — a capture sees no hotbar</li>
                 <li>Marlow&rsquo;s SuspiciousChunks method joins as its own module</li>
-                <li>Creamy Keys is rebuilt on Claude&rsquo;s method, ending the per-keystroke lag</li>
-                <li>Prime Chunk Finder starts logging its detections to a file</li>
+                <li>Creamy Keys rebuilt on Claude&rsquo;s method — per-keystroke lag ended</li>
+                <li>Prime Chunk Finder starts logging detections to a file</li>
                 <li>The glass gets a little glossier</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.2.0</span><span class="version-date">Dec 26, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Storage ESP Bypass debuts — it infers storage from packets (lid events, block updates, storage sounds) instead of block data</li>
+                <li>Storage ESP Bypass debuts — infers storage from packets, not block data</li>
+                <li>It reads lid events, block updates and storage sounds</li>
                 <li>Atmosphere adds a gradient sky overlay</li>
-                <li>Netherite Finder splits off from Ancient Debris with its own card</li>
-                <li>Ancient Debris gains an Xray toggle, and PlayerESP gains an X-ray skeleton view</li>
+                <li>Netherite Finder splits off from Ancient Debris, with its own card</li>
+                <li>Ancient Debris gains an Xray toggle; PlayerESP gains an X-ray skeleton view</li>
                 <li>Trajectory gets per-projectile toggles and colours</li>
                 <li>Logout Spots switches to the instant packet method</li>
-                <li>AutoMiner gets a Corz 2&times;1 mode that just holds forward and attack</li>
-                <li>The bots were moved onto real keyboard and mouse input — typed commands, key-event closes, mouse-event clicks</li>
+                <li>AutoMiner gets a Corz 2&times;1 mode — holds forward and attack</li>
+                <li>Bots moved onto real keyboard and mouse input</li>
+                <li>Commands are typed, closes are key events, clicks are mouse events</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.1.0</span><span class="version-date">Dec 25, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>New modules: Block Outline, Trails, Meteor Shower, Creamy Keys and Logout Spots — most of them extended from Claude&rsquo;s visuals work</li>
-                <li>AutoTotem and AutoMiner move onto real keyboard and mouse input — the inventory keybind opens the inventory, and slot clicks are real mouse presses</li>
-                <li>AutoMiner gets a sticky target that locks onto the block it is breaking instead of switching mid-swing</li>
+                <li>New modules: Block Outline, Trails, Meteor Shower, Creamy Keys and Logout Spots</li>
+                <li>Most are extended from Claude&rsquo;s visuals work</li>
+                <li>AutoTotem and AutoMiner move onto real keyboard and mouse input</li>
+                <li>The inventory keybind opens the inventory; slot clicks are real mouse presses</li>
+                <li>AutoMiner sticky target locks onto the block it is breaking</li>
                 <li>ESP refreshes stop restarting while you move</li>
                 <li>Nothing draws outside loaded chunks anymore</li>
                 <li>A Freecam crash on 26.2 is fixed</li>
@@ -333,36 +358,45 @@
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.0.1</span><span class="version-date">Dec 25, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Fixed the winding bug in 4.0.0&rsquo;s new batched renderer that had quietly broken fills across the GUI — the glass, the theme cards and the mascots are restored, at the same low submission counts</li>
-                <li>The glass itself gets slightly more opaque</li>
-                <li>Settings panels go properly opaque, so they hide what is behind them</li>
-                <li>AntiFog joins the NoRender drawer as a toggle — on by default, pushing fog out of sight while NoRender is on</li>
+                <li>Fixed the winding bug in 4.0.0&rsquo;s batched renderer that broke GUI fills</li>
+                <li>Glass, theme cards and mascots restored, at the same low submission counts</li>
+                <li>The glass gets slightly more opaque</li>
+                <li>Settings panels go properly opaque, hiding what is behind them</li>
+                <li>AntiFog joins the NoRender drawer, on by default</li>
+                <li>AntiFog pushes fog out of sight while NoRender is on</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.0.0</span><span class="version-date">Dec 25, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>The GUI renderer is rebuilt around batched quads — every card and panel now goes to the screen as a single submission instead of hundreds of separate fills, which is the change behind the GUI FPS jump</li>
-                <li>A planned custom shader path could not ship, because hot-injected mods cannot resolve shader assets — rounded corners are tessellated with an anti-aliased fringe instead</li>
-                <li>A performance audit rides along: Prime Chunk Finder, HoleESP, the ESP refreshers and the scripting handlers all get per-tick time budgets, so no single system can eat a frame</li>
+                <li>GUI renderer rebuilt around batched quads</li>
+                <li>Every card and panel is a single submission, not hundreds of fills — the GUI FPS jump</li>
+                <li>Custom shader path could not ship — hot-injected mods cannot resolve shader assets</li>
+                <li>Rounded corners tessellated with an anti-aliased fringe instead</li>
+                <li>Performance audit: per-tick time budgets for key systems</li>
+                <li>Budgets cover Prime Chunk Finder, HoleESP, the ESP refreshers and scripting handlers</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.9.0</span><span class="version-date">Dec 24, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>The Brown Chicken theme card was drawn but never clickable — the click test only counted three cards; that is fixed</li>
-                <li>The theme picker learned to scroll on short windows</li>
-                <li>The Chicken themes lose their HUD text shadows, so the lettering sits flat</li>
-                <li>AutoMiner&rsquo;s camera got a careful audit: it no longer eases the mouse during lava escapes, or settles when your crosshair is already on a breakable block</li>
-                <li>Streamer Mode&rsquo;s Windows error 1407 is fixed</li>
-                <li>Twelve ESP modules gain a Box Style setting — filled or outline, remembered per module</li>
+                <li>Brown Chicken theme card fixed — it was drawn but never clickable</li>
+                <li>The click test only counted three cards</li>
+                <li>Theme picker learned to scroll on short windows</li>
+                <li>Chicken themes lose their HUD text shadows</li>
+                <li>AutoMiner camera audit: no mouse easing during lava escapes</li>
+                <li>No camera settle when your crosshair is already on a breakable block</li>
+                <li>Streamer Mode&rsquo;s Windows error 1407 fixed</li>
+                <li>Twelve ESP modules gain a Box Style setting — filled or outline, per module</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.8.0</span><span class="version-date">Dec 24, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Prime Chunk Finder replaces SusChunks entirely — it baselines the block-light and redstone state of chunks below Y0 and flags the ones that change afterwards, the sign of a base that is actually lived in, with tiles, tracers and alerts</li>
-                <li>The block-entity ESPs are rebuilt Meteor-style on the plain loaded-chunk list, which is much cheaper</li>
+                <li>Prime Chunk Finder replaces SusChunks entirely</li>
+                <li>It baselines block-light and redstone below Y0, and flags chunks that change afterwards</li>
+                <li>Flagged chunks get tiles, tracers and alerts</li>
+                <li>Block-entity ESPs rebuilt Meteor-style on the loaded-chunk list — much cheaper</li>
                 <li>The Brown Chicken subtheme lands</li>
                 <li>A proper Watermark module lands</li>
                 <li>The Streamer Mode overlay fallback lands</li>
@@ -371,20 +405,21 @@
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.7.0</span><span class="version-date">Dec 23, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Winter and Chicken themes join the normal Crimson theme, built from the approved mockup</li>
+                <li>Winter and Chicken themes join the Crimson theme, from the approved mockup</li>
                 <li>Falling snow or drifting feathers; icicles or a barn awning</li>
-                <li>A snowman or chicken mascot in the corner that pops when you click it</li>
+                <li>A snowman or chicken mascot in the corner that pops when clicked</li>
                 <li>Themed toggles, sliders and watermark to match</li>
-                <li>Everything is drawn in code, so it works the same injected as it does installed</li>
+                <li>Everything drawn in code — works the same injected or installed</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.6.0</span><span class="version-date">Dec 22, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Scripting brought up to Thunder&rsquo;s level — the full general API, an editor in the scripting sidebar, and script-defined modules that behave like real ones</li>
-                <li>Fixed the Rhino sandbox bug that had likely kept 3.5.0&rsquo;s scripts from loading at all</li>
+                <li>Scripting brought up to Thunder&rsquo;s level — the full general API</li>
+                <li>Editor in the scripting sidebar; script modules behave like real ones</li>
+                <li>Fixed the Rhino sandbox bug that likely kept 3.5.0&rsquo;s scripts from loading</li>
                 <li>BlockESP and OreSim merge into the outline Xray</li>
-                <li>DeepslateESP and PieChart are removed</li>
+                <li>DeepslateESP and PieChart removed</li>
                 <li>VisualProfiler becomes a developer setting instead of a module</li>
                 <li>AutoTotem learns to move the cursor onto the totem</li>
               </ul>
@@ -392,41 +427,46 @@
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.5.0</span><span class="version-date">Dec 22, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Modules that throw an error now disable themselves with a warning instead of crashing the client</li>
-                <li>Conflicting modules and doubled keybinds get warnings</li>
+                <li>Modules that error now disable themselves with a warning, not a crash</li>
+                <li>Warnings for conflicting modules and doubled keybinds</li>
                 <li>Configs gain versioning with backups</li>
-                <li>Script-defined modules arrive through Mozilla Rhino — register a module from a script and it gets a card, a keybind and persisted settings like a built-in one</li>
-                <li>The injector learns to offer the GUI in-game, in an external window, or in a web browser</li>
-                <li>One honest footnote: a sandbox bug in this build likely kept Rhino scripts from loading — it was found and fixed in 3.6.0</li>
+                <li>Script-defined modules arrive through Mozilla Rhino</li>
+                <li>Script modules get a card, keybind and persisted settings like built-in ones</li>
+                <li>Injector can offer the GUI in-game, in an external window, or in a web browser</li>
+                <li>A sandbox bug likely kept this build&rsquo;s Rhino scripts from loading — fixed in 3.6.0</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.4.0</span><span class="version-date">Dec 22, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>AutoMiner switches to mouse-and-keyboard input and reaches parity with Thunder&rsquo;s</li>
-                <li>AutoTotem finally gets its dual range sliders for delay and speed</li>
+                <li>AutoMiner switches to mouse-and-keyboard input — parity with Thunder&rsquo;s</li>
+                <li>AutoTotem gets its dual range sliders for delay and speed</li>
                 <li>The Scripts module lands</li>
-                <li>Player Bypass&rsquo;s decay bug is fixed</li>
+                <li>Player Bypass&rsquo;s decay bug fixed</li>
                 <li>FakeScoreboard works properly when injected</li>
                 <li>StorageESP grows to 19 per-type toggles</li>
-                <li>The smaller entity ESPs merge into one toggleable Entity ESP</li>
+                <li>Smaller entity ESPs merge into one toggleable Entity ESP</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.3.0</span><span class="version-date">Dec 20, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>Amethyst Bypass, Farm Optimizer, Base Finder, BaseScanner, Streamer Mode and Freelook come out</li>
-                <li>Entity ESP goes in, along with a combined Player ESP with Player Bypass — the hidden-player finder recreated from Kuro&rsquo;s method — and AutoMiner</li>
+                <li>Amethyst Bypass, Farm Optimizer, Base Finder, BaseScanner, Streamer Mode and Freelook removed</li>
+                <li>Entity ESP added, plus a combined Player ESP with Player Bypass</li>
+                <li>Player Bypass is the hidden-player finder recreated from Kuro&rsquo;s method</li>
+                <li>AutoMiner added</li>
                 <li>The client settles at 38 modules</li>
-                <li>Version detection is fixed for 26.4.1, which gets its own dedicated jar instead of the version picker</li>
+                <li>Version detection fixed for 26.4.1 — it gets its own dedicated jar</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.2.2</span><span class="version-date">Dec 14, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>The menu is swapped for Claude&rsquo;s slide-in drawer GUI — the one Crimson still uses — keeping FreeBuff&rsquo;s theme picker</li>
-                <li>The Frost glassy look arrives with it: backdrop blur, translucent film and a sheen outline on the menu, and camera-facing glassy boxes on the world ESPs</li>
-                <li>A new Enabled tab filters the menu live to just the modules you have on</li>
+                <li>Menu swapped for Claude&rsquo;s slide-in drawer GUI — the one Crimson still uses</li>
+                <li>FreeBuff&rsquo;s theme picker kept</li>
+                <li>Frost glassy look arrives: backdrop blur, translucent film and a sheen outline</li>
+                <li>World ESPs get camera-facing glassy boxes</li>
+                <li>New Enabled tab filters the menu live to modules you have on</li>
                 <li>The Player tab returns</li>
               </ul>
             </li>
@@ -447,34 +487,37 @@
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.2.0</span><span class="version-date">Dec 14, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>A GUI-only rebuild that arrived for checking: a card-grid menu with a left tab rail, a right-click inspector panel for settings, and a colour-palette popup for StorageESP, built on the 3.1.17 base</li>
-                <li>It checked out clean — every module and mixin class identical to 3.1.17</li>
-                <li>It was approved, which is what got the GUI ported into the main line in 3.2.1 the same day</li>
+                <li>GUI-only rebuild for checking, on the 3.1.17 base</li>
+                <li>Card-grid menu, left tab rail, right-click inspector, StorageESP colour popup</li>
+                <li>Checked out clean — every module and mixin class identical to 3.1.17</li>
+                <li>Approved — the GUI was ported into the main line in 3.2.1 the same day</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.1.19</span><span class="version-date">Dec 12, 2026</span></div>
               <ul class="update-points archive-points">
                 <li>A loader version-detection fix</li>
-                <li>Crimson&rsquo;s search was checked against the text-input bug Thunder had on 26.3 — it was not hit, because every Crimson text field is a real vanilla EditBox, so no search change was needed</li>
+                <li>Crimson search checked against Thunder&rsquo;s 26.3 text-input bug — not affected</li>
+                <li>Every Crimson text field is a real vanilla EditBox, so no search change was needed</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.1.18</span><span class="version-date">Dec 11, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>The Freecam fix: camera turns move to per-frame updates instead of a 20 Hz tick poll, which ends the choppy, slow turning</li>
+                <li>Freecam camera turns now update per frame, not a 20 Hz tick poll — choppy turning gone</li>
                 <li>Your hand now follows the camera direction</li>
-                <li>Freecam gains the Interact option — mine, eat and switch hotbar slots while detached, on by default</li>
+                <li>Freecam gains Interact, on by default — mine, eat and switch slots while detached</li>
                 <li>A Speed slider lands alongside it</li>
               </ul>
             </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">3.1.17</span><span class="version-date">Dec 5, 2026</span></div>
               <ul class="update-points archive-points">
-                <li>SusChunks upgraded with 67&rsquo;s sustained-growth method: clusters of mature plants mark chunks that stay loaded, which usually means a base</li>
-                <li>Flagged chunks are drawn as flat pink slabs at Y=63 instead of the old boxes</li>
-                <li>Tracers are recreated alongside it — animated dots gliding to the flagged chunk centres with an ease and a fade</li>
-                <li>The detection itself stayed the same — the render is what changed</li>
+                <li>SusChunks upgraded with 67&rsquo;s sustained-growth method</li>
+                <li>Clusters of mature plants mark chunks that stay loaded — usually a base</li>
+                <li>Flagged chunks drawn as flat pink slabs at Y=63 instead of boxes</li>
+                <li>Tracers recreated — animated dots glide to flagged chunk centres and fade</li>
+                <li>Detection unchanged — only the render changed</li>
               </ul>
             </li>
           </ul>
