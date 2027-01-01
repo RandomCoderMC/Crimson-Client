@@ -2059,6 +2059,91 @@ html[data-theme="light"] .review-auth, html[data-theme="light"] .review-form {
   box-shadow: 0 24px 50px -22px #000; z-index: 90;
 }
 .auth-status:empty { display: none; }
+/* Username/password accounts (assets/js/accounts.js). Passwords are
+   only ever sent to Firebase Auth — nothing password-like is stored
+   by this site — so these styles cover form chrome only. */
+.auth-chevron { display: block; }
+.auth-menu-signed-out { width: 240px; }
+.auth-menu-github {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px;
+  background: transparent; color: var(--text-2); font: inherit;
+  font-size: 13px; font-weight: 700; text-align: left; cursor: pointer;
+}
+.auth-menu-github:hover { color: var(--text); border-color: var(--line-strong); }
+.auth-menu-divider {
+  display: flex; align-items: center; gap: 8px;
+  margin: 12px 2px 10px; color: var(--dim);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.auth-menu-divider::before, .auth-menu-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
+}
+.auth-user-form { display: grid; gap: 8px; }
+.auth-user-form label, .acct-user-form label {
+  display: grid; gap: 5px;
+  font-size: 12.5px; font-weight: 650; color: var(--text-2);
+}
+.auth-user-form input, .acct-user-form input {
+  width: 100%; box-sizing: border-box;
+  background: var(--bg-soft); border: 1px solid var(--line-strong);
+  border-radius: 9px; color: var(--text);
+  padding: 8px 10px; font: inherit; font-size: 13px;
+}
+.auth-user-submit {
+  padding: 9px 10px; border: 0; border-radius: 9px; cursor: pointer;
+  color: #1d0905; font: inherit; font-size: 13px; font-weight: 800;
+  background: linear-gradient(135deg, #ffc15a 0%, #ff8a2e 45%, #ff4a33 100%);
+}
+.auth-user-submit:disabled { opacity: 0.6; cursor: wait; }
+.auth-mode-toggle {
+  padding: 2px; border: 0; background: transparent; cursor: pointer;
+  color: var(--dim); font: inherit; font-size: 12.5px; font-weight: 650;
+  text-align: center; text-decoration: underline; text-underline-offset: 3px;
+}
+.auth-mode-toggle:hover { color: var(--text); }
+.auth-form-status { margin: 0; color: var(--dim); font-size: 12.5px; line-height: 1.45; }
+.auth-form-status:empty { display: none; }
+.auth-menu-note { margin: 2px 0 0; color: var(--dim); font-size: 11.5px; line-height: 1.5; }
+/* Username form inside the reviews sign-in panel. */
+.acct-user-form {
+  display: grid; gap: 9px; max-width: 340px; margin-top: 16px;
+}
+.acct-user-form-title {
+  margin: 0; color: var(--dim);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.acct-user-form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.acct-user-form-note { margin: 0; color: var(--dim); font-size: 11.5px; line-height: 1.5; }
+/* Small-print deletion warning shown under the username forms in
+   create-account mode only (toggled by auth.js / reviews.js). */
+.account-fineprint { margin: 0; color: var(--dim); font-size: 11px; line-height: 1.45; opacity: 0.8; }
+html[data-theme="light"] .auth-user-form input,
+html[data-theme="light"] .acct-user-form input { background: #fff; color: var(--text); }
+/* Account dialog (inactivity re-auth prompt + removal notice),
+   built by assets/js/accounts.js. */
+.acct-dialog-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(5, 2, 2, 0.72);
+}
+.acct-dialog {
+  width: 100%; max-width: 380px;
+  padding: 22px; border: 1px solid var(--line-strong); border-radius: 16px;
+  background: var(--bg-panel, #160b0c); color: var(--text-2);
+  box-shadow: 0 40px 90px -30px #000;
+}
+.acct-dialog-title { margin: 0 0 8px; color: var(--text); font-size: 17px; }
+.acct-dialog-text { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; }
+.acct-dialog-field { display: grid; gap: 5px; font-size: 12.5px; font-weight: 650; color: var(--text-2); }
+.acct-dialog-field input {
+  background: var(--bg-soft); border: 1px solid var(--line-strong);
+  border-radius: 9px; color: var(--text);
+  padding: 9px 10px; font: inherit; font-size: 13px;
+}
+.acct-dialog-error { margin: 10px 0 0; color: var(--lava); font-size: 12.5px; }
+.acct-dialog-error:empty { display: none; }
+.acct-dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 html[data-theme="light"] .auth-signin-btn { background: rgba(255, 250, 244, 0.85); }
 html[data-theme="light"] .auth-signin-btn:hover { color: #2b100d; background: #fff; }
 html[data-theme="light"] .auth-menu, html[data-theme="light"] .auth-status { background: rgba(255, 250, 244, 0.99); }
