@@ -16,17 +16,21 @@
  * holding only the owner's uid) and mirrored on the account profile
  * at "profiles/<uid>".
  *
- * Inactivity rule (both GitHub and username accounts): an account
- * with no download for 3 months is removed. "Download" means clicking
+ * Inactivity rule (username/password accounts ONLY): an account
+ * with no download for 3 months is removed. GitHub accounts are
+ * permanently exempt and are never deleted for inactivity
+ * (ethan's decision, 2026-12-31). "Download" means clicking
  * a download link on this site while signed in — downloads that
  * happen on github.com itself cannot be seen from here. The profile
  * doc carries lastDownloadAt, stamped at account creation and on
- * every tracked download click. On every sign-in and on page load
- * with a live session this script checks the stamp; a stale account
- * is deleted on the spot (profile + username reservation + the
- * Firebase Auth user). The reviews collection is NEVER touched by
- * deletion: a review keeps its own display name and stays live under
- * its original uid even after the account is gone.
+ * every tracked download click (GitHub profiles are stamped too,
+ * but for them the stamp drives nothing). On every sign-in and on
+ * page load with a live session this script checks the stamp; a
+ * stale username account is deleted on the spot (profile + username
+ * reservation + the Firebase Auth user). The reviews collection is
+ * NEVER touched by deletion: a review keeps its own display name
+ * and stays live under its original uid even after the account is
+ * gone.
  *
  * Fail-soft, like the rest of the site's Firebase code: with no
  * config, a blocked SDK, or any Firebase error, this layer simply
@@ -303,8 +307,9 @@
   /* Make sure profiles/<uid> exists (GitHub accounts get theirs here
      on first sign-in; username accounts normally get theirs from the
      sign-up flow). Returns the profile data, or null on failure. The
-     profile is stamped with lastDownloadAt at creation, so the
-     3-month clock starts when the account is first seen. */
+     profile is stamped with lastDownloadAt at creation; for username
+     accounts that stamp starts the 3-month inactivity clock, while
+     for GitHub accounts (exempt from deletion) it is inert. */
   function ensureProfile(user) {
     return profileRef(user.uid).get()
       .then(function (snap) {
@@ -399,37 +404,30 @@
   }
 
   function promptReauth(user) {
-    if (providerIdFor(user) === "password") {
-      return showDialog({
-        title: "Account inactive",
-        text: "This account has had no downloads for 3 months, so it " +
-          "is being removed. Enter your password to confirm. Any " +
-          "review you left stays on the site.",
-        password: true,
-        confirmText: "Remove account",
-        cancelText: "Not now",
-        onConfirm: function (password) {
-          if (!password) {
-            return Promise.reject(accountError("Enter your password."));
-          }
-          var credential = firebase.auth.EmailAuthProvider.credential(
-            user.email, password
-          );
-          return user.reauthenticateWithCredential(credential);
-        }
-      }).then(function (result) { return result.confirmed; });
+    /* Only username/password accounts ever reach this flow: GitHub
+       accounts are permanently exempt from inactivity deletion
+       (ethan's decision, 2026-12-31) and runSessionGuard never
+       sends them here. This provider check is a backstop — a
+       non-password account is never prompted and never deleted. */
+    if (providerIdFor(user) !== "password") {
+      return Promise.resolve(false);
     }
     return showDialog({
       title: "Account inactive",
       text: "This account has had no downloads for 3 months, so it " +
-        "is being removed. Sign in with GitHub once more to confirm. " +
-        "Any review you left stays on the site.",
-      confirmText: "Confirm with GitHub",
+        "is being removed. Enter your password to confirm. Any " +
+        "review you left stays on the site.",
+      password: true,
+      confirmText: "Remove account",
       cancelText: "Not now",
-      onConfirm: function () {
-        return user.reauthenticateWithPopup(
-          new firebase.auth.GithubAuthProvider()
+      onConfirm: function (password) {
+        if (!password) {
+          return Promise.reject(accountError("Enter your password."));
+        }
+        var credential = firebase.auth.EmailAuthProvider.credential(
+          user.email, password
         );
+        return user.reauthenticateWithCredential(credential);
       }
     }).then(function (result) { return result.confirmed; });
   }
@@ -489,6 +487,12 @@
       .then(function (profile) {
         state.guardBusy = false;
         if (!profile || !profile.lastDownloadAt) return;
+        /* GitHub accounts are permanently exempt from inactivity
+           deletion (ethan's decision, 2026-12-31): only
+           username/password accounts are ever removed. A GitHub
+           profile and its download stamp still exist — they just
+           never trigger anything. */
+        if (providerIdFor(user) !== "password") return;
         var last = typeof profile.lastDownloadAt.toDate === "function"
           ? profile.lastDownloadAt.toDate()
           : null;
