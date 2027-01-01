@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Updates — Crimson Client</title>
-  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.0.1, 5.0.0, 4.8.0, 4.7.1 and 4.7.0, the latest versions list, and the archive of older builds.">
+  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.1.0, 5.0.1, 5.0.0, 4.8.0 and 4.7.1, the latest versions list, and the archive of older builds.">
   <meta name="theme-color" content="#0b0606">
   <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -105,7 +105,7 @@
         </div>
         <a class="btn btn-primary btn-sm nav-download" href="index.html#downloads">
           <svg aria-hidden="true"><use href="#i-download"/></svg>
-          Download <span>5.0.1</span>
+          Download <span>5.1.0</span>
         </a>
       </nav>
     </div>
@@ -123,8 +123,24 @@
         <div class="updates-list">
           <article class="update-card is-latest">
             <div class="update-card-head">
-              <h2 id="u-5-0-1">Crimson 5.0.1</h2>
+              <h2 id="u-5-1-0">Crimson 5.1.0</h2>
               <span class="update-tag">Latest</span>
+              <span class="update-date">Dec 31, 2026</span>
+            </div>
+            <ul class="update-points">
+              <li>AutoBuilder now detects Litematica placements</li>
+              <li>Smoothed all AutoBuilder mouse movement, including inventory swaps</li>
+              <li>Player Bypass now uses the multi-signal V2 detection method</li>
+              <li>New Donut module: Seed Chunk Finder</li>
+              <li>New Donut module: Staff Detector</li>
+              <li>Removed Trails, Block Outline and Meteor Shower</li>
+              <li>Now licensed under GPL-3.0</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-5-0-1">Crimson 5.0.1</h2>
               <span class="update-date">Dec 30, 2026</span>
             </div>
             <ul class="update-points">
@@ -189,21 +205,6 @@
             </ul>
           </article>
 
-          <article class="update-card">
-            <div class="update-card-head">
-              <h2 id="u-4-7-0">Crimson 4.7.0</h2>
-              <span class="update-date">Dec 27, 2026</span>
-            </div>
-            <ul class="update-points">
-              <li>AutoMiner lava fix — reroutes around lava first, backs off only as a last resort</li>
-              <li>Liquid glass now covers every GUI surface</li>
-              <li>Including the Xray and Storage ESP pickers, config manager and theme cards</li>
-              <li>Theme cards get a new selection look — outline and highlight, not red text</li>
-              <li>Camera and Render merged into the Finder tab</li>
-              <li>Donut tab trimmed to only its nine DonutSMP modules</li>
-              <li>Donut Wheel returns — liquid glass, smooth wedges, default key V</li>
-            </ul>
-          </article>
 
         </div>
 
@@ -211,6 +212,11 @@
           <h2 id="versionsTitle">Latest versions</h2>
           <p class="versions-note">The five newest Crimson builds. Downloads for each one live on its GitHub release page.</p>
           <ul class="versions-list">
+            <li>
+              <span class="version-num">5.1.0</span>
+              <span class="version-date">Dec 31, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v5.1.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
             <li>
               <span class="version-num">5.0.1</span>
               <span class="version-date">Dec 30, 2026</span>
@@ -231,18 +237,25 @@
               <span class="version-date">Dec 27, 2026</span>
               <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.7.1" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
             </li>
-            <li>
-              <span class="version-num">4.7.0</span>
-              <span class="version-date">Dec 27, 2026</span>
-              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.7.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-            </li>
           </ul>
         </section>
 
         <section class="versions-block" aria-labelledby="archiveTitle">
           <h2 id="archiveTitle">Archived versions</h2>
-          <p class="versions-note">Every Crimson build before 4.7.0, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
+          <p class="versions-note">Every Crimson build before 4.7.1, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
           <ul class="archive-list">
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.7.0</span><span class="version-date">Dec 27, 2026</span></div>
+              <ul class="update-points archive-points">
+              <li>AutoMiner lava fix — reroutes around lava first, backs off only as a last resort</li>
+              <li>Liquid glass now covers every GUI surface</li>
+              <li>Including the Xray and Storage ESP pickers, config manager and theme cards</li>
+              <li>Theme cards get a new selection look — outline and highlight, not red text</li>
+              <li>Camera and Render merged into the Finder tab</li>
+              <li>Donut tab trimmed to only its nine DonutSMP modules</li>
+              <li>Donut Wheel returns — liquid glass, smooth wedges, default key V</li>
+              </ul>
+            </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.6.3</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
@@ -553,7 +566,7 @@
             <span class="brand-sub">CLIENT</span>
           </span>
         </a>
-        <p>A dark-red Fabric utility client forged for the Nether. Version 5.0.1, plus the universal 2.2.88 injector.</p>
+        <p>A dark-red Fabric utility client forged for the Nether. Version 5.1.0, plus the universal 2.2.89 injector.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="index.html#features">Features</a>
