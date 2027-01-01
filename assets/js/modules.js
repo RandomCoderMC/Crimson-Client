@@ -1,4 +1,4 @@
-/* Crimson Client 5.1.0 — module catalog data, taken from the client jar. */
+/* Crimson Client 5.1.1 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -229,7 +229,8 @@
       "controls": [
         { "type": "slider", "label": "Speed", "min": 0, "max": 500, "step": 10, "value": 80, "suffix": " ms" },
         { "type": "toggle", "label": "Move Cursor", "value": true },
-        { "type": "slider", "label": "Cursor Speed", "min": 1, "max": 100, "step": 1, "value": 50, "suffix": "" }
+        { "type": "slider", "label": "Cursor Speed", "min": 1, "max": 100, "step": 1, "value": 50, "suffix": "" },
+        { "type": "toggle", "label": "Silent Offhand", "value": true }
       ]
     },
     {
