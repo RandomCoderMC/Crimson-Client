@@ -80,8 +80,25 @@
             <svg class="auth-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
           </button>
           <div class="auth-menu" id="authMenu" role="menu" hidden>
-            <p class="auth-menu-name" id="authMenuName"></p>
-            <button class="auth-menu-signout" id="authSignOutBtn" type="button" role="menuitem">Sign out</button>
+            <div class="auth-menu-signed-out" id="authMenuSignedOut">
+              <button class="auth-menu-github" id="authGithubBtn" type="button">
+                <svg class="auth-github-icon" aria-hidden="true"><use href="#i-github"/></svg>
+                Sign in with GitHub
+              </button>
+              <p class="auth-menu-divider"><span>or with a username</span></p>
+              <form class="auth-user-form" id="authUserForm">
+                <label>Username <input id="authUsername" type="text" maxlength="20" autocomplete="username" spellcheck="false"></label>
+                <label>Password <input id="authPassword" type="password" maxlength="128" autocomplete="current-password"></label>
+                <button class="auth-user-submit" id="authUserSubmit" type="submit">Sign in</button>
+                <button class="auth-mode-toggle" id="authModeToggle" type="button">New here? Create an account</button>
+                <p class="auth-form-status" id="authFormStatus" role="status" aria-live="polite"></p>
+                <p class="auth-menu-note">Passwords are handled only by Firebase — never stored on this site. Accounts are removed after 3 months without a download; reviews stay up.</p>
+              </form>
+            </div>
+            <div class="auth-menu-signed-in" id="authMenuSignedIn" hidden>
+              <p class="auth-menu-name" id="authMenuName"></p>
+              <button class="auth-menu-signout" id="authSignOutBtn" type="button" role="menuitem">Sign out</button>
+            </div>
           </div>
           <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
         </div>
@@ -555,6 +572,7 @@
   </footer>
 
   <script src="assets/js/firebase-config.js" defer></script>
+  <script src="assets/js/accounts.js" defer></script>
   <script src="assets/js/auth.js" defer></script>
   <script>
     (() => {
