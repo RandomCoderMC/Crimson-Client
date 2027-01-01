@@ -300,6 +300,7 @@
       selected: null,
       drawerOpen: false,
       binding: null,
+      picker: null,
       controls: defaultControls(),
       keybinds: defaultKeybinds(),
       theme: "crimson",
@@ -365,6 +366,10 @@
     if (target.dataset.controlToggle !== undefined) return `[data-control-toggle="${target.dataset.controlToggle}"]`;
     if (target.dataset.controlCycle !== undefined) return `[data-control-cycle="${target.dataset.controlCycle}"]`;
     if (target.dataset.controlAction !== undefined) return `[data-control-action="${target.dataset.controlAction}"]`;
+    if (target.dataset.controlPicker !== undefined) return `[data-control-picker="${target.dataset.controlPicker}"]`;
+    if (target.dataset.pickerBack !== undefined) return "[data-picker-back]";
+    if (target.dataset.oreToggle !== undefined) return `[data-ore-toggle="${target.dataset.oreToggle}"]`;
+    if (target.dataset.rangeSlider !== undefined) return `[data-range-slider="${target.dataset.rangeSlider}"][data-range-end="${target.dataset.rangeEnd}"]`;
     if (target.dataset.pop) return `[data-pop="${target.dataset.pop}"]`;
     if (target.classList.contains("cg-keybind")) return ".cg-keybind";
     if (target.classList.contains("cg-tab") && target.dataset.tab) return `.cg-tab[data-tab="${target.dataset.tab}"]`;
@@ -625,6 +630,17 @@
     if (!(max > min)) return 0;
     return Math.max(0, Math.min(100, ((Number(ctrl.value) - min) / (max - min)) * 100));
   }
+  /* Dual-thumb range controls (the client's Speed / Random Delay
+     drawers): one track, a min and a max value, labelled the way the
+     client labels them — "30-30ms". */
+  function formatRangeValue(ctrl) {
+    return `${Number(ctrl.valueMin)}-${Number(ctrl.valueMax)}${ctrl.suffix || ""}`;
+  }
+  function rangePercent(ctrl, value) {
+    const min = Number(ctrl.min), max = Number(ctrl.max);
+    if (!(max > min)) return 0;
+    return Math.max(0, Math.min(100, ((Number(value) - min) / (max - min)) * 100));
+  }
 
   function controlHtml(ctrl, ci) {
     const label = esc(ctrl.label || "");
@@ -644,6 +660,14 @@
     if (ctrl.type === "action") {
       return `<button class="cg-action" type="button" data-control-action="${ci}">${label}${icon("arrow-right")}</button>`;
     }
+    if (ctrl.type === "range") {
+      return `<div class="cg-field"><div class="cg-field-top"><span class="cg-row-label">${label}</span><span class="cg-row-value" data-range-value="${ci}">${esc(formatRangeValue(ctrl))}</span></div><div class="cg-range-row"><span class="cg-range-cap">Min</span><input class="cg-slider" type="range" data-range-slider="${ci}" data-range-end="min" min="${esc(ctrl.min)}" max="${esc(ctrl.max)}" step="${esc(ctrl.step)}" value="${esc(ctrl.valueMin)}" style="--p:${rangePercent(ctrl, ctrl.valueMin).toFixed(1)}%" aria-label="${label} minimum"></div><div class="cg-range-row"><span class="cg-range-cap">Max</span><input class="cg-slider" type="range" data-range-slider="${ci}" data-range-end="max" min="${esc(ctrl.min)}" max="${esc(ctrl.max)}" step="${esc(ctrl.step)}" value="${esc(ctrl.valueMax)}" style="--p:${rangePercent(ctrl, ctrl.valueMax).toFixed(1)}%" aria-label="${label} maximum"></div></div>`;
+    }
+    if (ctrl.type === "orepicker") {
+      const ores = Array.isArray(ctrl.ores) ? ctrl.ores : [];
+      const onCount = ores.filter((o) => o.on).length;
+      return `<button class="cg-action" type="button" data-control-picker="${ci}"><span>${label}</span><span class="cg-action-meta"><span data-picker-summary="${ci}">${onCount} / ${ores.length} on</span>${icon("arrow-right")}</span></button>`;
+    }
     return "";
   }
 
@@ -659,6 +683,30 @@
     const keybind = state.keybinds[mod.id] || "None";
     const controls = state.controls[mod.id] || [];
     const chips = `<span class="cg-chip">${esc(mod.cat)}</span>` + (mod.experimental ? '<span class="cg-chip cg-chip-warn">Experimental</span>' : "");
+
+    /* Picker sub-view: a control like Xray's "Pick ores" opens its
+       own panel inside the drawer, the way the client's picker is
+       its own screen over the menu (ESC / Back returns). */
+    const pickerCtrl = state.picker != null ? controls[state.picker] : null;
+    if (pickerCtrl && pickerCtrl.type === "orepicker") {
+      const ores = Array.isArray(pickerCtrl.ores) ? pickerCtrl.ores : [];
+      const onCount = ores.filter((o) => o.on).length;
+      el.drawerContent.innerHTML = `
+      <div class="cg-drawer-head">
+        <button class="cg-backbtn" type="button" data-picker-back>${icon("chevron-left")}<span>Back</span></button>
+        <button class="cg-drawer-close" type="button" data-drawer="close" aria-label="Close settings">${icon("close")}</button>
+      </div>
+      <div class="cg-picker-title"><h4>${esc(pickerCtrl.title || (mod.name + " Picker"))}</h4><span class="cg-row-value" data-picker-count>${onCount} / ${ores.length} on</span></div>
+      <hr class="cg-divider">
+      ${ores.map((o, oi) => `<div class="cg-row"><span class="cg-ore-name"><span class="cg-ore-swatch" style="background:${esc(o.color)}"></span>${esc(o.label)}</span><button class="cg-switch${o.on ? " is-on" : ""}" type="button" role="switch" aria-checked="${!!o.on}" data-ore-toggle="${oi}" aria-label="Toggle ${esc(o.label)}"></button></div>`).join("")}
+      <p class="cg-info">Outline only — normal blocks stay opaque.</p>`;
+      el.drawerContent.scrollTop = opts.resetScroll ? 0 : scroll;
+      if (opts.restoreFocus !== false && restore) {
+        const target = el.drawerContent.querySelector(restore);
+        if (target) target.focus({ preventScroll: true });
+      }
+      return;
+    }
 
     el.drawerContent.innerHTML = `
       <div class="cg-drawer-head">
@@ -689,6 +737,7 @@
     state.selected = id;
     state.drawerOpen = true;
     state.binding = null;
+    state.picker = null;
     window.clearTimeout(drawerClearTimer);
     renderDrawer({ resetScroll: true, restoreFocus: false });
     el.scrim.hidden = false;
@@ -709,6 +758,7 @@
     state.drawerOpen = false;
     state.selected = null;
     state.binding = null;
+    state.picker = null;
     el.drawer.classList.remove("is-open");
     el.drawer.setAttribute("aria-hidden", "true");
     el.scrim.hidden = true;
@@ -995,6 +1045,14 @@
     }
     if (state.drawerOpen) {
       e.preventDefault();
+      if (state.picker != null) {
+        /* ESC backs out of a picker sub-view first, like the client. */
+        state.picker = null;
+        renderDrawer({ resetScroll: true, restoreFocus: false });
+        const btn = el.drawerContent.querySelector("[data-control-picker]");
+        if (btn) btn.focus({ preventScroll: true });
+        return;
+      }
       closeDrawer({ restoreFocus: true });
       return;
     }
@@ -1103,6 +1161,39 @@
         closeDrawer({ restoreFocus: true });
         return;
       }
+      const pickerBtn = e.target.closest("[data-control-picker]");
+      if (pickerBtn) {
+        const t = controlFor(pickerBtn, "controlPicker");
+        if (!t) return;
+        state.picker = t.ci;
+        renderDrawer({ resetScroll: true, restoreFocus: false });
+        const back = el.drawerContent.querySelector("[data-picker-back]");
+        if (back) back.focus({ preventScroll: true });
+        return;
+      }
+      const backBtn = e.target.closest("[data-picker-back]");
+      if (backBtn) {
+        state.picker = null;
+        renderDrawer({ resetScroll: true, restoreFocus: false });
+        const btn = el.drawerContent.querySelector("[data-control-picker]");
+        if (btn) btn.focus({ preventScroll: true });
+        return;
+      }
+      const oreBtn = e.target.closest("[data-ore-toggle]");
+      if (oreBtn) {
+        const mod = BY_ID.get(state.selected);
+        const list = mod ? state.controls[mod.id] : null;
+        const ctrl = list && state.picker != null ? list[state.picker] : null;
+        if (!ctrl || !Array.isArray(ctrl.ores)) return;
+        const ore = ctrl.ores[Number(oreBtn.dataset.oreToggle)];
+        if (!ore) return;
+        ore.on = !ore.on;
+        oreBtn.classList.toggle("is-on", !!ore.on);
+        oreBtn.setAttribute("aria-checked", String(!!ore.on));
+        const countEl = el.drawerContent.querySelector("[data-picker-count]");
+        if (countEl) countEl.textContent = `${ctrl.ores.filter((o) => o.on).length} / ${ctrl.ores.length} on`;
+        return;
+      }
       const actionBtn = e.target.closest("[data-drawer-action]");
       if (actionBtn) {
         const act = actionBtn.dataset.drawerAction;
@@ -1150,6 +1241,24 @@
     });
 
     el.drawerContent.addEventListener("input", (e) => {
+      const rangeSlider = e.target.closest("[data-range-slider]");
+      if (rangeSlider) {
+        const t = controlFor(rangeSlider, "rangeSlider");
+        if (!t) return;
+        let v = Number(rangeSlider.value);
+        if (rangeSlider.dataset.rangeEnd === "min") {
+          t.ctrl.valueMin = Math.min(v, Number(t.ctrl.valueMax));
+          v = t.ctrl.valueMin;
+        } else {
+          t.ctrl.valueMax = Math.max(v, Number(t.ctrl.valueMin));
+          v = t.ctrl.valueMax;
+        }
+        rangeSlider.value = v;
+        rangeSlider.style.setProperty("--p", rangePercent(t.ctrl, v).toFixed(1) + "%");
+        const valueEl = el.drawerContent.querySelector(`[data-range-value="${t.ci}"]`);
+        if (valueEl) valueEl.textContent = formatRangeValue(t.ctrl);
+        return;
+      }
       const slider = e.target.closest("[data-control-slider]");
       if (!slider) return;
       const t = controlFor(slider, "controlSlider");
@@ -1277,8 +1386,13 @@
   function settingSummary(ctrl) {
     if (ctrl.type === "toggle") return ctrl.value ? "On by default" : "Off by default";
     if (ctrl.type === "slider") return `${formatControlValue(ctrl)} · ${ctrl.min}–${ctrl.max}`;
+    if (ctrl.type === "range") return `${formatRangeValue(ctrl)} · ${ctrl.min}–${ctrl.max}`;
     if (ctrl.type === "cycle") return (ctrl.options || []).join(" / ");
     if (ctrl.type === "action") return "In-game action";
+    if (ctrl.type === "orepicker") {
+      const ores = Array.isArray(ctrl.ores) ? ctrl.ores : [];
+      return `${ores.filter((o) => o.on).length} of ${ores.length} ores on`;
+    }
     if (ctrl.type === "info") return ctrl.text || "";
     return "";
   }

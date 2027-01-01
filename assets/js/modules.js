@@ -227,10 +227,12 @@
       "desc": "A second chance, always in your offhand. AutoTotem refills your offhand with a totem from your inventory, with dual-thumb speed and random-delay ranges plus optional cursor movement.",
       "tags": ["Offhand refill", "Speed + delay ranges", "Cursor control"],
       "controls": [
-        { "type": "slider", "label": "Speed", "min": 0, "max": 500, "step": 10, "value": 80, "suffix": " ms" },
+        { "type": "range", "label": "Speed", "min": 0, "max": 500, "step": 1, "valueMin": 30, "valueMax": 30, "suffix": "ms" },
+        { "type": "range", "label": "Random Delay", "min": 0, "max": 1000, "step": 1, "valueMin": 0, "valueMax": 0, "suffix": "ms" },
+        { "type": "toggle", "label": "Silent Offhand", "value": true },
         { "type": "toggle", "label": "Move Cursor", "value": true },
-        { "type": "slider", "label": "Cursor Speed", "min": 1, "max": 100, "step": 1, "value": 50, "suffix": "" },
-        { "type": "toggle", "label": "Silent Offhand", "value": true }
+        { "type": "slider", "label": "Cursor Speed", "min": 1, "max": 100, "step": 1, "value": 35, "suffix": "" },
+        { "type": "info", "text": "Reaction delay per refill: Speed range + Random Delay range." }
       ]
     },
     {
@@ -273,11 +275,30 @@
       "name": "Xray",
       "cat": "Finder",
       "icon": "xray",
-      "desc": "Cut straight to the ore. Pick exactly which ores to keep in view from 16 ore types, and Xray outlines selected ores while every other block stays opaque.",
-      "tags": ["16 ore types", "Outline only"],
+      "desc": "Cut straight to the ore. Pick exactly which ores to keep in view from 18 ore types, and Xray outlines selected ores while every other block stays opaque.",
+      "tags": ["18 ore types", "Outline only"],
       "controls": [
-        { "type": "action", "label": "Pick ores", "toast": "The Xray ore picker opens in-game." },
-        { "type": "info", "text": "Outline only — normal blocks stay opaque. Pick from 16 ore types in the Xray picker." }
+        { "type": "orepicker", "label": "Pick ores", "title": "Xray Picker", "ores": [
+          { "label": "Coal Ore", "color": "#6B6B6B", "on": true },
+          { "label": "Deepslate Coal Ore", "color": "#454545", "on": true },
+          { "label": "Iron Ore", "color": "#C9A189", "on": true },
+          { "label": "Deepslate Iron Ore", "color": "#A67C5B", "on": true },
+          { "label": "Gold Ore", "color": "#E3C341", "on": true },
+          { "label": "Deepslate Gold Ore", "color": "#C9A227", "on": true },
+          { "label": "Diamond Ore", "color": "#2E9BFF", "on": true },
+          { "label": "Deepslate Diamond Ore", "color": "#1F6FD6", "on": true },
+          { "label": "Emerald Ore", "color": "#27C46B", "on": true },
+          { "label": "Deepslate Emerald Ore", "color": "#1E9E57", "on": true },
+          { "label": "Lapis Ore", "color": "#2B4BD8", "on": true },
+          { "label": "Deepslate Lapis Ore", "color": "#223FA8", "on": true },
+          { "label": "Redstone Ore", "color": "#D92B2B", "on": true },
+          { "label": "Deepslate Redstone Ore", "color": "#B01E1E", "on": true },
+          { "label": "Copper Ore", "color": "#C97A4A", "on": false },
+          { "label": "Deepslate Copper Ore", "color": "#9E5A33", "on": false },
+          { "label": "Nether Gold Ore", "color": "#E8B93E", "on": false },
+          { "label": "Nether Quartz Ore", "color": "#E8E4DA", "on": false }
+        ] },
+        { "type": "info", "text": "Outline only — normal blocks stay opaque. Pick from 18 ore types in the Xray picker." }
       ]
     },
     {
@@ -425,8 +446,10 @@
         { "type": "toggle", "label": "Fire Overlay", "value": true },
         { "type": "toggle", "label": "Hurt Cam", "value": true },
         { "type": "toggle", "label": "Background Tint", "value": true },
+        { "type": "toggle", "label": "No Explosion Particles", "value": true },
         { "type": "toggle", "label": "Hide Totem Animation", "value": false },
-        { "type": "toggle", "label": "AntiFog", "value": true }
+        { "type": "toggle", "label": "AntiFog", "value": true },
+        { "type": "info", "text": "AntiFog removes world, water and lava fog. Hide Totem Animation is off by default. Explosion smoke still shows." }
       ]
     },
     {
