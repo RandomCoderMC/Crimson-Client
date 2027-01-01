@@ -38,6 +38,7 @@
   var userSubmit = document.getElementById("authUserSubmit");
   var modeToggle = document.getElementById("authModeToggle");
   var formStatus = document.getElementById("authFormStatus");
+  var deleteWarning = document.getElementById("authDeleteWarning");
   var signOutBtn = document.getElementById("authSignOutBtn");
   var status = document.getElementById("authStatus");
   if (!nav || !btn || !label) return;
@@ -138,6 +139,9 @@
       passwordInput.autocomplete = mode === "signup"
         ? "new-password"
         : "current-password";
+    }
+    if (deleteWarning) {
+      deleteWarning.hidden = mode !== "signup";
     }
     setFormStatus("");
   }

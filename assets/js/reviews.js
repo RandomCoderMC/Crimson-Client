@@ -209,6 +209,7 @@
   var acctPassword = document.getElementById("acctPassword");
   var acctSubmitBtn = document.getElementById("acctSubmitBtn");
   var acctModeToggle = document.getElementById("acctModeToggle");
+  var acctDeleteWarning = document.getElementById("acctDeleteWarning");
   var usernameInput = document.getElementById("reviewUsername");
   var existingStatus = document.getElementById("reviewExistingStatus");
   if (!list) return;
@@ -772,6 +773,9 @@
       acctPassword.autocomplete = mode === "signup"
         ? "new-password"
         : "current-password";
+    }
+    if (acctDeleteWarning) {
+      acctDeleteWarning.hidden = mode !== "signup";
     }
   }
 
