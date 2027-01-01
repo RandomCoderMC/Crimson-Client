@@ -1,10 +1,15 @@
 /* Crimson website — inactive account cleanup (server-side layer).
  *
- * Runs daily. Any account profile whose lastDownloadAt is more than
- * 3 months old is removed completely:
+ * Runs daily. Any USERNAME/PASSWORD account profile whose
+ * lastDownloadAt is more than 3 months old is removed completely:
  *   - the Firebase Auth user,
  *   - the profiles/<uid> document,
- *   - the usernames/<name> reservation (username accounts only).
+ *   - the usernames/<name> reservation.
+ *
+ * GitHub accounts are permanently exempt from inactivity deletion
+ * (ethan's decision, 2026-12-31): the query below filters to
+ * provider == "password" and the loop re-checks the provider
+ * before deleting, so a GitHub profile is never removed here.
  *
  * The reviews collection is NEVER touched: a review document carries
  * its own display name and stays live under its original uid after
@@ -46,6 +51,7 @@ exports.cleanupInactiveAccounts = onSchedule(
 
     const stale = await db
       .collection("profiles")
+      .where("provider", "==", "password")
       .where("lastDownloadAt", "<", cutoff)
       .limit(BATCH_LIMIT)
       .get();
@@ -68,6 +74,16 @@ exports.cleanupInactiveAccounts = onSchedule(
       const last = profile.lastDownloadAt;
       if (!last || typeof last.toDate !== "function" ||
           last.toDate() >= cutoff.toDate()) {
+        skipped++;
+        continue;
+      }
+
+      /* Defense in depth: GitHub accounts are exempt from
+         inactivity deletion (ethan's decision, 2026-12-31). The
+         query already filters to password accounts; re-check here
+         so a profile with a missing or legacy provider field is
+         never deleted either. */
+      if (profile.provider !== "password") {
         skipped++;
         continue;
       }
