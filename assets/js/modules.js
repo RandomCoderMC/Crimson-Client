@@ -1,4 +1,4 @@
-/* Crimson Client 5.1.1 — module catalog data, taken from the client jar. */
+/* Crimson Client 5.1.2 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -72,7 +72,20 @@
         { "type": "toggle", "label": "Popup", "value": true },
         { "type": "toggle", "label": "Sound", "value": true },
         { "type": "toggle", "label": "Detection Logs", "value": false },
-        { "type": "info", "text": "Own and visited chunks are ignored. Amethyst and redstone-ore light are filtered out." }
+        { "type": "toggle", "label": "Show Why", "value": true },
+        { "type": "info", "text": "Own and visited chunks are ignored. Amethyst and redstone-ore light are filtered out. Show Why labels each flagged chunk with the signs that flagged it." }
+      ]
+    },
+    {
+      "id": "basefinder",
+      "name": "Base Finder",
+      "cat": "Finder",
+      "icon": "search",
+      "desc": "Bases confess. Base Finder scores chunks by the signs players leave behind — cut stone, dug tunnels, farms, storage, signs someone stayed a while — and every flagged chunk is labelled with the reasons why, so you can judge the hit before you dig. Each sign has its own weighting slider.",
+      "tags": ["Say-why labels", "Per-sign weights", "Base signs"],
+      "controls": [
+        { "type": "toggle", "label": "Show Why", "value": true },
+        { "type": "info", "text": "Cut stone, dug tunnels, farms, storage and signs of staying each carry a weighting slider. Flagged chunks are labelled with the signs that fired." }
       ]
     },
     {
@@ -100,27 +113,16 @@
       ]
     },
     {
-      "id": "rtpzone",
-      "name": "RtpZone",
-      "cat": "Donut",
-      "icon": "pin",
-      "desc": "Know when you have wandered too far from the action. RtpZone watches your position and alerts you when you enter low-RTP areas, so you can turn back before the trip becomes a trek.",
-      "tags": ["Low-RTP alerts", "Live position", "Travel helper"],
-      "controls": [
-        { "type": "toggle", "label": "Alert when entering low-RTP areas", "value": true },
-        { "type": "info", "text": "Alerts when you enter low-RTP areas." }
-      ]
-    },
-    {
       "id": "rtpheatmap",
       "name": "RtpHeatmap",
       "cat": "Donut",
       "icon": "heatmap",
-      "desc": "Plan your next /rtp like a local. RtpHeatmap charts RTP activity with base-suitability scoring, from Risky to Excellent, and opens a full heatmap with its own gradient colors.",
-      "tags": ["Base-suitability score", "Full heatmap screen", "Gradient colors"],
+      "desc": "Plan your next /rtp like a local. RtpHeatmap charts RTP activity with base-suitability scoring, from Risky to Excellent, and opens a full heatmap with its own gradient colors. It also watches where you walk: enter a low-density quiet zone and it alerts you in chat and on the HUD — the old RtpZone, built in.",
+      "tags": ["Base-suitability score", "Full heatmap screen", "Quiet-zone alerts"],
       "controls": [
         { "type": "action", "label": "Open heatmap", "toast": "The RTP heatmap screen opens in-game." },
-        { "type": "info", "text": "Turn off Donut Regions first to enable RtpHeatmap." }
+        { "type": "toggle", "label": "Quiet-zone alerts", "value": true },
+        { "type": "info", "text": "Turn off Donut Regions first to enable RtpHeatmap. Quiet-zone alerts fire when local RTP density drops under the threshold." }
       ]
     },
     {
@@ -188,13 +190,14 @@
       "name": "NameTags",
       "cat": "Finder",
       "icon": "idcard",
-      "desc": "Read the fight before it starts. NameTags replaces vanilla nameplates with clean plates showing name, health, armor and distance for players, villagers and mobs — visible through walls.",
-      "tags": ["Name, health, armor", "Through walls", "Players or mobs"],
+      "desc": "Read the fight before it starts. NameTags replaces vanilla nameplates with clean plates showing name, health, armor and distance for players, villagers and mobs — visible through walls. A heart row under the plate colours each heart on a red-to-green health scale, with a numeric readout and absorption shown as a suffix.",
+      "tags": ["Name, health, armor", "Heart row", "Through walls"],
       "controls": [
         { "type": "cycle", "label": "Scale", "options": ["Small", "Medium", "Large"], "value": 1 },
         { "type": "toggle", "label": "Health", "value": true },
         { "type": "toggle", "label": "Armor", "value": true },
-        { "type": "toggle", "label": "Players only", "value": false }
+        { "type": "toggle", "label": "Players only", "value": false },
+        { "type": "info", "text": "The heart row colours hearts red-to-green by health, with the number beside it and absorption added as a + suffix." }
       ]
     },
     {
@@ -275,55 +278,48 @@
       "name": "Xray",
       "cat": "Finder",
       "icon": "xray",
-      "desc": "Cut straight to the ore. Pick exactly which ores to keep in view from 18 ore types, and Xray outlines selected ores while every other block stays opaque.",
-      "tags": ["18 ore types", "Outline only"],
+      "desc": "Cut straight to the ore. Pick exactly which ores to keep in view from 18 ore types, and Xray outlines selected ores while every other block stays opaque. Fresh installs start with just four on: diamond and emerald, normal and deepslate.",
+      "tags": ["18 ore types", "Outline only", "Four-ore default"],
       "controls": [
         { "type": "orepicker", "label": "Pick ores", "title": "Xray Picker", "ores": [
-          { "label": "Coal Ore", "color": "#6B6B6B", "on": true },
-          { "label": "Deepslate Coal Ore", "color": "#454545", "on": true },
-          { "label": "Iron Ore", "color": "#C9A189", "on": true },
-          { "label": "Deepslate Iron Ore", "color": "#A67C5B", "on": true },
-          { "label": "Gold Ore", "color": "#E3C341", "on": true },
-          { "label": "Deepslate Gold Ore", "color": "#C9A227", "on": true },
+          { "label": "Coal Ore", "color": "#6B6B6B", "on": false },
+          { "label": "Deepslate Coal Ore", "color": "#454545", "on": false },
+          { "label": "Iron Ore", "color": "#C9A189", "on": false },
+          { "label": "Deepslate Iron Ore", "color": "#A67C5B", "on": false },
+          { "label": "Gold Ore", "color": "#E3C341", "on": false },
+          { "label": "Deepslate Gold Ore", "color": "#C9A227", "on": false },
           { "label": "Diamond Ore", "color": "#2E9BFF", "on": true },
           { "label": "Deepslate Diamond Ore", "color": "#1F6FD6", "on": true },
           { "label": "Emerald Ore", "color": "#27C46B", "on": true },
           { "label": "Deepslate Emerald Ore", "color": "#1E9E57", "on": true },
-          { "label": "Lapis Ore", "color": "#2B4BD8", "on": true },
-          { "label": "Deepslate Lapis Ore", "color": "#223FA8", "on": true },
-          { "label": "Redstone Ore", "color": "#D92B2B", "on": true },
-          { "label": "Deepslate Redstone Ore", "color": "#B01E1E", "on": true },
+          { "label": "Lapis Ore", "color": "#2B4BD8", "on": false },
+          { "label": "Deepslate Lapis Ore", "color": "#223FA8", "on": false },
+          { "label": "Redstone Ore", "color": "#D92B2B", "on": false },
+          { "label": "Deepslate Redstone Ore", "color": "#B01E1E", "on": false },
           { "label": "Copper Ore", "color": "#C97A4A", "on": false },
           { "label": "Deepslate Copper Ore", "color": "#9E5A33", "on": false },
           { "label": "Nether Gold Ore", "color": "#E8B93E", "on": false },
           { "label": "Nether Quartz Ore", "color": "#E8E4DA", "on": false }
         ] },
-        { "type": "info", "text": "Outline only — normal blocks stay opaque. Pick from 18 ore types in the Xray picker." }
+        { "type": "info", "text": "Outline only — normal blocks stay opaque. Pick from 18 ore types in the Xray picker; four are on by default." }
       ]
     },
     {
-      "id": "ancientdebris",
-      "name": "Ancient Debris",
+      "id": "blockbruteforcer",
+      "name": "Block Bruteforcer",
       "cat": "Finder",
-      "icon": "debris",
-      "desc": "Hunt netherite with fewer wasted tunnels. Ancient Debris points out confirmed exposed debris, likely buried hits and palette leaks, with a dedicated solid-outline Xray mode.",
-      "tags": ["Exposed + buried", "Xray mode", "Nether mining"],
+      "icon": "zap",
+      "desc": "Ask every block what it really is. Block Bruteforcer probes the solid blocks around you and listens for the server correcting them — a block the server swaps was faked by ore obfuscation, so hidden ores, chests and the other ESP blocks show themselves.",
+      "tags": ["Anti-obfuscation", "All ESP blocks", "Highly unsafe"],
       "controls": [
-        { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
-        { "type": "toggle", "label": "Ancient Debris Xray", "value": true },
-        { "type": "info", "text": "Xray shows a solid outline for every exact hit, buried included. Off: confirmed and likely glassy boxes." }
-      ]
-    },
-    {
-      "id": "targethud",
-      "name": "TargetHUD",
-      "cat": "Finder",
-      "icon": "target",
-      "desc": "Everything about your target in one glance. TargetHUD displays the health and armor of the entity under your crosshair in a draggable, resizable panel.",
-      "tags": ["Health + armor", "Crosshair target", "Draggable panel"],
-      "controls": [
-        { "type": "cycle", "label": "HUD size", "options": ["Small", "Medium", "Large"], "value": 1 },
-        { "type": "info", "text": "Shows the health and armor of your crosshair target." }
+        { "type": "info", "text": "Highly unsafe: this module sends dig packets at blocks you are not looking at. That is not a pattern a real player makes — enable it only where you accept that risk." },
+        { "type": "slider", "label": "Radius", "min": 1, "max": 8, "step": 1, "value": 5, "suffix": " blocks" },
+        { "type": "slider", "label": "Up", "min": 0, "max": 64, "step": 1, "value": 3, "suffix": " blocks" },
+        { "type": "slider", "label": "Down", "min": 0, "max": 64, "step": 1, "value": 3, "suffix": " blocks" },
+        { "type": "slider", "label": "Blocks Per Tick", "min": 1, "max": 5, "step": 1, "value": 4, "suffix": "" },
+        { "type": "slider", "label": "Delay", "min": 0, "max": 10, "step": 1, "value": 0, "suffix": " ticks" },
+        { "type": "cycle", "label": "Mode", "options": ["Abort", "Start"], "value": 0 },
+        { "type": "toggle", "label": "Freeze Movement", "value": true }
       ]
     },
     {
@@ -406,8 +402,8 @@
       "name": "AutoBuilder",
       "cat": "Player",
       "icon": "hammer",
-      "desc": "Experimental: builds a loaded schematic (.litematic / .schem) block by block, Corz-style. It walks into real range on its own A* pathing and only places when a strict line-of-sight raytrace hits the exact support face — no reach extension, no packet tricks. Turns are GCD-quantised, placements pace at 90 ms, it scaffolds with dirt and mines the scaffolding back afterwards, and a wrong block becomes a repair target once its neighbourhood settles. Also available as a standalone mod.",
-      "tags": ["Experimental", ".litematic + .schem", "A* walking", "Dirt scaffolding", "Wrong-block repair"],
+      "desc": "Experimental: builds a loaded schematic (.litematic / .schem) block by block, Corz-style. It walks into real range on its own A* pathing and only places when a strict line-of-sight raytrace hits the exact support face — no reach extension, no packet tricks. Blocks go in with the right state and orientation, in dependency order, so a hopper waits for the chest it points into. Turns are GCD-quantised, placements pace at 90 ms, it scaffolds with dirt and mines the scaffolding back afterwards, and a wrong block becomes a repair target once its neighbourhood settles. It keeps building while the window is unfocused, and settings can make it buy missing materials from the auction house and restock as it goes. Also available as a standalone mod.",
+      "tags": ["Experimental", ".litematic + .schem", "A* walking", "Correct block states", "Works alt-tabbed"],
       "controls": [
         { "type": "toggle", "label": "Auto Move", "value": true },
         { "type": "toggle", "label": "Strict Raytrace", "value": true },
@@ -415,9 +411,11 @@
         { "type": "toggle", "label": "Remove Temp After", "value": true },
         { "type": "toggle", "label": "Auto Inventory Swap", "value": true },
         { "type": "toggle", "label": "Pause If No Path", "value": true },
+        { "type": "toggle", "label": "Buy Missing Materials", "value": false },
+        { "type": "toggle", "label": "Auto Restock", "value": false },
         { "type": "slider", "label": "Placement Delay", "min": 0, "max": 1000, "step": 10, "value": 90, "suffix": " ms" },
         { "type": "slider", "label": "Reach", "min": 1, "max": 6, "step": 0.5, "value": 3, "suffix": "" },
-        { "type": "info", "text": "Drop .litematic or .schem files into the crimson/schematics folder, choose the schematic in the module, then enable. Turning it on asks for the usual more-detectable confirmation." }
+        { "type": "info", "text": "Drop .litematic or .schem files into the crimson/schematics folder, choose the schematic in the module, then enable. Turning it on asks for the usual more-detectable confirmation. Buy Missing Materials buys from the auction house when a build runs out of a block; it is off by default." }
       ]
     },
     {
@@ -450,6 +448,18 @@
         { "type": "toggle", "label": "Hide Totem Animation", "value": false },
         { "type": "toggle", "label": "AntiFog", "value": true },
         { "type": "info", "text": "AntiFog removes world, water and lava fog. Hide Totem Animation is off by default. Explosion smoke still shows." }
+      ]
+    },
+    {
+      "id": "explosiongif",
+      "name": "Explosion Gif",
+      "cat": "Finder",
+      "icon": "meteor",
+      "experimental": true,
+      "desc": "Every explosion deserves a replay. Explosion Gif pops an animated bomb at the exact spot a TNT blast goes off — whenever and wherever one happens, yours or anyone else's.",
+      "tags": ["Experimental", "TNT explosions", "Animated bomb"],
+      "controls": [
+        { "type": "info", "text": "Experimental. A bomb animation plays once at each TNT explosion position, then fades." }
       ]
     },
     {
@@ -497,13 +507,14 @@
       "name": "Netherite Finder",
       "cat": "Finder",
       "icon": "flame",
-      "desc": "Built for the real Nether grind. Netherite Finder highlights ancient debris and netherite blocks through walls, with their own enable categories and palette colors.",
+      "desc": "Built for the real Nether grind. Netherite Finder highlights ancient debris and netherite blocks through walls, with their own enable categories and palette colors. The old Ancient Debris module lives here now: confirmed exposed debris, likely buried hits and palette leaks, plus its solid-outline Xray mode.",
       "tags": ["Ancient debris", "Netherite blocks", "Custom palettes"],
       "controls": [
         { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
         { "type": "toggle", "label": "Ancient Debris", "value": true },
         { "type": "toggle", "label": "Netherite Block", "value": true },
-        { "type": "info", "text": "Each kind has its own enable switch and palette colour." }
+        { "type": "toggle", "label": "Ancient Debris Xray", "value": true },
+        { "type": "info", "text": "Each kind has its own enable switch and palette colour. Debris Xray shows a solid outline for every exact hit, buried included." }
       ]
     },
     {
@@ -514,7 +525,7 @@
       "desc": "Keep moving while you sort your loot. InventoryMove lets you walk with WASD while your inventory or a container is open.",
       "tags": ["WASD in GUIs", "Container friendly", "No more standing still"],
       "controls": [
-        { "type": "info", "text": "Move with WASD while your inventory or a container is open." }
+        { "type": "info", "text": "Move with WASD while your inventory or a container is open. Warning: InventoryMove does not work together with AutoMiner, Auto Base Finder or AutoBuilder — the client warns you when that combination is switched on." }
       ]
     },
     {
@@ -575,6 +586,29 @@
       "tags": ["DonutSMP roster", "Rank + marker clues", "Matches are estimates"],
       "controls": [
         { "type": "info", "text": "Watches the tab list for staff names, rank words and markers. Matches are estimates." }
+      ]
+    },
+    {
+      "id": "activitymap",
+      "name": "Activity Map",
+      "cat": "Donut",
+      "icon": "radar",
+      "desc": "See where the world has been touched. Activity Map turns the chunk-activity signals Crimson already watches — light changes, pickups and simulation signs — into a map view, so worked chunks stand out from untouched ground.",
+      "tags": ["Chunk activity", "Map view", "Simulation signals"],
+      "controls": [
+        { "type": "info", "text": "Built from the same multi-signal chunk activity the hidden-player finder scores. Busy chunks light up on the map." }
+      ]
+    },
+    {
+      "id": "servermap",
+      "name": "Server Map",
+      "cat": "Donut",
+      "icon": "map",
+      "desc": "The whole server on one screen. Server Map draws DonutSMP's 9×9 shard grid as a HUD map and marks where you stand in it, with a size slider to fit your screen.",
+      "tags": ["DonutSMP", "9×9 shard grid", "Size slider"],
+      "controls": [
+        { "type": "cycle", "label": "Map size", "options": ["Tiny", "Small", "Medium", "Large", "Huge"], "value": 2 },
+        { "type": "info", "text": "A HUD map of the 9×9 shard grid, with your current shard marked." }
       ]
     },
     {

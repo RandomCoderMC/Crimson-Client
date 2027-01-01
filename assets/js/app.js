@@ -28,8 +28,8 @@
      in the client config from there). */
   const INITIAL_ENABLED = [];
   const INITIAL_FAVS = [];
-  /* Donut tab contains only these eleven modules, nothing else. */
-  const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions", "seedchunkfinder", "staffdetector"];
+  /* Donut tab contains only these twelve modules, nothing else. */
+  const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "primechunkfinder", "fakescoreboard", "donutregions", "seedchunkfinder", "staffdetector", "activitymap", "servermap"];
   const isDonutModule = (m) => DONUT_MODULES.includes(m.id);
 
   /* ------------------------------------------------------------------------
@@ -385,7 +385,7 @@
       const isActive = t.id === state.activeTab;
       const count = t.id === "scripting" ? "JS" : String(tabCount(t));
       return `<button class="cg-tab${isActive ? " is-active" : ""}" type="button" data-tab="${t.id}" aria-current="${isActive ? "page" : "false"}">${icon(t.icon)}<span class="cg-tab-label">${t.label}</span><span class="cg-tab-count">${count}</span></button>`;
-    }).join("") + `<div class="cg-sidebar-foot">v5.1.1 · ${THEME_TOTAL} themes</div>`;
+    }).join("") + `<div class="cg-sidebar-foot">v5.1.2 · ${THEME_TOTAL} themes</div>`;
     if (restore) {
       const btn = el.tabs.querySelector(restore);
       if (btn) btn.focus({ preventScroll: true });
