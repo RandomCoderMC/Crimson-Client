@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Updates — Crimson Client</title>
-  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.1.0, 5.0.1, 5.0.0, 4.8.0 and 4.7.1, the latest versions list, and the archive of older builds.">
+  <meta name="description" content="The latest Crimson Client updates and versions: release notes for 5.1.1, 5.1.0, 5.0.1, 5.0.0 and 4.8.0, the latest versions list, and the archive of older builds.">
   <meta name="theme-color" content="#0b0606">
   <link rel="icon" type="image/png" href="assets/img/crimson-icon.png">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -105,7 +105,7 @@
         </div>
         <a class="btn btn-primary btn-sm nav-download" href="index.html#downloads">
           <svg aria-hidden="true"><use href="#i-download"/></svg>
-          Download <span>5.1.0</span>
+          Download <span>5.1.1</span>
         </a>
       </nav>
     </div>
@@ -123,8 +123,21 @@
         <div class="updates-list">
           <article class="update-card is-latest">
             <div class="update-card-head">
-              <h2 id="u-5-1-0">Crimson 5.1.0</h2>
+              <h2 id="u-5-1-1">Crimson 5.1.1</h2>
               <span class="update-tag">Latest</span>
+              <span class="update-date">Dec 31, 2026</span>
+            </div>
+            <ul class="update-points">
+              <li>Fixed AutoBuilder not building from Litematica placements</li>
+              <li>Fixed AutoBuilder camera turns stalling on large turns</li>
+              <li>New AutoTotem setting: silent offhand, on by default</li>
+              <li>Fixed AutoTotem not moving the cursor when swapping a totem</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <div class="update-card-head">
+              <h2 id="u-5-1-0">Crimson 5.1.0</h2>
               <span class="update-date">Dec 31, 2026</span>
             </div>
             <ul class="update-points">
@@ -192,19 +205,6 @@
             </ul>
           </article>
 
-          <article class="update-card">
-            <div class="update-card-head">
-              <h2 id="u-4-7-1">Crimson 4.7.1</h2>
-              <span class="update-date">Dec 27, 2026</span>
-            </div>
-            <ul class="update-points">
-              <li>New Donut preset — enables six modules in a single click</li>
-              <li>Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool, Fake Scoreboard</li>
-              <li>Xray preset to diamond and emerald ores — normal and deepslate</li>
-              <li>Nothing else changed in this release</li>
-            </ul>
-          </article>
-
 
         </div>
 
@@ -212,6 +212,11 @@
           <h2 id="versionsTitle">Latest versions</h2>
           <p class="versions-note">The five newest Crimson builds. Downloads for each one live on its GitHub release page.</p>
           <ul class="versions-list">
+            <li>
+              <span class="version-num">5.1.1</span>
+              <span class="version-date">Dec 31, 2026</span>
+              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v5.1.1" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </li>
             <li>
               <span class="version-num">5.1.0</span>
               <span class="version-date">Dec 31, 2026</span>
@@ -232,18 +237,22 @@
               <span class="version-date">Dec 28, 2026</span>
               <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.8.0" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
             </li>
-            <li>
-              <span class="version-num">4.7.1</span>
-              <span class="version-date">Dec 27, 2026</span>
-              <a class="version-link" href="https://github.com/RandomCoderMC/Crimson-Client/releases/tag/v4.7.1" target="_blank" rel="noopener">GitHub release <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-            </li>
           </ul>
         </section>
 
         <section class="versions-block" aria-labelledby="archiveTitle">
           <h2 id="archiveTitle">Archived versions</h2>
-          <p class="versions-note">Every Crimson build before 4.7.1, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
+          <p class="versions-note">Every Crimson build before 4.8.0, kept for the record. Archived builds are listed only — downloads start from the releases above.</p>
           <ul class="archive-list">
+            <li class="archive-entry">
+              <div class="archive-head"><span class="version-num">4.7.1</span><span class="version-date">Dec 27, 2026</span></div>
+              <ul class="update-points archive-points">
+              <li>New Donut preset — enables six modules in a single click</li>
+              <li>Prime Chunk Finder, Player ESP, Storage ESP, Xray, AutoTool, Fake Scoreboard</li>
+              <li>Xray preset to diamond and emerald ores — normal and deepslate</li>
+              <li>Nothing else changed in this release</li>
+              </ul>
+            </li>
             <li class="archive-entry">
               <div class="archive-head"><span class="version-num">4.7.0</span><span class="version-date">Dec 27, 2026</span></div>
               <ul class="update-points archive-points">
@@ -566,7 +575,7 @@
             <span class="brand-sub">CLIENT</span>
           </span>
         </a>
-        <p>A dark-red Fabric utility client forged for the Nether. Version 5.1.0, plus the universal 2.2.89 injector.</p>
+        <p>A dark-red Fabric utility client forged for the Nether. Version 5.1.1, plus the universal 2.2.90 injector.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="index.html#features">Features</a>
