@@ -1,12 +1,20 @@
 /* Crimson header sign-in.
  *
- * Uses the SAME Firebase app and the SAME GitHub provider as the
- * reviews sign-in (assets/js/reviews.js): the config comes from
+ * Uses the SAME Firebase app as the reviews sign-in
+ * (assets/js/reviews.js): the config comes from
  * window.CRIMSON_FIREBASE_CONFIG (assets/js/firebase-config.js), and
  * the default Firebase app is initialized only when no app exists
- * yet, so this script and reviews.js share one app and one auth
- * session — signing in here signs the reviews form in too, and vice
- * versa. No second app, no new provider.
+ * yet, so this script, reviews.js and accounts.js share one app and
+ * one auth session — signing in here signs the reviews form in too,
+ * and vice versa.
+ *
+ * Two sign-in options live in the header menu:
+ *   - "Sign in with GitHub" (Firebase Auth, GitHub provider), as
+ *     before.
+ *   - A username/password form, handled by assets/js/accounts.js:
+ *     passwords go only to Firebase Auth (the username maps to a
+ *     synthetic email there), and accounts.js also runs the
+ *     3-month-inactivity cleanup and the download activity stamps.
  *
  * Fail-soft, exactly like reviews: with no config, a blocked SDK, or
  * any Firebase error, the header button simply never appears and
@@ -20,7 +28,16 @@
   var label = document.getElementById("authSignInLabel");
   var avatar = document.getElementById("authAvatar");
   var menu = document.getElementById("authMenu");
+  var menuSignedOut = document.getElementById("authMenuSignedOut");
+  var menuSignedIn = document.getElementById("authMenuSignedIn");
   var menuName = document.getElementById("authMenuName");
+  var githubBtn = document.getElementById("authGithubBtn");
+  var userForm = document.getElementById("authUserForm");
+  var usernameInput = document.getElementById("authUsername");
+  var passwordInput = document.getElementById("authPassword");
+  var userSubmit = document.getElementById("authUserSubmit");
+  var modeToggle = document.getElementById("authModeToggle");
+  var formStatus = document.getElementById("authFormStatus");
   var signOutBtn = document.getElementById("authSignOutBtn");
   var status = document.getElementById("authStatus");
   if (!nav || !btn || !label) return;
@@ -29,6 +46,7 @@
   var auth = null;
   var currentUser = null;
   var statusTimer = null;
+  var formMode = "signin"; // "signin" | "signup"
 
   function setStatus(text) {
     if (!status) return;
@@ -43,6 +61,16 @@
       }, 6000);
     }
   }
+
+  function setFormStatus(text) {
+    if (formStatus) formStatus.textContent = text || "";
+  }
+
+  /* Account-layer notices (inactivity removal, download-account
+     messages) surface in the header status bubble. */
+  window.addEventListener("crimson-account-notice", function (event) {
+    if (event.detail && event.detail.text) setStatus(event.detail.text);
+  });
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -65,6 +93,7 @@
     var open = menu.hidden;
     menu.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
+    if (open && !currentUser && usernameInput) usernameInput.focus();
   }
 
   /* Same popup-first flow and the same error wording style as the
@@ -72,13 +101,15 @@
   function signInWithGithub() {
     if (!auth) return;
     setStatus("");
-    closeMenu();
     var provider = new firebase.auth.GithubAuthProvider();
-    auth.signInWithPopup(provider).catch(function (error) {
+    auth.signInWithPopup(provider).then(function () {
+      closeMenu();
+    }).catch(function (error) {
       var code = (error && error.code) || "";
       if (code === "auth/popup-blocked") {
         /* Popups are commonly blocked on mobile; the redirect flow
            returns to this page and onAuthStateChanged picks it up. */
+        closeMenu();
         auth.signInWithRedirect(provider);
       } else if (code === "auth/popup-closed-by-user" ||
                  code === "auth/cancelled-popup-request") {
@@ -93,11 +124,65 @@
     });
   }
 
+  function setFormMode(mode) {
+    formMode = mode;
+    if (userSubmit) {
+      userSubmit.textContent = mode === "signup" ? "Create account" : "Sign in";
+    }
+    if (modeToggle) {
+      modeToggle.textContent = mode === "signup"
+        ? "Already have an account? Sign in"
+        : "New here? Create an account";
+    }
+    if (passwordInput) {
+      passwordInput.autocomplete = mode === "signup"
+        ? "new-password"
+        : "current-password";
+    }
+    setFormStatus("");
+  }
+
+  function submitUserForm(event) {
+    event.preventDefault();
+    if (!window.CrimsonAccounts) {
+      setFormStatus("Accounts are not available right now.");
+      return;
+    }
+    var username = usernameInput ? usernameInput.value : "";
+    var password = passwordInput ? passwordInput.value : "";
+    if (userSubmit) userSubmit.disabled = true;
+    setFormStatus(formMode === "signup" ? "Creating your account…" : "Signing in…");
+    var action = formMode === "signup"
+      ? window.CrimsonAccounts.signUp(username, password)
+      : window.CrimsonAccounts.signIn(username, password);
+    action.then(function () {
+      if (passwordInput) passwordInput.value = "";
+      setFormStatus("");
+      closeMenu();
+      /* onAuthStateChanged updates the header label. */
+    }).catch(function (error) {
+      setFormStatus(
+        (error && error.message) || "That did not work. Please try again."
+      );
+    }).then(function () {
+      if (userSubmit) userSubmit.disabled = false;
+    });
+  }
+
+  function displayName(user) {
+    if (window.CrimsonAccounts && window.CrimsonAccounts.displayNameFor) {
+      return window.CrimsonAccounts.displayNameFor(user);
+    }
+    return user.displayName || user.email || "Signed in";
+  }
+
   function onAuthChanged(user) {
     currentUser = user || null;
     closeMenu();
+    if (menuSignedOut) menuSignedOut.hidden = !!user;
+    if (menuSignedIn) menuSignedIn.hidden = !user;
     if (user) {
-      var name = user.displayName || user.email || "Signed in";
+      var name = displayName(user);
       label.textContent = name;
       btn.title = name;
       nav.classList.add("is-signed-in");
@@ -127,9 +212,20 @@
   }
 
   btn.addEventListener("click", function () {
-    if (currentUser) toggleMenu();
-    else signInWithGithub();
+    toggleMenu();
   });
+  if (githubBtn) {
+    githubBtn.addEventListener("click", signInWithGithub);
+  }
+  if (userForm) {
+    userForm.addEventListener("submit", submitUserForm);
+  }
+  if (modeToggle) {
+    modeToggle.addEventListener("click", function () {
+      setFormMode(formMode === "signup" ? "signin" : "signup");
+      if (usernameInput) usernameInput.focus();
+    });
+  }
   if (signOutBtn) {
     signOutBtn.addEventListener("click", function () {
       closeMenu();

@@ -15,7 +15,8 @@
  * 2) Firebase / Firestore (only when window.CRIMSON_FIREBASE_CONFIG is
  * set in assets/js/firebase-config.js — see FIREBASE-SETUP.md).
  *
- * A "Sign in with GitHub" button (Firebase Auth, GitHub provider) lets
+ * A sign-in panel (Firebase Auth: the GitHub provider, or a
+ * username/password account handled by assets/js/accounts.js) lets
  * reviewers submit straight from this page. One review per person: the
  * review is stored in the Firestore "reviews" collection in a document
  * whose ID is the reviewer's Firebase uid, with status "pending", and
@@ -203,6 +204,11 @@
   var authAvatar = document.getElementById("reviewAuthAvatar");
   var signInGithubBtn = document.getElementById("signInGithub");
   var signOutBtn = document.getElementById("reviewSignOut");
+  var acctForm = document.getElementById("acctUserForm");
+  var acctUsername = document.getElementById("acctUsername");
+  var acctPassword = document.getElementById("acctPassword");
+  var acctSubmitBtn = document.getElementById("acctSubmitBtn");
+  var acctModeToggle = document.getElementById("acctModeToggle");
   var usernameInput = document.getElementById("reviewUsername");
   var existingStatus = document.getElementById("reviewExistingStatus");
   if (!list) return;
@@ -425,10 +431,10 @@
       }
       if (firebaseState.mode === "ready") {
         /* Firebase is on but the visitor is signed out: point them at
-           the sign-in button instead of silently using the issue flow. */
+           the sign-in panel instead of silently using the issue flow. */
         if (submitStatus) {
           submitStatus.textContent =
-            "Sign in with GitHub above to submit your review — or use “Submit via a GitHub issue instead”.";
+            "Sign in above to submit your review — or use “Submit via a GitHub issue instead”.";
         }
         if (authPanel) {
           authPanel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -506,7 +512,12 @@
       review: review,
       date: date,
       url: "",
-      providerLabel: "via GitHub sign-in"
+      /* The label comes from the review document's own stored
+         provider, so a review keeps rendering correctly even after
+         its author's account no longer exists. */
+      providerLabel: d.provider === "password"
+        ? "via username sign-in"
+        : "via GitHub sign-in"
     };
   }
 
@@ -627,7 +638,7 @@
         version: VERSION,
         status: "pending",
         uid: user.uid,
-        provider: "github.com",
+        provider: reviewProviderId(user),
         createdAt:
           isUpdate && existing.createdAt
             ? existing.createdAt
@@ -655,6 +666,29 @@
       .then(function () {
         if (submitBtn) submitBtn.disabled = false;
       });
+  }
+
+  /* Which sign-in method the review is credited to: "password" for
+     username accounts, "github.com" for GitHub accounts. Stored on
+     the review document itself. */
+  function reviewProviderId(user) {
+    var providers = (user && user.providerData) || [];
+    for (var i = 0; i < providers.length; i++) {
+      if (providers[i] && providers[i].providerId) {
+        return providers[i].providerId;
+      }
+    }
+    return "github.com";
+  }
+
+  /* Display name for the signed-in panel. Username accounts carry
+     their username as the Auth displayName; never show the synthetic
+     email accounts.js maps usernames to. */
+  function accountDisplayName(user) {
+    if (window.CrimsonAccounts && window.CrimsonAccounts.displayNameFor) {
+      return window.CrimsonAccounts.displayNameFor(user);
+    }
+    return user.displayName || user.email || "Signed in";
   }
 
   function signInWithGithub() {
@@ -687,7 +721,7 @@
       if (authSignedOut) authSignedOut.hidden = true;
       if (authSignedIn) authSignedIn.hidden = false;
       if (authName) {
-        authName.textContent = user.displayName || user.email || "GitHub user";
+        authName.textContent = accountDisplayName(user);
       }
       if (authAvatar) {
         if (user.photoURL) {
@@ -718,6 +752,64 @@
     }
   }
 
+  /* Username/password sign-in + sign-up in this panel, handled by
+     assets/js/accounts.js (passwords go only to Firebase Auth). On
+     success the shared auth session changes and onAuthChanged above
+     swaps this panel to its signed-in state. */
+  var acctMode = "signin"; // "signin" | "signup"
+
+  function setAcctMode(mode) {
+    acctMode = mode;
+    if (acctSubmitBtn) {
+      acctSubmitBtn.textContent = mode === "signup" ? "Create account" : "Sign in";
+    }
+    if (acctModeToggle) {
+      acctModeToggle.textContent = mode === "signup"
+        ? "Already have an account? Sign in"
+        : "New here? Create an account";
+    }
+    if (acctPassword) {
+      acctPassword.autocomplete = mode === "signup"
+        ? "new-password"
+        : "current-password";
+    }
+  }
+
+  function setupAccountForm() {
+    if (!acctForm) return;
+    if (acctModeToggle) {
+      acctModeToggle.addEventListener("click", function () {
+        setAcctMode(acctMode === "signup" ? "signin" : "signup");
+        setAuthStatus("");
+        if (acctUsername) acctUsername.focus();
+      });
+    }
+    acctForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!window.CrimsonAccounts) {
+        setAuthStatus("Accounts are not available right now.");
+        return;
+      }
+      var username = acctUsername ? acctUsername.value : "";
+      var password = acctPassword ? acctPassword.value : "";
+      if (acctSubmitBtn) acctSubmitBtn.disabled = true;
+      setAuthStatus(acctMode === "signup" ? "Creating your account…" : "Signing in…");
+      var action = acctMode === "signup"
+        ? window.CrimsonAccounts.signUp(username, password)
+        : window.CrimsonAccounts.signIn(username, password);
+      action.then(function () {
+        if (acctPassword) acctPassword.value = "";
+        setAuthStatus("");
+      }).catch(function (error) {
+        setAuthStatus(
+          (error && error.message) || "That did not work. Please try again."
+        );
+      }).then(function () {
+        if (acctSubmitBtn) acctSubmitBtn.disabled = false;
+      });
+    });
+  }
+
   function setupFirebaseUi() {
     if (authPanel) authPanel.hidden = false;
     if (noteGithub) noteGithub.hidden = true;
@@ -731,6 +823,12 @@
         if (firebaseState.auth) firebaseState.auth.signOut();
       });
     }
+    setupAccountForm();
+    /* Account-layer notices (e.g. an inactivity removal) belong in
+       this panel's status line too. */
+    window.addEventListener("crimson-account-notice", function (event) {
+      if (event.detail && event.detail.text) setAuthStatus(event.detail.text);
+    });
     /* Surface a redirect sign-in error (if any) without blocking. */
     firebaseState.auth.getRedirectResult().catch(function () { /* ignore */ });
     firebaseState.auth.onAuthStateChanged(onAuthChanged);
