@@ -16,12 +16,15 @@ exactly as before; this document covers what was added on top.
   HTTPS, which stores it hashed. The site's code and Firestore never
   store, log or transmit a password anywhere else, and the synthetic
   email is never shown in the UI.
-- **Accounts auto-delete after 3 months without a download.**
-  "Download" means clicking a download link on this site while
-  signed in (client jars, injector, AutoBuilder, source zip — they
-  all point at GitHub release assets, and the click is what the site
-  can see). Downloads done directly on github.com cannot be
-  observed, and the site copy does not claim otherwise.
+- **Username/password accounts auto-delete after 3 months without
+  a download.** "Download" means clicking a download link on this
+  site while signed in (client jars, injector, AutoBuilder, source
+  zip — they all point at GitHub release assets, and the click is
+  what the site can see). Downloads done directly on github.com
+  cannot be observed, and the site copy does not claim otherwise.
+- **GitHub accounts are exempt — they are never deleted for
+  inactivity** (ethan's decision, 2026-12-31). GitHub profiles still
+  get a `lastDownloadAt` stamp, but it drives nothing for them.
 - **Reviews survive deletion.** A review document carries its own
   display name and provider, and is keyed to the author's original
   uid. Neither deletion layer ever touches the `reviews`
@@ -40,29 +43,36 @@ exactly as before; this document covers what was added on top.
 
 `lastDownloadAt` is stamped when the profile is created and refreshed
 (throttled to one write per hour per browser) whenever a signed-in
-visitor clicks a download link on the site.
+visitor clicks a download link on the site. It only ever drives
+deletion for `provider == "password"` profiles; GitHub profiles are
+stamped too but are exempt.
 
 ## The two deletion layers
 
 1. **Client-side (live as soon as the site is published).**
    `assets/js/accounts.js` runs on every page. On every sign-in and
    on page load with a live session it checks the profile's
-   `lastDownloadAt`; if it is older than 3 months, the account is
-   removed before anything else happens: the profile and username
-   reservation are deleted, then Firebase Auth `user.delete()` is
-   called on the visitor's own account. If Firebase demands a recent
-   login, the flow re-authenticates in place — password accounts
-   re-enter their password in a small dialog, GitHub accounts get
-   the GitHub re-auth popup — and then completes the deletion. The
-   visitor is signed out with a plain message, and their review is
+   `lastDownloadAt`; for a **username/password account** whose stamp
+   is older than 3 months, the account is removed before anything
+   else happens: the profile and username reservation are deleted,
+   then Firebase Auth `user.delete()` is called on the visitor's
+   own account. If Firebase demands a recent login, the flow
+   re-authenticates in place — the visitor re-enters their password
+   in a small dialog — and then completes the deletion. The visitor
+   is signed out with a plain message, and their review is
    untouched. If they decline the re-auth, they are signed out and
-   the check simply runs again at the next sign-in.
+   the check simply runs again at the next sign-in. **GitHub
+   accounts skip the deletion check entirely** and are never
+   removed (see the exemption above).
 2. **Server-side (only if deployed — see below).**
    `functions/index.js` is a daily scheduled Cloud Function using
    the Admin SDK that does the same removal for accounts that never
-   come back. **It is not deployed by publishing this website**, and
-   scheduled functions require the project to be on the **Blaze**
-   plan. Until someone deploys it, layer 1 is the only active one.
+   come back. Its query filters to `provider == "password"` and
+   the loop re-checks the provider before deleting, so GitHub
+   accounts are never removed there either. **It is not deployed
+   by publishing this website**, and scheduled functions require
+   the project to be on the **Blaze** plan. Until someone deploys
+   it, layer 1 is the only active one.
 
 ## Manual steps that code cannot do
 
