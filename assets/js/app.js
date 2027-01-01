@@ -28,8 +28,8 @@
      in the client config from there). */
   const INITIAL_ENABLED = [];
   const INITIAL_FAVS = [];
-  /* Donut tab contains only these nine modules, nothing else. */
-  const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions"];
+  /* Donut tab contains only these eleven modules, nothing else. */
+  const DONUT_MODULES = ["autobasefinder", "autominer", "donutwheel", "donutmacroes", "rtpheatmap", "rtpzone", "primechunkfinder", "fakescoreboard", "donutregions", "seedchunkfinder", "staffdetector"];
   const isDonutModule = (m) => DONUT_MODULES.includes(m.id);
 
   /* ------------------------------------------------------------------------
@@ -380,7 +380,7 @@
       const isActive = t.id === state.activeTab;
       const count = t.id === "scripting" ? "JS" : String(tabCount(t));
       return `<button class="cg-tab${isActive ? " is-active" : ""}" type="button" data-tab="${t.id}" aria-current="${isActive ? "page" : "false"}">${icon(t.icon)}<span class="cg-tab-label">${t.label}</span><span class="cg-tab-count">${count}</span></button>`;
-    }).join("") + `<div class="cg-sidebar-foot">v5.0.1 · ${THEME_TOTAL} themes</div>`;
+    }).join("") + `<div class="cg-sidebar-foot">v5.1.0 · ${THEME_TOTAL} themes</div>`;
     if (restore) {
       const btn = el.tabs.querySelector(restore);
       if (btn) btn.focus({ preventScroll: true });
@@ -516,7 +516,7 @@
       } else if (tab.id === "donut") {
         ico = "donut";
         title = "No Donut modules switched on";
-        text = "The Donut tab holds only Auto Base Finder, AutoMiner, Donut Wheel, Donut Macros, RTP Heatmap, RTP Zone, Prime Chunk Finder, Fake Scoreboard and Donut Regions.";
+        text = "The Donut tab holds only Auto Base Finder, AutoMiner, Donut Wheel, Donut Macros, RTP Heatmap, RTP Zone, Prime Chunk Finder, Fake Scoreboard, Donut Regions, Seed Chunk Finder and Staff Detector.";
       }
       el.grid.hidden = true;
       el.grid.innerHTML = "";
@@ -1585,7 +1585,7 @@
       { type: "Feature", title: "Feature showcase", desc: "AutoBuilder, AutoMiner, Scripting, and themes", href: "#features", icon: "sparkles", keywords: "features showcase autobuilder autominer scripting themes liquid glass" },
       { type: "Page", title: "Scripting guide", desc: "The full Crimson scripting guide: write your own modules in JavaScript with the crimson API", href: "scripting.html", icon: "code", keywords: "scripting guide scripts javascript rhino api crimson.registerModule modules docs documentation" },
       { type: "Section", title: "GUI preview", desc: "Try the Crimson menu, themes, settings, and module cards", href: "#gui", icon: "panel", keywords: "gui menu preview themes appearance settings liquid glass" },
-      { type: "Section", title: "All modules", desc: "Browse and filter all 43 visible Crimson modules", href: "#modules", icon: "grid", keywords: "modules catalog list categories search" },
+      { type: "Section", title: "All modules", desc: "Browse and filter all 42 visible Crimson modules", href: "#modules", icon: "grid", keywords: "modules catalog list categories search" },
       { type: "Section", title: "Downloads", desc: "Injector, Fabric jars, source code, sizes, and SHA-256 checksums", href: "#downloads", icon: "download", keywords: "download injector jar fabric source code sha256 checksum version" },
       { type: "Section", title: "Injector guide", desc: "How to run the universal Crimson injector", href: "#injector-guide", icon: "zap", keywords: "injector inject universal windows guide" },
       { type: "Section", title: "Install", desc: "Install Crimson with the injector or Fabric jars", href: "#install", icon: "package", keywords: "install setup fabric injector minecraft 26.2 26.3 26.4" },

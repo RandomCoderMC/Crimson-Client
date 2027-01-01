@@ -1,4 +1,4 @@
-/* Crimson Client 5.0.1 — module catalog data, taken from the client jar. */
+/* Crimson Client 5.1.0 — module catalog data, taken from the client jar. */
 (function () {
   "use strict";
 
@@ -349,7 +349,7 @@
       "name": "Player ESP",
       "cat": "Finder",
       "icon": "user-scan",
-      "desc": "Eyes on every player — even the ones hiding. Player ESP adds boxes, tracers, labels and waypoints, while the hidden-player finder watches entity-ID gaps and activity clues to expose lurkers.",
+      "desc": "Eyes on every player — even the ones hiding. Player ESP adds boxes, tracers, labels and waypoints, while the hidden-player finder cross-checks light, pickup and simulation clues in each chunk and only calls out a lurker when several kinds of activity line up.",
       "tags": ["Boxes + tracers", "Hidden-player finder", "Skeleton xray"],
       "controls": [
         { "type": "cycle", "label": "Box Style", "options": ["Outline", "Filled"], "value": 0 },
@@ -426,50 +426,6 @@
         { "type": "toggle", "label": "Background Tint", "value": true },
         { "type": "toggle", "label": "Hide Totem Animation", "value": false },
         { "type": "toggle", "label": "AntiFog", "value": true }
-      ]
-    },
-    {
-      "id": "blockoutline",
-      "name": "Block Outline",
-      "cat": "Finder",
-      "icon": "outline",
-      "desc": "Give every block you aim at a sharper edge. Block Outline draws a shape-accurate highlight on your target block with custom colors, thickness, fill, animation and style.",
-      "tags": ["Shape-accurate", "Color + fill", "Animated"],
-      "controls": [
-        { "type": "slider", "label": "Thickness", "min": 1, "max": 6, "step": 1, "value": 2, "suffix": " px" },
-        { "type": "toggle", "label": "Fill", "value": false },
-        { "type": "slider", "label": "Fill alpha", "min": 0, "max": 160, "step": 5, "value": 45, "suffix": "" },
-        { "type": "cycle", "label": "Animation", "options": ["Normal", "Pulse", "Breathe"], "value": 0 },
-        { "type": "info", "text": "Shape-accurate outline on the targeted block. The vanilla outline still draws underneath." }
-      ]
-    },
-    {
-      "id": "trails",
-      "name": "Trails",
-      "cat": "Finder",
-      "icon": "trail",
-      "desc": "Leave a mark on every fight. Trails draws a fading ribbon behind you plus jump and landing rings, with configurable length, ring duration, colors and style.",
-      "tags": ["Movement trail", "Jump + landing rings", "Custom colors"],
-      "controls": [
-        { "type": "toggle", "label": "Trail", "value": true },
-        { "type": "toggle", "label": "Jump rings", "value": true },
-        { "type": "toggle", "label": "Landing rings", "value": true },
-        { "type": "slider", "label": "Length", "min": 8, "max": 48, "step": 1, "value": 24, "suffix": "" },
-        { "type": "slider", "label": "Ring time", "min": 300, "max": 1500, "step": 50, "value": 900, "suffix": " ms" }
-      ]
-    },
-    {
-      "id": "meteorshower",
-      "name": "Meteor Shower",
-      "cat": "Finder",
-      "icon": "meteor",
-      "desc": "Turn the night sky into a show. Meteor Shower sends depth-tested meteors streaking overhead with density and tail-length sliders, custom colors and an optional night-only mode.",
-      "tags": ["Shooting meteors", "Density + tails", "Custom colors"],
-      "controls": [
-        { "type": "slider", "label": "Density", "min": 0, "max": 100, "step": 1, "value": 60, "suffix": "" },
-        { "type": "slider", "label": "Tail length", "min": 4, "max": 24, "step": 1, "value": 12, "suffix": "" },
-        { "type": "toggle", "label": "Night only", "value": false },
-        { "type": "info", "text": "Meteors are depth-tested, so they hide behind terrain." }
       ]
     },
     {
@@ -572,6 +528,29 @@
       "controls": [
         { "type": "action", "label": "Open wheel", "toast": "The Donut Wheel opens in-game." },
         { "type": "info", "text": "Toggle arms the wheel. Press V in game, click a slice or hold-release to run it. Esc or click outside to dismiss." }
+      ]
+    },
+    {
+      "id": "seedchunkfinder",
+      "name": "Seed Chunk Finder",
+      "cat": "Donut",
+      "icon": "layers",
+      "desc": "Rebuilds the ground from the seed and spots where reality disagrees. Seed Chunk Finder regenerates the terrain the world seed predicts around you and marks where the real blocks differ — dug ground, filled patches and covered shafts included. Ore changes are ignored, so mined veins never flag. The seed defaults to DonutSMP's and can be changed or reset in the settings.",
+      "tags": ["Seed-predicted terrain", "Covered shafts", "Ore changes ignored"],
+      "controls": [
+        { "type": "action", "label": "Reset seed to DonutSMP", "toast": "The seed resets to the DonutSMP seed in-game." },
+        { "type": "info", "text": "Compares the chunks around you against seed-predicted terrain. Change the seed in the module settings; ore differences never count." }
+      ]
+    },
+    {
+      "id": "staffdetector",
+      "name": "Staff Detector",
+      "cat": "Donut",
+      "icon": "shield",
+      "desc": "Know when staff are on. Staff Detector watches the tab list for DonutSMP staff names, rank words and the star markers staff carry, and alerts you when one shows up. Matches are estimates — a fixed roster can go stale as staff change.",
+      "tags": ["DonutSMP roster", "Rank + marker clues", "Matches are estimates"],
+      "controls": [
+        { "type": "info", "text": "Watches the tab list for staff names, rank words and markers. Matches are estimates." }
       ]
     },
     {
